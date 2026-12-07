@@ -69,3 +69,6 @@ ExclusionRsync
 .jekyll-cache/
 .mypy_cache/
 README.md
+
+# escher/ is a clone of generativeeschermeshes.github.io; its .git moved here (restore with: mv .escher-repo.git escher/.git)
+.escher-repo.git/
