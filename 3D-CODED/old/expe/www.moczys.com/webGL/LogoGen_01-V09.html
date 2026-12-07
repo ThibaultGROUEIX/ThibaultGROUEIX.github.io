@@ -1,0 +1,414 @@
+<!DOCTYPE HTML>
+<html>
+  <head>
+	<link href='http://fonts.googleapis.com/css?family=Roboto+Condensed' rel='stylesheet' type='text/css'>
+    <style>
+		h1 {
+			font-family: 'Roboto Condensed', sans-serif;
+			color: #444;
+		}
+		html {
+			display: table;
+			margin: auto;
+			}
+
+		body {
+		display: table-cell;
+		vertical-align: middle;
+		}
+	</style>
+	
+  </head>
+  <body>
+    	<script type="text/javascript" src="libs/jscolor/jscolor.js"></script>
+	<script src="http://yui.yahooapis.com/3.14.1/build/yui/yui-min.js"></script>
+	<h1>MOCZYS Logo Generator</h1>
+	<div>
+	<p><input class="color" id="colorPicker" style="position:absolute;">
+	<select style="width: 200px; float:right;" id="colorScheme" name="ColorScheme" >
+	  <option value="comp">Complementary</option>
+	  <option value="splitcomp">Split Complementary</option>
+	  <option value="analogous">Analogous</option>
+	  <option value="triad">Triad</option>
+	  <option value="square">Square</option>
+	  <option value="tetrad">Tetrad</option>
+	  <option value="mono">Monochromatic</option>
+	  <option value="random">Random</option>
+	</select>
+	<button type="button" id="button" onclick="newLogo('click');"style="float:right;">New Logo</button></p>
+	</div>
+	<div style="float:left; width:100px; height:10px; clear:both;"></div>
+	
+	
+	<canvas id="myCanvas" width="600" height="600" style="display:none;"></canvas>
+    <img id="canvasImg" alt="Right click to save me!"style="float:left;clear:both;">
+	
+	<script>
+
+		
+		var canvas = document.getElementById('myCanvas');
+		
+		var orthCube = [];
+		var persCube = [];
+		var cubeAngle;
+		var colors = [];
+
+		init();
+		newLogo("init");
+
+		
+		function init() {
+			for(var i=0;i<6;i++){
+				colors.push('#'+Math.floor(Math.random()*16777215).toString(16));
+			}
+			document.getElementById("colorPicker").value = colors[0];
+			var dropDown = document.getElementById("colorScheme");
+			dropDown.selectedIndex = Math.floor(dropDown.options.length-1);
+		
+
+		}
+		function newLogo(init){
+			if(init=="click"){
+				colors = [];
+			}
+			clearCanvas();
+			getColors();
+			initCube(orthCube);
+			rotateY(orthCube,Math.PI/4+.8*(Math.random()-.5));
+			rotateZ(orthCube,-Math.PI/4+.8*(Math.random()-.5));
+			rotateX(orthCube,2*Math.PI*Math.random());
+			drawOrth(orthCube);
+			
+			initCube(persCube);
+			rotateX(persCube,Math.PI/4+0.8*(Math.random()-.5));
+			rotateY(persCube,-Math.PI/4+0.8*(Math.random()-.5));
+			rotateZ(persCube,2*Math.PI*Math.random());
+			drawPers(persCube);
+			
+			
+			// save canvas image as data url (png format by default)
+			var dataURL = canvas.toDataURL();
+
+			// set canvasImg image src to dataURL
+			// so it can be saved as an image
+			document.getElementById('canvasImg').src = dataURL;
+			
+			removeSwatches();
+			diplaySwatches();
+			
+			
+		}
+		
+		function clearCanvas(){
+			var context = canvas.getContext('2d');
+			context.clearRect(0, 0, canvas.width, canvas.height);
+			orthCube = [];
+			persCube = [];
+			cubeAngle = Math.random()*2*Math.PI;
+			//colors = [];
+		}
+		
+		function getColors(){
+			
+			YUI().use('color-harmony', function (Y) {
+			// Color is available and ready for use with harmony methods added on.
+			// Add implementation code here.
+		
+				var option = document.getElementById("colorScheme").value;
+				var inpColor = "#"+document.getElementById("colorPicker").value.toString();
+				var colorOffset = 15;
+				
+				switch(option)
+				{
+					case "comp":
+						var tempColors = Y.Color.getComplementary(inpColor);
+						var colorOne = Y.Color.getSimilar(tempColors[0],colorOffset,2);
+						var colorTwo = Y.Color.getSimilar(tempColors[1],colorOffset,2);
+						for(var i=0;i<3;i++){
+							colors.push(colorOne[i]);
+							colors.push(colorTwo[i]);
+						}
+						break;
+					case "splitcomp":
+						var tempColors = Y.Color.getSplit(inpColor);
+						var colorOne = Y.Color.getSimilar(tempColors[0],colorOffset,1);
+						var colorTwo = Y.Color.getSimilar(tempColors[1],colorOffset,1);
+						var colorThree = Y.Color.getSimilar(tempColors[2],colorOffset,1);
+						for(var i=0;i<2;i++){
+							colors.push(colorOne[i]);
+							colors.push(colorTwo[i]);
+							colors.push(colorThree[i]);
+						}
+						break;
+					case "analogous":
+						var tempColors = Y.Color.getAnalogous(inpColor);
+						var extraColor = Y.Color.getSimilar(tempColors[Math.floor(Math.random()*5)],colorOffset,1);
+						for(var i=0;i<5;i++){
+							colors.push(tempColors[i]);
+						}
+						colors.push(extraColor[1]);
+						break;
+					case "triad":
+						var tempColors = Y.Color.getTriad(inpColor);
+						var colorOne = Y.Color.getSimilar(tempColors[0],colorOffset,1);
+						var colorTwo = Y.Color.getSimilar(tempColors[1],colorOffset,1);
+						var colorThree = Y.Color.getSimilar(tempColors[2],colorOffset,1);
+						for(var i=0;i<2;i++){
+							colors.push(colorOne[i]);
+							colors.push(colorTwo[i]);
+							colors.push(colorThree[i]);
+						}
+						break;
+					case "square":
+						var tempColors = Y.Color.getSquare(inpColor);
+						var randNum = Math.floor(Math.random()*4);
+						var randNum2=randNum;
+						while (randNum2==randNum){
+							randNum2 = Math.floor(Math.random()*4);
+						}
+						var extraColorOne = Y.Color.getSimilar(tempColors[randNum],colorOffset,1);
+						var extraColorTwo = Y.Color.getSimilar(tempColors[randNum2],colorOffset,1);
+						for(var i=0;i<4;i++){
+							colors.push(tempColors[i]);
+						}
+						colors.push(extraColorOne[1]);
+						colors.push(extraColorTwo[1]);
+						break;  
+					case "tetrad":
+						var tempColors = Y.Color.getTetrad(inpColor);
+						var randNum = Math.floor(Math.random()*4);
+						var randNum2=randNum;
+						while (randNum2==randNum){
+							randNum2 = Math.floor(Math.random()*4);
+						}
+						var extraColorOne = Y.Color.getSimilar(tempColors[randNum],colorOffset,1);
+						var extraColorTwo = Y.Color.getSimilar(tempColors[randNum2],colorOffset,1);
+						for(var i=0;i<4;i++){
+							colors.push(tempColors[i]);
+						}
+						colors.push(extraColorOne[1]);
+						colors.push(extraColorTwo[1]);
+						break;
+					case "mono":
+						var tempColors = Y.Color.getMonochrome(inpColor,6);
+						for(var i=0;i<6;i++){
+							colors.push(tempColors[i]);
+						}
+						break;
+					default: //random and error case
+						colors.push(inpColor);
+						for(var i=0;i<5;i++){
+							colors.push('#'+Math.floor(Math.random()*16777215).toString(16));
+						}
+					  
+				}
+			});
+		}
+		
+		function drawPers(inpCube){
+			var cameraPt = [0,0,6];
+			var viewDist = 3;
+			var flatPts = [];
+			var scale = 250+50*Math.random();
+			var transformX = 300+(150+50*Math.random())*Math.cos(cubeAngle);
+			var transformY = 300+(150+50*Math.random())*Math.sin(cubeAngle);
+			var transparency = 0.75;
+			
+			for(var i=0;i<inpCube.length;i++){
+				var point = inpCube[i];
+				var dVec = [point[0]-cameraPt[0],point[1]-cameraPt[1],point[2]-cameraPt[2]];
+				var newFlatPt = [];
+				newFlatPt.push(scale*viewDist*dVec[0]/dVec[2]+transformX);
+				newFlatPt.push(scale*viewDist*dVec[1]/dVec[2]+transformY);
+				flatPts.push(newFlatPt);
+			}
+			var f1 = canvas.getContext('2d');
+			f1.fillStyle = colors[0];
+			f1.beginPath();
+			f1.moveTo(flatPts[0][0], flatPts[0][1]);
+			f1.lineTo(flatPts[1][0], flatPts[1][1]);
+			f1.lineTo(flatPts[2][0], flatPts[2][1]);
+			f1.lineTo(flatPts[3][0], flatPts[3][1]);
+			f1.closePath();
+			f1.fill()
+			f1.globalAlpha = transparency;
+			
+			var f2 = canvas.getContext('2d');
+			f2.fillStyle = colors[1];
+			f2.beginPath();
+			f2.moveTo(flatPts[1][0], flatPts[1][1]);
+			f2.lineTo(flatPts[4][0], flatPts[4][1]);
+			f2.lineTo(flatPts[5][0], flatPts[5][1]);
+			f2.lineTo(flatPts[2][0], flatPts[2][1]);
+			f2.closePath();
+			f2.fill();
+			f2.globalAlpha = transparency;
+			var f3 = canvas.getContext('2d');
+			f3.fillStyle = colors[2];
+			f3.beginPath();
+			f3.moveTo(flatPts[3][0], flatPts[3][1]);
+			f3.lineTo(flatPts[2][0], flatPts[2][1]);
+			f3.lineTo(flatPts[5][0], flatPts[5][1]);
+			f3.lineTo(flatPts[6][0], flatPts[6][1]);
+			f3.closePath();
+			f3.fill();
+			f3.globalAlpha = transparency;
+			
+		}
+		
+		function drawOrth(inpCube){
+			var flatPts = [];
+			//var scale = (0.5 + Math.random())*100;
+			var scale = 140+50*Math.random();
+			var transformX = 300-1*(150+50*Math.random())*Math.cos(cubeAngle);
+			var transformY = 300-1*(150+50*Math.random())*Math.sin(cubeAngle);
+			transparency = 0.75;
+			
+			for(var i=0;i<inpCube.length;i++){
+				var point = inpCube[i];
+				var newFlatPt = [];
+				newFlatPt.push(point[1]*scale+transformX);
+				newFlatPt.push(point[2]*scale+transformY);
+				flatPts.push(newFlatPt);
+			}
+		
+			var f1 = canvas.getContext('2d');
+			f1.fillStyle = colors[3];
+			f1.beginPath();
+			f1.moveTo(flatPts[0][0], flatPts[0][1]);
+			f1.lineTo(flatPts[1][0], flatPts[1][1]);
+			f1.lineTo(flatPts[2][0], flatPts[2][1]);
+			f1.lineTo(flatPts[3][0], flatPts[3][1]);
+			f1.closePath();
+			f1.fill()
+			f1.globalAlpha = transparency;
+			
+			var f2 = canvas.getContext('2d');
+			f2.fillStyle = colors[4];
+			f2.beginPath();
+			f2.moveTo(flatPts[1][0], flatPts[1][1]);
+			f2.lineTo(flatPts[4][0], flatPts[4][1]);
+			f2.lineTo(flatPts[5][0], flatPts[5][1]);
+			f2.lineTo(flatPts[2][0], flatPts[2][1]);
+			f2.closePath();
+			f2.fill();
+			f2.globalAlpha = transparency;
+			var f3 = canvas.getContext('2d');
+			f3.fillStyle = colors[5];
+			f3.beginPath();
+			f3.moveTo(flatPts[3][0], flatPts[3][1]);
+			f3.lineTo(flatPts[2][0], flatPts[2][1]);
+			f3.lineTo(flatPts[5][0], flatPts[5][1]);
+			f3.lineTo(flatPts[6][0], flatPts[6][1]);
+			f3.closePath();
+			f3.fill();
+			f3.globalAlpha = transparency;
+		}
+		
+		function rotateX(inpArr,rads){
+			var transform = [[1,0,0],[0,Math.cos(rads),-1*Math.sin(rads)],[0,Math.sin(rads),Math.cos(rads)]];
+			
+			for(var i=0;i<inpArr.length;i++){
+				var point = inpArr[i];
+				var newPt = [0,0,0];
+				
+				
+				for (var j=0;j<transform.length;j++){
+					var row = transform[j];
+					newPt[j] = point[0]*row[0]+point[1]*row[1]+point[2]*row[2];
+				}
+				inpArr[i] = newPt;
+			}
+		}
+		function rotateY(inpArr,rads){
+			var transform = [[Math.cos(rads),0,Math.sin(rads)],[0,1,0],[-1*Math.sin(rads),0,Math.cos(rads)]];
+			
+			for(var i=0;i<inpArr.length;i++){
+				var point = inpArr[i];
+				var newPt = [0,0,0];
+				
+				
+				for (var j=0;j<transform.length;j++){
+					var row = transform[j];
+					newPt[j] = point[0]*row[0]+point[1]*row[1]+point[2]*row[2];
+				}
+				inpArr[i] = newPt;
+			}
+		}
+		function rotateZ(inpArr,rads){
+			var transform = [[Math.cos(rads),-1*Math.sin(rads),0],[Math.sin(rads),Math.cos(rads),0],[0,0,1]];
+			
+			for(var i=0;i<inpArr.length;i++){
+				var point = inpArr[i];
+				var newPt = [0,0,0];
+				
+				
+				for (var j=0;j<transform.length;j++){
+					var row = transform[j];
+					newPt[j] = point[0]*row[0]+point[1]*row[1]+point[2]*row[2];
+				}
+				inpArr[i] = newPt;
+			}
+		}
+		
+		
+		function initCube(inpArr){
+			inpArr.push([1,-1,-1]);
+			inpArr.push([1,1,-1]);
+			inpArr.push([1,1,1]);
+			inpArr.push([1,-1,1]);
+			inpArr.push([-1,1,-1]);
+			inpArr.push([-1,1,1]);
+			inpArr.push([-1,-1,1]);
+		}
+		
+		function removeSwatches(){
+			var name = "spacer";
+			if (document.getElementById(name)){
+				var olddiv = document.getElementById(name);
+				document.body.removeChild(olddiv);
+			}
+			
+			for(var i=0;i<6;i++){
+				var name = "swatch"+i.toString();
+				if (document.getElementById(name)){
+					var olddiv = document.getElementById(name);
+					document.body.removeChild(olddiv);
+				}
+			}
+		}
+		
+		function diplaySwatches(){
+			var spacer = document.createElement("div");
+			spacer.id = "spacer";
+			spacer.style.float = "left";
+			spacer.style.width = "100px";
+			spacer.style.height = "10px";
+			spacer.style.clear = "left";
+			document.body.appendChild(spacer);
+			
+			for(var i=0;i<6;i++){
+				var div = document.createElement("div");
+				div.id = "swatch"+i.toString();
+				if (i==0){
+					div.style.clear = "left";
+				}
+				else{
+					
+				}
+				div.style.float = "left";
+				div.style.width = "100px";
+				div.style.height = "100px";
+				div.style.background = colors[i];
+				div.style.color = "black";
+				div.innerHTML = colors[i].toString();
+				
+				document.body.appendChild(div);
+			}
+			
+		}
+		
+    </script>
+	
+  </body>
+</html>

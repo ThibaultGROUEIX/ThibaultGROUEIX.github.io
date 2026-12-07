@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    <title>AtlasNet: A Papier-M&acirc;ch&eacute; Approach to Learning 3D Surface Generation</title>
+    <link rel="icon" type="image/jpg" href="logo_enpc_small.png">
+
+    <!-- Bootstrap Core CSS -->
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" media="screen" href="css/style.css">
+    <link rel='stylesheet' type='text/css' media='screen' href='css/font-awesome.min.css' />
+    <script async defer src="https://buttons.github.io/buttons.js"></script>
+
+    <!-- Custom CSS -->
+    <link href="css/main.css" media="screen" rel="stylesheet">
+
+    <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+    <!--[if lt IE 9]>
+        <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+        <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
+    <![endif]-->
+
+</head>
+<body>
+
+
+    <!-- particles.js container -->
+
+<style type="text/css">
+.inner {
+  position: absolute;
+  /*height: 50%;*/
+  width: 100%;
+  opacity: 0.5;
+
+}
+.outer {
+  position: relative;
+  /*height: 50%;*/
+  width: 100%;
+}
+</style>
+
+    <div class="outer">
+    <div id="particles-js" class="inner">    </div>
+    <div class="container">
+        <h1>AtlasNet: A Papier-M&acirc;ch&eacute; Approach to Learning 3D Surface Generation  &nbsp; &nbsp; &nbsp; <small> <i><a href="http://cvpr2018.thecvf.com/"> CVPR 2018 </a> <b>spotlight</b>, <a href="https://project.inria.fr/paiss/">PAISS</a> <b>Best Poster Award</b></i></small> </h1>
+<ul id='menu2' class='menu2'>
+            <li><a href="http://imagine.enpc.fr/~groueixt/">Thibault Groueix</a></li>
+            <li><a href="https://techmatt.github.io/">Matthew Fisher</a></li>
+            <li><a href="http://vovakim.com/">Vladimir G. Kim</a></li>
+            <li> <a href="http://bryanrussell.org/">Bryan C. Russell</a></li>
+            <li> <a href="http://imagine.enpc.fr/~aubrym/">Mathieu Aubry</a></li>
+        </ul>       
+
+
+
+<!--         <h4>Given one single still view of an object, the network generates a surface representation of the object in 3D and a mesh.</h4>
+ -->        <br>
+        <p><img class="img-thumbnail img-responsive" src="imgs/teaser.small.png" alt="Overview">
+          <em>Given input as either a 2D image or a 3D point cloud (a), we automatically generate a corresponding 3D mesh (b) and its atlas parameterization (c). We can use the recovered mesh and atlas to apply texture to the output shape (d) as well as 3D print the results (e).</em></p>
+          <br>
+      <ul id='menu' class='menu'>
+            <li><a href="https://arxiv.org/abs/1802.05384">PDF</a></li>
+            <li> <a href="https://github.com/ThibaultGROUEIX/AtlasNet">Code</a></li>
+            <li><a onclick="console.log('Download_PDF'); var that=this; ga('send', 'event', 'Download','Poster_cvpr',this.href);setTimeout(function(){location.href=that.href;},400); return false;" href="./atlasnet_poster.pdf"> Poster </a></li>
+            <li><a onclick="console.log('Download_PDF'); var that=this; ga('send', 'event', 'Download','slides_cvpr',this.href);setTimeout(function(){location.href=that.href;},400); return false;" href="https://drive.google.com/file/d/1wMY3tCp-nHFOaD1H24JnbADvcz8F3lBw/view"> Slides </a></li>
+            <li> <a href="http://imagine.enpc.fr/~deprellt/atlasnet2/">AtlasnetV2</a></li>
+        </ul>
+   <a href="https://twitter.com/share" class="twitter-share-button"
+   data-text="Nice paper on 3D mesh generation from a single image. @PyTorch code and pre-trained models available!"
+   data-url="http://imagine.enpc.fr/~groueixt/atlasnet/"
+   data-via="thibaultgroueix" data-related="thibaultgroueix"
+   data-show-count="true">Tweet</a>
+
+      <script async src="//platform.twitter.com/widgets.js" charset="utf-8"></script>
+
+      <a class="github-button" href="https://github.com/ThibaultGROUEIX/AtlasNet"
+   data-show-count="true"
+   aria-label="Star ThibaultGROUEIX/AtlasNet on GitHub">Star</a>       
+  </div></div>
+    <div class="container">
+
+
+      <style type="text/css">
+
+      .border{
+        border-top: 3px solid red;
+        padding-top: 40px;
+      }
+      </style>
+
+
+
+      <h2 class="border">Abstract</h2>
+      <p>We introduce a method for learning to generate the surface of 3D shapes.
+      Our approach represents a 3D shape as a collection of parametric surface elements and, in contrast to methods generating voxel grids or point clouds, naturally infers a surface representation of the shape.
+      Beyond its novelty, our new shape generation framework, AtlasNet, comes with significant advantages, such as improved precision and generalization capabilities, and the possibility to generate a shape of arbitrary resolution without memory issues.
+      We demonstrate these benefits and compare to strong baselines on the ShapeNet benchmark for two applications: (i) auto-encoding shapes, and (ii) single-view reconstruction from a still image.
+      We also provide results showing its potential for other applications, such as morphing, parametrization, super-resolution, matching, and co-segmentation.</p>
+
+
+		<h2 class="border"> Video</h2>
+		        <center>
+              <!-- <iframe type = "text/html" width="960" height = "540" src="https://www.youtube.com/embed/SRtTW-BgvZ0?version=3&vq=hd1080&html5=1" frameborder="0" allowfullscreen>-->
+              <!-- <iframe type = "text/html" width="800" height = "540" src="https://www.youtube.com/embed/rwCIRu_hAJ8?version=3&vq=hd1080&html5=1" frameborder="0" allowfullscreen>  -->
+              <!-- <iframe type = "text/html" width="1080" height = "540" src="https://www.youtube.com/embed/rwCIRu_hAJ8?version=3&vq=hd1080&html5=1" frameborder="0" allowfullscreen> -->
+              	<!-- <iframe width="854" height="480" src="https://www.youtube.com/embed/HKcexXT5mEM?ecver=1" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe> -->
+              <iframe type = "text/html" width="960" height = "540" src="https://www.youtube.com/embed/_jnUX1pLCFM?ecver=1 frameborder="0.5" style = "border-color: #000000" allowfullscreen></iframe>
+            </center>
+
+        <h2 class="border">Citing this work</h2>
+        <p>If you find this work useful in your research, please consider citing :</p>
+        <pre><code>@inproceedings{groueix2018,
+          title={{AtlasNet: A Papier-M\^ach\'e Approach to Learning 3D Surface Generation}},
+          author={Groueix, Thibault and Fisher, Matthew and Kim, Vladimir G. and Russell, Bryan and Aubry, Mathieu},
+          booktitle={Proceedings IEEE Conf. on Computer Vision and Pattern Recognition (CVPR)},
+          year={2018}
+        }</code></pre>
+
+
+
+        <h2 class="border">Method</h2>
+
+        <p>Traditionally, 3D reconstruction have been done using voxelised representations or point-clouds. In this work, we propose to directly learn a surface representation by deforming a set of surface elements, the "learnable parameterizations".</code> (3D-R2N2).</p>
+
+        <table><thead>
+        <tr>
+        <td align="center">(a) <b> Baseline </b></td>
+        <td align="center">(b) <b> AtlasNet : 1 learnt parameterization </b></td>
+        <td align="center">(b) <b> AtlasNet : K learnt parameterization </b></td>
+        </tr>
+        </thead><tbody>
+        <tr>
+        <td align="center"><a href="imgs/overview/baselineb.png" target="_blank"><img class="img-responsive" src="imgs/overview/baselineb.small.png" alt="Baseline"></a></td>
+        <td align="center"><a href="imgs/overview/ours_1b.png" target="_blank"><img class="img-responsive" src="imgs/overview/ours_1b.small.png" alt="Ours 1 learnable parameterization"></a></td>
+        <td align="center"><a href="imgs/overview/ours_Kc.png" target="_blank"><img class="img-responsive" src="imgs/overview/ours_Kc.small.png" alt="Ours 1 learnable parameterization"></a></td>
+        </tr>
+        </tbody></table>
+
+        <p><em><b>Shape generation approaches.</b> All methods take as input a latent shape representation (that can be learnt jointly with a reconstruction objective) and generate as output a set of points. (a) <b>A baseline</b> deep architecture would simply decode this latent representation into a set of points of a given size. (b) <b>Our approach</b> takes as additional input a 2D point sampled uniformly in the unit square and uses it to generate a single point on the surface. Our output is thus the continuous image of a planar surface, from which the topology can easily be transferred. In particular, we can easily infer a mesh of arbitrary resolution on the generated surface elements. (c) This strategy can be <b>repeated multiple times</b> to represent a 3D shape as the union of several surface elements.</em></p>
+
+        <h2 class="border">Results</h2>
+        <br>
+<!-- Result viewers (viewer-svr, viewer-autoencoder) removed from the server to save space; excluded in ExclusionRsync -->
+        <h2 class="border">Properties</h2>
+        <p><img class="img-thumbnail img-responsive" src="imgs/properties.png" alt="properties">
+        <em>AtlasNet can generate surfaces at arbitrary resolution (a). We observe a strong correspondence between the patches across different shapes (b). The learnable parameterizations are well-suited for distortion minimization (AQP TODO reference) and good UV parameterization are obtained.</em></p>
+
+        <h2 class="border">Single View Reconstruction exemples and comparisojn with state-of-the-art</h2>
+<style>
+.divLast
+{
+   top: 0px;
+   margin: 0 auto;
+   border-width: 2px;
+   /*border-bottom: 2px blue dotted;*/
+   width: 100%;
+}
+</style>
+
+
+        <!-- <h3> <b> Learning to generate a surface from <i>one sphere</i> and <i>25 planar squares</i> </h3>
+        <div class='divLast'>
+        <p>
+        <video style="display:inline-block" width="320" height="240" controls>
+          <source src="video/mesh_morphing.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+        </video>
+            <video style="display:inline-block" width="320" height="240" controls>
+          <source src="video/mesh_morphing.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+        </video> <br>
+        <em> </b> By interpoling the latent code of an autoencoder, we're able to make a smooth transition from one shape to another, which demonstrate the stability of our latent space (nice in full screen).</em>
+        </p>
+        </div> -->
+
+
+
+        <p><img class="img-thumbnail img-responsive" src="imgs/svr.png" alt="svr">
+        <em> <b> Single-view reconstruction comparison:</b> From a 2D RGB image (a), 3D-R2N2 reconstructs a voxel-based 3D model (b), PointSetGen a point cloud based 3D model (c), and our AtlasNet a triangular mesh (d). pt</em></p>
+
+        <p> <a href="PSG.html">PointSetGen alignment results with ICP.</a></p>
+        <p> <a href="https://cloud.enpc.fr/s/3a7Xg9RzIsgmofw">PointSetGen alignment results with ICP (meshes).</a></p>
+
+      <h2 class="border">Video</h2>
+      <div class='divLast'>
+      <p>
+       <br>
+      </p>
+      </div>
+      <div class="container">
+        <div class="row">
+          <div class="col-sm-3" > <iframe width="256" src="https://www.youtube.com/embed/xN9dPVleJxM?ecver=1" frameborder="0" allow="encrypted-media" allowfullscreen></iframe>
+         </div>
+         <div class="col-sm-3"> <iframe width="256" src="https://www.youtube.com/embed/aSiCVzCz-JY?ecver=1" frameborder="0" allow="encrypted-media" allowfullscreen></iframe>
+         </div>
+          <div class="col-sm-3"> <iframe width="256" src="https://www.youtube.com/embed/l_uPyhwH9T0?ecver=1" frameborder="0" allow="encrypted-media" allowfullscreen></iframe>
+         </div>
+          <div class="col-sm-3"> <iframe width="256" src="https://www.youtube.com/embed/VjEIJHBCPio?ecver=1" frameborder="0" allow="encrypted-media" allowfullscreen></iframe>
+         </div>
+        </div>
+        <div class="row">
+          <div class="col-sm-3" > <iframe width="256" src="https://www.youtube.com/embed/26tqriI8P00?ecver=1" frameborder="0" allow="encrypted-media" allowfullscreen></iframe>
+         </div>
+         <div class="col-sm-3"> <iframe width="256" src="https://www.youtube.com/embed/oQ1nhKCt5gw?ecver=1" frameborder="0" allow="encrypted-media" allowfullscreen></iframe>
+         </div>
+          <div class="col-sm-3"> <iframe width="256" src="https://www.youtube.com/embed/xTNTNdMzL-w?ecver=1" frameborder="0" allow="encrypted-media" allowfullscreen></iframe>
+         </div>
+          <div class="col-sm-3"> <iframe width="256" src="https://www.youtube.com/embed/kp59GLjZUWM?ecver=1" frameborder="0" allow="encrypted-media" allowfullscreen></iframe>
+         </div>
+        </div>
+        <div class="row">
+          <div class="col-sm-3" > <iframe width="256" src="https://www.youtube.com/embed/_RAm2v_UhQc?ecver=1" frameborder="0" allow="encrypted-media" allowfullscreen></iframe>
+         </div>
+         <div class="col-sm-3"> <iframe width="256" src="https://www.youtube.com/embed/ZhLUiI_UtM4?ecver=1" frameborder="0" allow="encrypted-media" allowfullscreen></iframe>
+         </div>
+          <div class="col-sm-3"> <iframe width="256" src="https://www.youtube.com/embed/n4xn4ADOvfw?ecver=1" frameborder="0" allow="encrypted-media" allowfullscreen></iframe>
+         </div>
+          <div class="col-sm-3"> <iframe width="256" src="https://www.youtube.com/embed/3aeTkos6QQs?ecver=1" frameborder="0" allow="encrypted-media" allowfullscreen></iframe>
+         </div>
+        </div>
+
+        <div class="row">
+          <div class="col-sm-4"> </div>
+          <div class="col-sm-3"> <iframe width="256" src="https://www.youtube.com/embed/yFrBmwRXKGY?ecver=1" frameborder="0" allow="encrypted-media" allowfullscreen></iframe>
+         </div>
+        </div>
+      </div>
+      <em> </b> By interpoling the latent code of an autoencoder, we're able to make a smooth transition from one shape to another, which demonstrate the stability of our latent space (nice in full screen).</em>
+
+        <h2 class="border">Code</h2>
+
+        <p>We provide source codes for the project on <a href="http://github.com/ThibaultGROUEIX/AtlasNet">http://github.com/ThibaultGROUEIX/AtlasNet</a>.</p>
+
+        <h2 class="border">Datasets</h2>
+
+        <p>We used <a href="http://shapenet.cs.stanford.edu">ShapeNet</a> 3D models, and rendered views from 3D-R2N2, available below.</p>
+
+        <ul>
+        <li>ShapeNet rendered images, corresponding 3D point-clouds, and normalized meshes TODO <a href="ftp://cs.stanford.edu/cs/cvgl/ShapeNetRendering.tgz">ftp://cs.stanford.edu/cs/cvgl/ShapeNetRendering.tgz</a></li>
+        <li>ShapeNet voxelized models <a href="ftp://cs.stanford.edu/cs/cvgl/ShapeNetVox32.tgz">ftp://cs.stanford.edu/cs/cvgl/ShapeNetVox32.tgz</a></li>
+        </ul>
+
+        <h2 class="border">Additional references</h2>
+        <br>
+      <ul id='menu' class='menu2'>
+        <li><a href="https://research.adobe.com/a-papier-mache-approach-to-learning-3d-surface-generation/">Adobe Research Blog</a></li>
+        <li><a href="https://hal.inria.fr/hal-01718933v1">HAL pdf link</a></li>
+
+
+        </ul>
+        <br>
+        
+    </div>
+
+        <!-- scripts -->
+        <script src="js/particles.js"></script>
+        <script src="js/app.js"></script>
+
+        <!-- stats.js -->
+        <!-- <script src="js/lib/stats.js"></script> -->
+        <script>
+          var count_particles, stats, update;
+          stats = new Stats;
+          stats.setMode(0);
+          stats.domElement.style.position = 'absolute';
+          stats.domElement.style.left = '0px';
+          stats.domElement.style.top = '0px';
+          document.body.appendChild(stats.domElement);
+          count_particles = document.querySelector('.js-count-particles');
+          update = function() {
+            stats.begin();
+            stats.end();
+            if (window.pJSDom[0].pJS.particles && window.pJSDom[0].pJS.particles.array) {
+              count_particles.innerText = window.pJSDom[0].pJS.particles.array.length;
+            }
+            requestAnimationFrame(update);
+          };
+          requestAnimationFrame(update);
+        </script>
+        <script type="text/javascript" src="../script/analytics.js"></script>
+<style type="text/css">
+  
+.footer-distributed{
+  background-color: #404040;
+  box-shadow: 0 1px 1px 0 rgba(0, 0, 0, 0.12);
+  box-sizing: border-box;
+  width: 100%;
+  text-align: left;
+  font: bold 16px sans-serif;
+
+  padding: 55px 50px;
+  margin-top: 80px;
+}
+
+.footer-distributed .footer-left,
+.footer-distributed .footer-center,
+.footer-distributed .footer-right{
+  display: inline-block;
+  vertical-align: top;
+}
+
+/* Footer left */
+
+.footer-distributed .footer-left{
+  width: 40%;
+}
+
+/* The company logo */
+
+.footer-distributed h3{
+  color:  #ffffff;
+  font: normal 36px 'Cookie', cursive;
+  margin: 0;
+}
+
+.footer-distributed h3 span{
+  color:  #5383d3;
+}
+
+/* Footer links */
+
+.footer-distributed .footer-links{
+  color:  #ffffff;
+  margin: 20px 0 12px;
+  padding: 0;
+}
+
+.footer-distributed .footer-links a{
+  display:inline-block;
+  line-height: 1.8;
+  text-decoration: none;
+  color:  inherit;
+}
+
+.footer-distributed .footer-company-name{
+  color:  #8f9296;
+  font-size: 14px;
+  font-weight: normal;
+  margin: 0;
+}
+
+/* Footer Center */
+
+.footer-distributed .footer-center{
+  width: 35%;
+}
+
+.footer-distributed .footer-center i{
+  background-color:  #33383b;
+  color: #ffffff;
+  font-size: 25px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  text-align: center;
+  line-height: 42px;
+  margin: 10px 15px;
+  vertical-align: middle;
+}
+
+.footer-distributed .footer-center i.fa-envelope{
+  font-size: 17px;
+  line-height: 38px;
+}
+
+.footer-distributed .footer-center p{
+  display: inline-block;
+  color: #ffffff;
+  vertical-align: middle;
+  margin:0;
+}
+
+.footer-distributed .footer-center p span{
+  display:block;
+  font-weight: normal;
+  font-size:14px;
+  line-height:2;
+}
+
+.footer-distributed .footer-center p a{
+  color:  #5383d3;
+  text-decoration: none;;
+}
+
+
+/* Footer Right */
+
+.footer-distributed .footer-right{
+  width: 20%;
+}
+
+.footer-distributed .footer-company-about{
+  line-height: 20px;
+  color:  #92999f;
+  font-size: 13px;
+  font-weight: normal;
+  margin: 0;
+}
+
+.footer-distributed .footer-company-about span{
+  display: block;
+  color:  #ffffff;
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.footer-distributed .footer-icons{
+  margin-top: 25px;
+}
+
+.footer-distributed .footer-icons a{
+  display: inline-block;
+  width: 35px;
+  height: 35px;
+  cursor: pointer;
+  background-color:  #33383b;
+  border-radius: 2px;
+
+  font-size: 20px;
+  color: #ffffff;
+  text-align: center;
+  line-height: 35px;
+
+  margin-right: 3px;
+  margin-bottom: 5px;
+}
+
+/* If you don't want the footer to be responsive, remove these media queries */
+/*
+@media (max-width: 880px) {
+
+  .footer-distributed{
+    font: bold 14px sans-serif;
+  }
+
+  .footer-distributed .footer-left,
+  .footer-distributed .footer-center,
+  .footer-distributed .footer-right{
+    display: block;
+    width: 100%;
+    margin-bottom: 40px;
+    text-align: center;
+  }
+
+  .footer-distributed .footer-center i{
+    margin-left: 0;
+  }
+*/
+/*}*/
+
+  
+</style>
+<footer class="footer-distributed">
+
+      <div class="footer-left">
+
+        <h3><a href="http://imagine.enpc.fr/">LIGM - ENPC - UPE</a></h3>
+
+      </div>
+
+      <div class="footer-center">
+
+
+        <div>
+          <h3> 16th February 2018</h3>
+            <p class="footer-company-name">Made by Thibault Groueix</p>
+          <i class="fa fa-envelope"></i>
+          <p><a href="mailto:thibaultgroueix@orange.fr">thibault <font color=#A32626> dot </font> groueix <font color=#A32626> dot </font> 2012 <font color=#A32626> at </font> polytechnique <font color=#A32626> dot </font> org</a></p>
+
+        </div>
+
+      </div>
+
+      <div class="footer-right">
+
+        <h3><a href="https://research.adobe.com/"> Adobe Research</a></h3>
+
+      </div>
+
+    </footer>
+
+</body>
+</html>

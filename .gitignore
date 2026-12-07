@@ -1,0 +1,71 @@
+# Generated from ExclusionRsync (same rules as the rsync push), plus git-only entries
+
+.git
+*.t7
+*.eps
+*weight*png
+*.ply
+*.pth
+results
+_site
+_site/*
+# Old AtlasNet 3D result viewers (~5.3 GB), no longer served
+/atlasnet/viewer-autoencoder/
+/atlasnet/viewer-svr/
+# Local junk / caches, never needed on the server
+/.mypy_cache/
+/.jekyll-cache/
+.DS_Store
+/Screenshot 2025-09-01 at 12.40.35 PM.png
+/Screenshot 2025-09-01 at 12.40.35 PM 2.png
+/backup.tex
+/preamble.tex
+/index_back.html
+/test_jekill.html
+/ty.html
+# Large files (>1 MB) not linked from any page (Dec 2026 cleanup)
+/talks/meta_facebook_interview_jan25_Control_3D_Gen.pptx
+/data/sif/gilleskahn.mp4
+/talks/Escher_SIGGRAPH_2024.pptx
+/data/posebert/summit.pptx
+/data/posebert/mano.mp4
+/data/posebert/fab_thib_playing.mp4
+/talks/fast_forward_splat_and_replace.mp4
+/thesis/IMG_2242.png
+/photo/mugshot.jpg
+/text_deformer/vertical/postertextdeformer copy.ai
+/photo/tibo_photoshoot_2024_adobe.jpeg
+/text_deformer/PDF/postertextdeformer.png
+/text_deformer/postertextdeformer.png
+/3D-CODED/eccvposter.pptx
+/3D-CODED/PA/timberframe_recons.obm
+/photo/mugshot_2.jpg
+/atlasnet/imgs/teaser.pdf
+/data/video/sponza_jbu64spp.mp4
+/data/path_tracing_dolphin.png
+/data/dolphin/savept1.ppm
+/data/dolphin/savept.ppm
+/data/dolphin/savejbu.ppm
+/data/dolphin/savedl.ppm
+/data/dolphin/save.ppm
+/photo/id_high_res.jpg
+/elementary_structure/white.gif
+/data/teaser_orig.pdf
+/text_deformer/sneak_escher.png
+/atlasnet/atlasnet-lowres.pdf
+/escher/static/images/icon/multitile.zip
+/text_deformer/PDF/Artboard 1.pdf
+/3D-CODED/correspondences-min.zip
+/elementary_structure/atlasv2.gif
+/data/tutte.png
+/thesis/IMG_2242.jpg
+/thesis/thesis_image.pptx
+# Slide decks live on Google Drive ("Website slides" folder), linked from the pages
+*.pptx
+
+# git-only
+.DS_Store
+ExclusionRsync
+.jekyll-cache/
+.mypy_cache/
+README.md

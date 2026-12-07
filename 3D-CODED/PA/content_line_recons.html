@@ -1,0 +1,196 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<head>
+  <meta http-equiv="content-type" content="text/html; charset=utf-8">
+</head>
+<h1><a href="index.html?page=publications" class="publication-return">Publications</a> &rarr; Surface Reconstruction from Line Segments</h1>
+
+<div id="renderers-container">
+  <div title="Reconstruction example" id="container">
+    <div id="container-top">
+      <h4 id="render-title">Input lines/Output mesh</h4>
+      Lines
+      <input id=inpWidth type=range min=-1 max=1 step=0.01 value=0 ></input>
+      Mesh
+    </div>
+  </div>
+
+</div>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js" type="text/javascript"></script>
+<script src="../old/Detector.js"></script>
+<script src="../old/three.min.js"></script>
+<script src="../old/OBJLoader.js"></script>
+<script src="../old/OrbitControls.js"></script>
+<script src="../old/OBJLoader.js"></script>
+<script src="../old/OBMLoader.min.js"></script>
+<script>
+  /* pour les vieelle merde qui supporte pas WebGL*/
+  if (!Detector.webgl)
+  {
+    Detector.addGetWebGLMessage();
+  }
+
+  /* variables non typées*/
+  var container;
+  var windowX = document.getElementById("renderers-container").offsetWidth/1.2;
+  var windowY = document.getElementById("renderers-container").offsetWidth/1.2;
+  /* document.getElementById gives you the id or class of an object in your html*/
+
+  var camera, controls, scene, renderer;
+  var lighting, ambient, keyLight, fillLight, backLight;
+
+  init();
+  animate();
+
+
+  function init()
+  {
+
+    container = document.getElementById('container');
+
+    /* Camera */
+
+    camera = new THREE.PerspectiveCamera(10, 1, 0.1, 2500);
+    camera.position.set( 5, 5, -10 );
+
+    var localPlane = new THREE.Plane( new THREE.Vector3( 1, 1, 0 ), 0. ); /* Define clipping planes defined by normal and signed distance to origin*/
+
+    var localPlane2 = new THREE.Plane( new THREE.Vector3( -1, -1, 0 ), 0. );
+
+    /* Scene */
+
+    scene = new THREE.Scene();
+    lighting = true;
+
+    ambient = new THREE.AmbientLight(0xffffff, 0.5);
+    scene.add(ambient);
+
+    keyLight = new THREE.DirectionalLight(new THREE.Color('hsl(30, 100%, 75%)'), 1.0);
+    keyLight.position.set(-100, 0, 100);
+
+    fillLight = new THREE.DirectionalLight(0xffffff, 0.15);
+    fillLight.position.set(100, 0, 100);
+    fillLight1 = new THREE.DirectionalLight(0xffffff, 0.15);
+    fillLight.position.set(100, 50, 100);
+    fillLight2 = new THREE.DirectionalLight(0xffffff, 0.15);
+    fillLight.position.set(100, -50, 100);
+    fillLight3 = new THREE.DirectionalLight(0xffffff, 0.15);
+    fillLight.position.set(100, 50, -100);
+    fillLight4 = new THREE.DirectionalLight(0xffffff, 0.15);
+    fillLight.position.set(100, -50, -100);
+
+
+    backLight = new THREE.DirectionalLight(0xffffff, 1.0);
+    backLight.position.set(100, 0, -100).normalize();
+
+    scene.add(keyLight, fillLight, backLight , fillLight1, fillLight2, fillLight3, fillLight4);
+
+    /* Lines */
+
+    var material = new THREE.LineBasicMaterial( {
+                       color: 0xffffff,
+                       opacity: 0.5,
+                       clippingPlanes: [localPlane2], /* Poitn clef, moi j'envoie mes 8 plans ici*/
+                       clipShadows: true
+    } );
+
+    $.ajax({
+        url: "./line3dpp_lines_simple.json",
+        type: 'get',
+        dataType: 'json',
+        success: function(data) {
+          all_lines = data.lines;
+          geometry = new THREE.Geometry();
+          for(var i = 0, max = data.lines.length; i < max; i++)
+          {
+            var pt1 = new Object();
+            var factor = 1.3;
+            var offset = 0.015;
+            pt1.x = factor*data.lines[i][0][0] - offset;
+            pt1.y = factor*data.lines[i][0][1];
+            pt1.z = factor*data.lines[i][0][2];
+            var pt2 = new Object();
+            pt2.x = factor*data.lines[i][1][0] - offset;
+            pt2.y = factor*data.lines[i][1][1];
+            pt2.z = factor*data.lines[i][1][2];
+            geometry.vertices.push(pt1);
+            geometry.vertices.push(pt2);
+          }
+          line = new THREE.LineSegments(geometry, material);
+          scene.add(line);
+        } });
+
+    /* Model */
+
+    //objLoader = new THREE.OBJLoader();
+    objLoader = new THREE.OBMLoader();
+    objLoader.load('./112RecBestRoti-87.obm', function (object) {
+	object.name = 'object';
+        object.traverse( function ( child ) {
+                           if ( child instanceof THREE.Mesh ) {
+                             child.material.clippingPlanes = [localPlane];
+                             child.material.clipShadows = true;
+                           }});
+	scene.add(object);
+    });
+
+    /* Renderer */
+
+    renderer = new THREE.WebGLRenderer();
+    renderer.setPixelRatio(window.devicePixelRatio);
+    renderer.setSize(windowX, windowY);
+    renderer.setClearColor(new THREE.Color("hsl(0, 100%, 1%)")); /* Background color*/
+    renderer.localClippingEnabled = true;  /* HYPER IMPORTANT */
+
+    container.appendChild(renderer.domElement);
+
+    /* Controls */
+
+    controls = new THREE.OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.25;
+    controls.enableZoom = true;
+
+    /* Events */
+
+    window.addEventListener('resize', onWindowResize, false);
+
+    /* Gui */
+
+    var inpWidth = document.getElementById('inpWidth'); /*slider*/
+    inpWidth.oninput = function () {
+                var v = inpWidth.value;
+	              localPlane.constant = v;
+                localPlane2.constant = -v
+	    };
+
+  }
+
+  function onWindowResize()
+  {
+    windowX = document.getElementById("renderers-container").offsetWidth / 1.2;
+    windowY = document.getElementById("renderers-container").offsetWidth / 1.2;
+
+    camera.aspect = windowX / windowY;
+    camera.updateProjectionMatrix();
+
+    renderer.setSize(windowX, windowY);
+
+  }
+
+  function animate()
+  {
+
+    requestAnimationFrame(animate);
+
+    controls.update();
+
+    render();
+
+  }
+
+  function render()
+  {
+    renderer.render(scene, camera);
+  }
+</script>

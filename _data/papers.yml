@@ -1,0 +1,1993 @@
+- "title": "Discovering 3D Symmetries via Geometric Consistency"
+  "authors":
+  - "Nicolas Violante"
+  - "Thibault Groueix"
+  - "Thomas Leimk\xFChler"
+  - "Vincent Lepetit"
+  "links":
+    "pdf": "https://arxiv.org/abs/2612.06421"
+  "venue": "ArXiv"
+  "identifier": "2612.06421"
+  "tag": "symmetries"
+  "year": !!int "2026"
+  "abstract": "Symmetries are transformations that map a shape, or a subregion of\
+    \ it, into itself. We exploit this general geometric definition to detect reflective\
+    \ and rotational symmetries, global and partial, without any symmetry annotation.\
+    \ For partial symmetries, both the symmetry and its region of validity must be\
+    \ estimated. Our key observation is that, on a point cloud, both can be jointly\
+    \ represented and optimized using superquadric primitives that define the regions\
+    \ of validity and symmetry transformation. Together with an image-to-3D model\
+    \ we can detect 3D partial and global symmetries from a single image. We also\
+    \ use this definition as a unsupervised loss to train a feedforward detector of\
+    \ global 3D symmetries from single images, using synthetic renderings paired with\
+    \ complete point clouds for training. Code and data will be made available."
+  "authors_list":
+  - "name": "N. Violante"
+    "equal": !!int "0"
+    "webpage": "https://nviolante25.github.io/"
+  - "name": "T. Groueix"
+    "equal": !!int "0"
+    "webpage": "https://imagine.enpc.fr/~groueixt/"
+  - "name": "T. Leimk\xFChler"
+    "equal": !!int "0"
+    "webpage": "https://visrep.rwth-aachen.de/"
+  - "name": "V. Lepetit"
+    "equal": !!int "0"
+    "webpage": "https://vincentlepetit.github.io/"
+  "id": "0"
+  "bibtex": "@article{symmetries_Violante_2026,\n author = {Violante, Nicolas and\
+    \ Groueix, Thibault and Leimk\xFChler, Thomas and Lepetit, Vincent},\n title =\
+    \ {Discovering 3D Symmetries via Geometric Consistency},\n journal = {arXiv preprint\
+    \ arXiv:2612.06421},\n year = {2026},\n }"
+- "thumbnail": "./img/worldgen.png"
+  "title": "WorldGen: From Text to Traversable and Interactive 3D Worlds"
+  "authors":
+  - "Dilin Wang"
+  - "Hyunyoung Jung"
+  - "Tom Monnier"
+  - "Kihyuk Sohn"
+  - "Chuhang Zou"
+  - "Xiaoyu Xiang"
+  - "Yu-Ying Yeh"
+  - "Di Liu"
+  - "Zixuan Huang"
+  - "Thu Nguyen-Phuoc"
+  - "Yuchen Fan"
+  - "Sergiu Oprea"
+  - "Ziyan Wang"
+  - "Roman Shapovalov"
+  - "Nikolaos Sarafianos"
+  - "Thibault Groueix"
+  - "Antoine Toisoul"
+  - "Prithviraj Dhar"
+  - "Xiao Chu"
+  - "Minghao Chen"
+  - "Geon Yeong Park"
+  - "Mahima Gupta"
+  - "Yassir Azziz"
+  - "Rakesh Ranjan"
+  - "Andrea Vedaldi"
+  "links":
+    "pdf": "https://arxiv.org/abs/2511.16825"
+    "blog": "https://www.meta.com/en-gb/blog/worldgen-3d-world-generation-reality-labs-generative-ai-research/"
+  "venue": "CVPR"
+  "tag": "worldgen"
+  "year": !!int "2026"
+  "abstract": "We introduce WorldGen, a system that enables the automatic creation\
+    \ of large-scale, interactive 3D worlds directly from text prompts. Our approach\
+    \ transforms natural language descriptions into traversable, fully textured environments\
+    \ that can be immediately explored or edited within standard game engines. By\
+    \ combining LLM-driven scene layout reasoning, procedural generation, diffusion-based\
+    \ 3D generation, and object-aware scene decomposition, WorldGen bridges the gap\
+    \ between creative intent and functional virtual spaces\u2014allowing creators\
+    \ to design coherent, navigable worlds without manual modeling or specialized\
+    \ 3D expertise. The system is fully modular and supports fine-grained control\
+    \ over layout, scale, and style, producing worlds that are geometrically consistent,\
+    \ visually rich, and efficient to render in real time. This work represents a\
+    \ step towards accessible, generative world-building at scale, advancing the frontier\
+    \ of 3D generative AI for applications in gaming, simulation, and immersive social\
+    \ environments."
+  "authors_list":
+  - "name": "D. Wang"
+    "equal": !!int "0"
+    "webpage": "https://wdilin.github.io/"
+  - "name": "H. Jung"
+    "equal": !!int "0"
+    "webpage": "https://hyblue.github.io/"
+  - "name": "T. Monnier"
+    "equal": !!int "0"
+    "webpage": "https://tmonnier.com/"
+  - "name": "K. Sohn"
+    "equal": !!int "0"
+    "webpage": "https://sites.google.com/site/kihyuksml/"
+  - "name": "C. Zou"
+    "equal": !!int "0"
+    "webpage": "https://zouchuhang.github.io/"
+  - "name": "X. Xiang"
+    "equal": !!int "0"
+    "webpage": "https://engineering.purdue.edu/people/xiaoyu.xiang.1"
+  - "name": "Y. Yeh"
+    "equal": !!int "0"
+    "webpage": "https://yuyingyeh.github.io/"
+  - "name": "D. Liu"
+    "equal": !!int "0"
+    "webpage": "https://lsn33096.github.io/index.html"
+  - "name": "Z. Huang"
+    "equal": !!int "0"
+    "webpage": "https://zixuanh.com/"
+  - "name": "T. Nguyen-Phuoc"
+    "equal": !!int "0"
+    "webpage": "https://www.monkeyoverflow.com/"
+  - "name": "Y. Fan"
+    "equal": !!int "0"
+    "webpage": "https://ychfan.github.io/"
+  - "name": "S. Oprea"
+    "equal": !!int "0"
+    "webpage": "https://sergiuoprea.com/"
+  - "name": "Z. Wang"
+    "equal": !!int "0"
+    "webpage": "https://ziyanw1.github.io/"
+  - "name": "R. Shapovalov"
+    "equal": !!int "0"
+    "webpage": "https://shapovalov.ro/"
+  - "name": "N. Sarafianos"
+    "equal": !!int "0"
+    "webpage": "https://nsarafianos.github.io/"
+  - "name": "T. Groueix"
+    "equal": !!int "0"
+    "webpage": "https://imagine.enpc.fr/~groueixt/"
+  - "name": "A. Toisoul"
+    "equal": !!int "0"
+    "webpage": "https://www.antoinetlc.com/"
+  - "name": "P. Dhar"
+    "equal": !!int "0"
+    "webpage": "https://sites.google.com/site/prithvirajdhar274/"
+  - "name": "X. Chu"
+    "equal": !!int "0"
+    "webpage": "https://www.linkedin.com/in/xiao-chu-9894ab5a/"
+  - "name": "M. Chen"
+    "equal": !!int "0"
+    "webpage": "https://silent-chen.github.io/"
+  - "name": "G. Y. Park"
+    "equal": !!int "0"
+    "webpage": "https://geonyeong-park.github.io/"
+  - "name": "M. Gupta"
+    "equal": !!int "0"
+    "webpage": "https://www.linkedin.com/in/mahimag/"
+  - "name": "Y. Azziz"
+    "equal": !!int "0"
+    "webpage": "https://www.linkedin.com/in/yassir-azziz-79038b107/"
+  - "name": "R. Ranjan"
+    "equal": !!int "0"
+    "webpage": "https://www.linkedin.com/in/rakesh-r-3848538/"
+  - "name": "A. Vedaldi"
+    "equal": !!int "0"
+    "webpage": "https://www.robots.ox.ac.uk/~vedaldi/"
+  "id": "1"
+  "bibtex": "@article{worldgen_Wang_2026,\n author = {Wang, Dilin and Jung, Hyunyoung\
+    \ and Monnier, Tom and Sohn, Kihyuk and Zou, Chuhang and Xiang, Xiaoyu and Yeh,\
+    \ Yu-Ying and Liu, Di and Huang, Zixuan and Nguyen-Phuoc, Thu and Fan, Yuchen\
+    \ and Oprea, Sergiu and Wang, Ziyan and Shapovalov, Roman and Sarafianos, Nikolaos\
+    \ and Groueix, Thibault and Toisoul, Antoine and Dhar, Prithviraj and Chu, Xiao\
+    \ and Chen, Minghao and Park, Geon Yeong and Gupta, Mahima and Azziz, Yassir and\
+    \ Ranjan, Rakesh and Vedaldi, Andrea},\n title = {WorldGen: From Text to Traversable\
+    \ and Interactive 3D Worlds},\n journal = {IEEE Conference on Computer Vision\
+    \ and Pattern Recognition (CVPR)},\n year = {2026},\n }"
+- "thumbnail": "./img/superfit_teaser.jpg"
+  "title": "Residual Primitive Fitting of 3D Shapes with SuperFrusta"
+  "authors":
+  - "Aditya Ganeshan"
+  - "Matheus Gadelha"
+  - "Thibault Groueix"
+  - "Vova Kim"
+  - "Zhiqin Chen"
+  - "Sid Chaudhuri"
+  - "Wang Yifan"
+  - "Daniel Ritchie"
+  "links":
+    "pdf": "https://arxiv.org/abs/2512.09201"
+    "webpage": "https://bardofcodes.github.io/superfit/"
+    "code": "https://github.com/BardOfCodes/superfit"
+  "venue": "CVPR"
+  "tag": "superfrusta"
+  "award": "Oral"
+  "year": !!int "2026"
+  "abstract": "We introduce a framework for converting 3D shapes into compact and\
+    \ editable assemblies of analytic primitives, directly addressing the persistent\
+    \ trade-off between reconstruction fidelity and parsimony. Our approach combines\
+    \ two key contributions: a novel primitive, termed SuperFrustum, and an iterative\
+    \ inference algorithm, Residual Primitive Fitting (ResFit). SuperFrustum is a\
+    \ analytical primitive that is simultaneously (1) expressive, being able to express\
+    \ various common solids such as cylinders, spheres, cones & their tapered and\
+    \ bent forms, (2) editable, being compactly parameterized with 8 parameters, and\
+    \ (3) optimizable, with a sign distance field differentiable w.r.t. its parameters\
+    \ almost everywhere. ResFit is an unsupervised procedure that interleaves global\
+    \ shape analysis with local optimization, iteratively fitting primitives to the\
+    \ unexplained residual of a shape to discover a parsimonious yet accurate decompositions\
+    \ for each input shape. On diverse 3D benchmarks, our method achieves state-of-the-art\
+    \ results, improving IoU by over 9 points while using nearly half as many primitives\
+    \ as prior work. The resulting assemblies bridge the gap between dense 3D data\
+    \ and human-controllable design, producing high-fidelity and editable shape programs."
+  "authors_list":
+  - "name": "A. Ganeshan"
+    "equal": !!int "0"
+    "webpage": "https://bardofcodes.github.io/"
+  - "name": "M. Gadelha"
+    "equal": !!int "0"
+    "webpage": "http://mgadelha.me/"
+  - "name": "T. Groueix"
+    "equal": !!int "0"
+    "webpage": "https://imagine.enpc.fr/~groueixt/"
+  - "name": "V. G. Kim"
+    "equal": !!int "0"
+    "webpage": "http://www.vovakim.com/"
+  - "name": "Z. Chen"
+    "equal": !!int "0"
+    "webpage": "https://czq142857.github.io/"
+  - "name": "S. Chaudhuri"
+    "equal": !!int "0"
+    "webpage": "https://www.cse.iitb.ac.in/~sidch/"
+  - "name": "W. Yifan"
+    "equal": !!int "0"
+    "webpage": "https://yifita.netlify.app/"
+  - "name": "D. Ritchie"
+    "equal": !!int "0"
+    "webpage": "https://dritchie.github.io/"
+  "id": "2"
+  "bibtex": "@article{superfrusta_Ganeshan_2026,\n author = {Ganeshan, Aditya and\
+    \ Gadelha, Matheus and Groueix, Thibault and Kim, Vladimir G. and Chen, Zhiqin\
+    \ and Chaudhuri, Siddhartha and Yifan, Wang and Ritchie, Daniel},\n title = {Residual\
+    \ Primitive Fitting of 3D Shapes with SuperFrusta},\n journal = {IEEE Conference\
+    \ on Computer Vision and Pattern Recognition (CVPR)},\n year = {2026},\n }"
+- "thumbnail": "./data/generativecutouts.png"
+  "title": "Generative Cutout Animation"
+  "authors":
+  - "Ivan Puhachov"
+  - "Noam Aigerman"
+  - "Thibault Groueix"
+  - "Mikhail Bessmeltsev"
+  "links":
+    "pdf": "https://onlinelibrary.wiley.com/doi/10.1111/cgf.70422"
+  "venue": "CGF"
+  "tag": "generativecutouts"
+  "year": !!int "2026"
+  "abstract": "Cutout animation is one of the earliest forms of animation, and to\
+    \ this day remains a popular technique featured in numerous films including Monty\
+    \ Python and South Park series. Most computer animation systems, however, focus\
+    \ on different styles, including cel animation, making cutout animation somewhat\
+    \ underexplored. As creating cutouts is meticulous, we propose a novel generative\
+    \ cutout animation system. Taking a skeletal animation and a text prompt as input,\
+    \ we automatically generate a 2.5D cutout rig ready for production in films and\
+    \ games. Our system optimizes cutout images with an SDS (Score Distillation Sampling)\
+    \ loss with a LoRA (Low-Rank Adaptation) prior, in multiple target poses. Naively\
+    \ optimizing an SDS loss, however, would lead to inconsistent target pose images,\
+    \ and, as a result, blurry or transparent cutouts. To address this, we introduce\
+    \ a novel optimization with techniques targeting pose and noise consistency, resulting\
+    \ in coherent target images and sharp cutouts. We validate our system by demonstrating\
+    \ a gallery of results, comparing with previous works, ablations, and other analyses.\
+    \ Once generated, our cutout rigs can be used both for the given input animation\
+    \ and repurposed for other animations or edited as independent assets."
+  "authors_list":
+  - "name": "I. Puhachov"
+    "equal": !!int "0"
+    "webpage": "https://puhachov.xyz/"
+  - "name": "N. Aigerman"
+    "equal": !!int "0"
+    "webpage": "https://noamaig.github.io/"
+  - "name": "T. Groueix"
+    "equal": !!int "0"
+    "webpage": "https://imagine.enpc.fr/~groueixt/"
+  - "name": "M. Bessmeltsev"
+    "equal": !!int "0"
+    "webpage": "https://www-labs.iro.umontreal.ca/~bmpix/"
+  "id": "3"
+  "bibtex": "@article{generativecutouts_Puhachov_2026,\n author = {Puhachov, Ivan\
+    \ and Aigerman, Noam and Groueix, Thibault and Bessmeltsev, Mikhail},\n title\
+    \ = {Generative Cutout Animation},\n journal = {Computer Graphics Forum},\n year\
+    \ = {2026},\n }"
+- "thumbnail": "./img/clutter.png"
+  "title": "Seeing Through Clutter: Structured 3D Scene Reconstruction via Iterative\
+    \ Object Removal"
+  "authors":
+  - "Rio Aguina-Kang"
+  - "Kevin Blackburn-Matzen"
+  - "Thibault Groueix"
+  - "Vova Kim"
+  - "Matheus Gadelha"
+  "links":
+    "pdf": "https://arxiv.org/abs/2602.04053"
+  "venue": "3DV"
+  "tag": "seeingthroughclutter"
+  "year": !!int "2026"
+  "abstract": "We present SeeingThroughClutter, a method for reconstructing a structured\
+    \ representation of a 3D scene from a single image, where each object is cleanly\
+    \ segmented and individually modeled. Prior approaches typically rely on intermediate\
+    \ tasks such as semantic segmentation and depth estimation, which often underperform\
+    \ in complex scenes, particularly in the presence of occlusion and clutter. In\
+    \ contrast, we introduce an iterative object removal and reconstruction pipeline\
+    \ that simplifies the problem into a sequence of manageable sub-tasks. Our approach\
+    \ leverages advances in vision-language models (VLMs) to orchestrate the process.\
+    \ Foreground objects are removed one at a time, using detection, segmentation,\
+    \ image inpainting, and 3D fitting of individual components. We show that inpainting\
+    \ empty regions as we remove objects allows for cleaner segmentations of the next\
+    \ objects, even in highly occluded or cluttered scenes. Our method is fully zero-shot,\
+    \ requiring no task-specific training and benefits directly from ongoing advances\
+    \ in foundation models. We evaluate on 3D-Front and ADE20K datasets, demonstrating\
+    \ robust performance across diverse indoor and outdoor layouts. Overall, our approach\
+    \ represents a scalable and generalizable path toward open-world, zero-shot scene\
+    \ understanding."
+  "authors_list":
+  - "name": "R. Aguina-Kang"
+    "equal": !!int "0"
+  - "name": "K. Blackburn-Matzen"
+    "equal": !!int "0"
+    "webpage": "https://www.kmatzen.com/"
+  - "name": "T. Groueix"
+    "equal": !!int "0"
+    "webpage": "https://imagine.enpc.fr/~groueixt/"
+  - "name": "V. G. Kim"
+    "equal": !!int "0"
+    "webpage": "http://www.vovakim.com/"
+  - "name": "M. Gadelha"
+    "equal": !!int "0"
+    "webpage": "http://mgadelha.me/"
+  "id": "4"
+  "bibtex": "@article{seeingthroughclutter_Aguina-Kang_2026,\n author = {Aguina-Kang,\
+    \ Rio and Blackburn-Matzen, Kevin and Groueix, Thibault and Kim, Vladimir G. and\
+    \ Gadelha, Matheus},\n title = {Seeing Through Clutter: Structured 3D Scene Reconstruction\
+    \ via Iterative Object Removal},\n journal = {International Conference on 3D Vision\
+    \ (3DV)},\n year = {2026},\n }"
+- "thumbnail": "./img/sama.png"
+  "title": "SAMa: Material-aware 3D Selection and Segmentation"
+  "authors":
+  - "Michael Fischer"
+  - "Iliyan Georgiev"
+  - "Thibault Groueix"
+  - "Vova Kim"
+  - "Tobias Ritschel"
+  - "Valentin Deschaintre"
+  "links":
+    "website": "https://mfischer-ucl.github.io/sama/"
+    "pdf": "https://arxiv.org/abs/2411.19322"
+    "code": "https://github.com/adobe-research/sama"
+    "poster": "https://mfischer-ucl.github.io/assets/sama_poster.pdf"
+    "dataset": "https://huggingface.co/datasets/Voxel51/sama_material_centric_video_dataset"
+  "venue": "3DV"
+  "identifier": "2411.19322"
+  "tag": "sama"
+  "year": !!int "2026"
+  "abstract": "Decomposing 3D assets into material parts is a common task for artists\
+    \ and creators, yet remains a highly manual process. In this work, we introduce\
+    \ Select Any Material (SAMa), a material selection approach for various 3D representations.\
+    \ Building on the recently introduced SAM2 video selection model, we extend its\
+    \ capabilities to the material domain. We leverage the model's cross-view consistency\
+    \ to create a 3D-consistent intermediate material-similarity representation in\
+    \ the form of a point cloud from a sparse set of views. Nearest-neighbor lookups\
+    \ in this similarity cloud allow us to efficiently reconstruct accurate continuous\
+    \ selection masks over objects' surfaces that can be inspected from any view.\
+    \ Our method is multiview-consistent by design, alleviating the need for contrastive\
+    \ learning or feature-field pre-processing, and performs optimization-free selection\
+    \ in seconds. Our approach works on arbitrary 3D representations and outperforms\
+    \ several strong baselines in terms of selection accuracy and multiview consistency.\
+    \ It enables several compelling applications, such as replacing the diffuse-textured\
+    \ materials on a text-to-3D output with PBR materials, or selecting and editing\
+    \ materials on NeRFs and 3D-Gaussians."
+  "authors_list":
+  - "name": "M. Fischer"
+    "equal": !!int "0"
+    "webpage": "https://mfischer-ucl.github.io/"
+  - "name": "I. Georgiev"
+    "equal": !!int "0"
+    "webpage": "https://iliyan.com/"
+  - "name": "T. Groueix"
+    "equal": !!int "0"
+    "webpage": "https://imagine.enpc.fr/~groueixt/"
+  - "name": "V. G. Kim"
+    "equal": !!int "0"
+    "webpage": "http://www.vovakim.com/"
+  - "name": "T. Ritschel"
+    "equal": !!int "0"
+    "webpage": "https://www.homepages.ucl.ac.uk/~ucactri/"
+  - "name": "V. Deschaintre"
+    "equal": !!int "0"
+    "webpage": "https://valentin.deschaintre.fr/"
+  "id": "5"
+  "bibtex": "@article{sama_Fischer_2026,\n author = {Fischer, Michael and Georgiev,\
+    \ Iliyan and Groueix, Thibault and Kim, Vladimir G. and Ritschel, Tobias and Deschaintre,\
+    \ Valentin},\n title = {SAMa: Material-aware 3D Selection and Segmentation},\n\
+    \ journal = {International Conference on 3D Vision (3DV)},\n year = {2026},\n\
+    \ }"
+- "thumbnail": "./data/poissonnet.gif"
+  "title": "PoissonNet: A Local-Global Approach for Learning on Surfaces"
+  "authors":
+  - "Arman Maesumi"
+  - "Tanish Makadia"
+  - "Thibault Groueix"
+  - "Vova Kim"
+  - "Daniel Ritchie"
+  - "Noam Aigerman"
+  "links":
+    "pdf": "https://arxiv.org/pdf/2510.14146"
+    "webpage": "https://armanmaesumi.github.io/poissonnet/"
+    "code": "https://github.com/ArmanMaesumi/poissonnet"
+  "venue": "SIGGRAPH Asia"
+  "tag": "poissonnet"
+  "year": !!int "2025"
+  "abstract": "Many network architectures exist for learning on meshes, yet their\
+    \ constructions entail delicate trade\u2011offs between difficulty learning high-frequency\
+    \ features, insufficient receptive field, sensitivity to discretization, and inefficient\
+    \ computational overhead. Drawing from classic local-global approaches in mesh\
+    \ processing, we introduce PoissonNet, a novel neural architecture that overcomes\
+    \ all of these deficiencies by formulating a local-global learning scheme, which\
+    \ uses Poisson's equation as the primary mechanism for feature propagation. Our\
+    \ core network block is simple; we apply learned local feature transformations\
+    \ in the gradient domain of the mesh, then solve a Poisson system to propagate\
+    \ scalar feature updates across the surface globally. Our local\u2011global learning\
+    \ framework preserves the features's full frequency spectrum and provides a truly\
+    \ global receptive field, while remaining agnostic to mesh triangulation. Our\
+    \ construction is efficient, requiring far less compute overhead than previous\
+    \ methods, which enables scalability---both in the size of our datasets, and the\
+    \ size of individual training samples. These qualities are validated on various\
+    \ experiments where, compared to previous intrinsic architectures, we attain state-of-the-art\
+    \ performance on semantic segmentation and parameterizing highly-detailed animated\
+    \ surfaces. Finally, as a central application of PoissonNet, we show its ability\
+    \ to learn deformations, significantly outperforming all other architectures that\
+    \ learn on surfaces. Code will be made available upon publication."
+  "authors_list":
+  - "name": "A. Maesumi"
+    "equal": !!int "0"
+    "webpage": "https://armanmaesumi.github.io/"
+  - "name": "T. Makadia"
+    "equal": !!int "0"
+    "webpage": "https://tanishmakadia.com/"
+  - "name": "T. Groueix"
+    "equal": !!int "0"
+    "webpage": "https://imagine.enpc.fr/~groueixt/"
+  - "name": "V. G. Kim"
+    "equal": !!int "0"
+    "webpage": "http://www.vovakim.com/"
+  - "name": "D. Ritchie"
+    "equal": !!int "0"
+    "webpage": "https://dritchie.github.io/"
+  - "name": "N. Aigerman"
+    "equal": !!int "0"
+    "webpage": "https://noamaig.github.io/"
+  "id": "6"
+  "bibtex": "@article{poissonnet_Maesumi_2025,\n author = {Maesumi, Arman and Makadia,\
+    \ Tanish and Groueix, Thibault and Kim, Vladimir G. and Ritchie, Daniel and Aigerman,\
+    \ Noam},\n title = {PoissonNet: A Local-Global Approach for Learning on Surfaces},\n\
+    \ journal = {ACM Transactions on Graphics (SIGGRAPH Asia)},\n year = {2025},\n\
+    \ }"
+- "thumbnail": "./img/dale.png"
+  "title": "Reusing Computation in Text\u2011to\u2011Image Diffusion for Efficient\
+    \ Generation of Image Sets"
+  "authors":
+  - "Dale Decatur"
+  - "Thibault Groueix"
+  - "Wang Yifan"
+  - "Rana Hanocka"
+  - "Vova Kim"
+  - "Matheus Gadelha"
+  "links":
+    "pdf": "https://arxiv.org/abs/2508.21032"
+    "webpage": "https://ddecatur.github.io/hierarchical-diffusion/"
+    "code": "https://github.com/ddecatur/hierarchical-diffusion"
+  "venue": "ICCV"
+  "tag": "dale"
+  "year": !!int "2025"
+  "abstract": "Text-to-image diffusion models enable high-quality image generation\
+    \ but are computationally expensive. While prior work optimizes per-inference\
+    \ efficiency, we explore an orthogonal approach: reducing redundancy across correlated\
+    \ prompts. Our method leverages the coarse-to-fine nature of diffusion models,\
+    \ where early denoising steps capture shared structures among similar prompts.\
+    \ We propose a training-free approach that clusters prompts based on semantic\
+    \ similarity and shares computation in early diffusion steps. Experiments show\
+    \ that for models trained conditioned on image embeddings, our approach significantly\
+    \ reduces compute cost while improving image quality. By leveraging UnClip's text-to-image\
+    \ prior, we enhance diffusion step allocation for greater efficiency. Our method\
+    \ seamlessly integrates with existing pipelines, scales with prompt sets, and\
+    \ reduces the environmental and financial burden of large-scale text-to-image\
+    \ generation."
+  "authors_list":
+  - "name": "D. Decatur"
+    "equal": !!int "0"
+    "webpage": "https://ddecatur.github.io/"
+  - "name": "T. Groueix"
+    "equal": !!int "0"
+    "webpage": "https://imagine.enpc.fr/~groueixt/"
+  - "name": "W. Yifan"
+    "equal": !!int "0"
+    "webpage": "https://yifita.netlify.app/"
+  - "name": "R. Hanocka"
+    "equal": !!int "0"
+    "webpage": "https://people.cs.uchicago.edu/~ranahanocka/"
+  - "name": "V. G. Kim"
+    "equal": !!int "0"
+    "webpage": "http://www.vovakim.com/"
+  - "name": "M. Gadelha"
+    "equal": !!int "0"
+    "webpage": "http://mgadelha.me/"
+  "id": "7"
+  "bibtex": "@article{dale_Decatur_2025,\n author = {Decatur, Dale and Groueix, Thibault\
+    \ and Yifan, Wang and Hanocka, Rana and Kim, Vladimir G. and Gadelha, Matheus},\n\
+    \ title = {Reusing Computation in Text\u2011to\u2011Image Diffusion for Efficient\
+    \ Generation of Image Sets},\n journal = {International Conference on Computer\
+    \ Vision (ICCV)},\n year = {2025},\n }"
+- "thumbnail": "./data/splatandreplace.png"
+  "title": "Splat and Replace: 3D Reconstruction with Repetitive Elements"
+  "authors":
+  - "Nicolas Violante"
+  - "Andr\xE9as Meuleman"
+  - "Alban Gauthier"
+  - "Fredo Durand"
+  - "Thibault Groueix"
+  - "George Drettakis"
+  "links":
+    "website": "https://repo-sam.inria.fr/nerphys/splat-and-replace/"
+    "youtube": "https://www.youtube.com/watch?v=vE0ygHSDBAA"
+    "code": "https://github.com/graphdeco-inria/splat-and-replace"
+    "pdf": "https://hal.science/hal-05063669/document"
+  "venue": "SIGGRAPH"
+  "tag": "splatandreplace"
+  "year": !!int "2025"
+  "abstract": "We leverage repetitive elements in 3D scenes to improve Novel-View\
+    \ Synthesis. Neural Radiance Fields and 3D Gaussian Splatting (3DGS) have greatly\
+    \ improved Novel-View Synthesis but renderings of unseen and occluded parts remain\
+    \ low-quality if the training views are not exhaustive enough. Our key observation\
+    \ is that our environment is often full of repetitive elements. We propose to\
+    \ leverage those repetitions to improve the reconstruction of low-quality parts\
+    \ of the scene due to poor coverage and occlusions. We propose a method that segments\
+    \ each repeated instance in a 3DGS reconstruction, registers them together, and\
+    \ allows information to be shared between instances. Our method improves the geometry\
+    \ while also accounting for appearance variations across instances. We demonstrate\
+    \ our method on a variety of synthetic and real scenes with typical repetitive\
+    \ elements, leading to a substantial improvement in the quality of novel views\
+    \ synthesis."
+  "authors_list":
+  - "name": "N. Violante"
+    "equal": !!int "0"
+    "webpage": "https://nviolante25.github.io/"
+  - "name": "A. Meuleman"
+    "equal": !!int "0"
+    "webpage": "https://ameuleman.github.io/"
+  - "name": "A. Gauthier"
+    "equal": !!int "0"
+    "webpage": "https://albangauthier.github.io/"
+  - "name": "F. Durand"
+    "equal": !!int "0"
+    "webpage": "https://people.csail.mit.edu/fredo/"
+  - "name": "T. Groueix"
+    "equal": !!int "0"
+    "webpage": "https://imagine.enpc.fr/~groueixt/"
+  - "name": "G. Drettakis"
+    "equal": !!int "0"
+    "webpage": "https://www-sop.inria.fr/members/George.Drettakis/"
+  "id": "8"
+  "bibtex": "@article{splatandreplace_Violante_2025,\n author = {Violante, Nicolas\
+    \ and Meuleman, Andr\xE9as and Gauthier, Alban and Durand, Fredo and Groueix,\
+    \ Thibault and Drettakis, George},\n title = {Splat and Replace: 3D Reconstruction\
+    \ with Repetitive Elements},\n journal = {ACM Transactions on Graphics (SIGGRAPH)},\n\
+    \ year = {2025},\n }"
+- "thumbnail": "./img/analogy.png"
+  "title": "Pattern Analogies: Learning to Perform Programmatic Image Edits by Analogy"
+  "authors":
+  - "Aditya Ganeshan"
+  - "Thibault Groueix"
+  - "Paul Guerrero"
+  - "Radomir Mech"
+  - "Matthew Fisher"
+  - "Daniel Ritchie"
+  "links":
+    "website": "https://bardofcodes.github.io/patterns/"
+    "code": "https://github.com/bardofcodes/pattern_analogies/"
+    "huggingface": "https://huggingface.co/bardofcodes/pattern_analogies"
+    "pdf": "https://arxiv.org/abs/2412.12463"
+  "venue": "CVPR"
+  "tag": "analogy"
+  "year": !!int "2025"
+  "abstract": "Pattern images are everywhere in the digital and physical worlds, and\
+    \ tools to edit them are valuable. But editing pattern images is tricky: desired\
+    \ edits are often programmatic: structure-aware edits that alter the underlying\
+    \ program which generates the pattern. One could attempt to infer this underlying\
+    \ program, but current methods for doing so struggle with complex images and produce\
+    \ unorganized programs that make editing tedious. In this work, we introduce a\
+    \ novel approach to perform programmatic edits on pattern images. By using a pattern\
+    \ analogy\u2014a pair of simple patterns to demonstrate the intended edit\u2014\
+    and a learning-based generative model to execute these edits, our method allows\
+    \ users to intuitively edit patterns. To enable this paradigm, we introduce SplitWeave,\
+    \ a domain-specific language that, combined with a framework for sampling synthetic\
+    \ pattern analogies, enables the creation of a large, high-quality synthetic training\
+    \ dataset. We also present TriFuser, a Latent Diffusion Model (LDM) designed to\
+    \ overcome critical issues that arise when naively deploying LDMs to this task.\
+    \ Extensive experiments on real-world, artist-sourced patterns reveals that our\
+    \ method faithfully performs the demonstrated edit while also generalizing to\
+    \ related pattern styles beyond its training distribution."
+  "authors_list":
+  - "name": "A. Ganeshan"
+    "equal": !!int "0"
+    "webpage": "https://bardofcodes.github.io/"
+  - "name": "T. Groueix"
+    "equal": !!int "0"
+    "webpage": "https://imagine.enpc.fr/~groueixt/"
+  - "name": "P. Guerrero"
+    "equal": !!int "0"
+    "webpage": "https://paulguerrero.net/"
+  - "name": "R. Mech"
+    "equal": !!int "0"
+    "webpage": "https://research.adobe.com/person/radomir-mech/"
+  - "name": "M. Fisher"
+    "equal": !!int "0"
+    "webpage": "https://techmatt.github.io/"
+  - "name": "D. Ritchie"
+    "equal": !!int "0"
+    "webpage": "https://dritchie.github.io/"
+  "id": "9"
+  "bibtex": "@article{analogy_Ganeshan_2025,\n author = {Ganeshan, Aditya and Groueix,\
+    \ Thibault and Guerrero, Paul and Mech, Radomir and Fisher, Matthew and Ritchie,\
+    \ Daniel},\n title = {Pattern Analogies: Learning to Perform Programmatic Image\
+    \ Edits by Analogy},\n journal = {IEEE Conference on Computer Vision and Pattern\
+    \ Recognition (CVPR)},\n year = {2025},\n }"
+- "thumbnail": "./img/instant3dit.png"
+  "title": "Instant3dit: Multiview Inpainting for Fast Editing of 3D Objects"
+  "authors":
+  - "Amir Barda"
+  - "Matheus Gadelha"
+  - "Vova Kim"
+  - "Noam Aigerman"
+  - "Amit Bermano"
+  - "Thibault Groueix"
+  "links":
+    "website": "https://amirbarda.github.io/Instant3dit.github.io/"
+    "code": "https://github.com/amirbarda/Instant3dit"
+    "pdf": "https://arxiv.org/abs/2412.00518"
+  "venue": "CVPR"
+  "tag": "instant3dit"
+  "year": !!int "2025"
+  "abstract": "We present Instant3dit - a generative technique to edit 3D shapes,\
+    \ represented as meshes, NeRFs, or Gaussian Splats, in approximately 3 seconds,\
+    \ without the need for running an SDS type of optimization. Our key insight is\
+    \ to cast 3D editing as a multiview image inpainting problem, as this representation\
+    \ is generic and can be mapped back to any 3D representation using the bank of\
+    \ available Large Reconstruction Models. We explore different fine-tuning strategies\
+    \ to obtain both multiview generation and inpainting capabilities within the same\
+    \ diffusion model. In particular, the design of the inpainting mask is an important\
+    \ factor of training an inpainting model, and we propose several masking strategies\
+    \ to mimic the types of edits a user would perform on a 3D shape. Our approach\
+    \ takes 3D generative editing from hours to seconds and produces higher-quality\
+    \ results compared to previous works."
+  "authors_list":
+  - "name": "A. Barda"
+    "equal": !!int "0"
+  - "name": "M. Gadelha"
+    "equal": !!int "0"
+    "webpage": "http://mgadelha.me/"
+  - "name": "V. G. Kim"
+    "equal": !!int "0"
+    "webpage": "http://www.vovakim.com/"
+  - "name": "N. Aigerman"
+    "equal": !!int "0"
+    "webpage": "https://noamaig.github.io/"
+  - "name": "A. Bermano"
+    "equal": !!int "0"
+    "webpage": "https://www.cs.tau.ac.il/~amberman/"
+  - "name": "T. Groueix"
+    "equal": !!int "0"
+    "webpage": "https://imagine.enpc.fr/~groueixt/"
+  "id": "10"
+  "bibtex": "@article{instant3dit_Barda_2025,\n author = {Barda, Amir and Gadelha,\
+    \ Matheus and Kim, Vladimir G. and Aigerman, Noam and Bermano, Amit and Groueix,\
+    \ Thibault},\n title = {Instant3dit: Multiview Inpainting for Fast Editing of\
+    \ 3D Objects},\n journal = {IEEE Conference on Computer Vision and Pattern Recognition\
+    \ (CVPR)},\n year = {2025},\n }"
+- "thumbnail": "./img/meshup.png"
+  "title": "MeshUp: Multi-Target Mesh Deformation via Blended Score Distillation"
+  "authors":
+  - "Brian Kim"
+  - "Itai Lang"
+  - "Thibault Groueix"
+  - "Noam Aigerman"
+  - "Vova Kim"
+  - "Rana Hanocka"
+  "venue": "3DV"
+  "tag": "meshup"
+  "year": !!int "2025"
+  "award": "Best paper, honorable mention"
+  "links":
+    "pdf": "https://arxiv.org/abs/2408.14899"
+    "webpage": "https://threedle.github.io/MeshUp/#"
+    "code": "https://github.com/threedle/MeshUp"
+    "slides": "https://drive.google.com/file/d/1YOPxG6X_ZlOb9-uWZJtPMN3w2AFc52iH/view"
+  "abstract": "We propose MeshUp, a technique that deforms a 3D mesh towards multiple\
+    \ target concepts, and intuitively controls the region where each concept is expressed.\
+    \ Conveniently, the concepts can be defined as either text queries, e.g., 'a dog'\
+    \ and 'a turtle,' or inspirational images, and the local regions can be selected\
+    \ as any number of vertices on the mesh. We can effectively control the influence\
+    \ of the concepts and mix them together using a novel score distillation approach,\
+    \ referred to as the Blended Score Distillation (BSD). BSD operates on each attention\
+    \ layer of the denoising U-Net of a diffusion model as it extracts and injects\
+    \ the per-objective activations into a unified denoising pipeline from which the\
+    \ deformation gradients are calculated. To localize the expression of these activations,\
+    \ we create a probabilistic Region of Interest (ROI) map on the surface of the\
+    \ mesh, and turn it into 3D-consistent masks that we use to control the expression\
+    \ of these activations. We demonstrate the effectiveness of BSD empirically and\
+    \ show that it can deform various meshes towards multiple objectives."
+  "authors_list":
+  - "name": "H. W. Kim"
+    "equal": !!int "0"
+    "webpage": "https://www.linkedin.com/in/hyun-woo-brian-kim-02b7561a9/"
+  - "name": "I. Lang"
+    "equal": !!int "0"
+    "webpage": "https://itailang.github.io/"
+  - "name": "T. Groueix"
+    "equal": !!int "0"
+    "webpage": "https://imagine.enpc.fr/~groueixt/"
+  - "name": "N. Aigerman"
+    "equal": !!int "0"
+    "webpage": "https://noamaig.github.io/"
+  - "name": "V. G. Kim"
+    "equal": !!int "0"
+    "webpage": "http://www.vovakim.com/"
+  - "name": "R. Hanocka"
+    "equal": !!int "0"
+    "webpage": "https://people.cs.uchicago.edu/~ranahanocka/"
+  "id": "11"
+  "bibtex": "@article{meshup_Kim_2025,\n author = {Kim, Hyun Woo and Lang, Itai and\
+    \ Groueix, Thibault and Aigerman, Noam and Kim, Vladimir G. and Hanocka, Rana},\n\
+    \ title = {MeshUp: Multi-Target Mesh Deformation via Blended Score Distillation},\n\
+    \ journal = {International Conference on 3D Vision (3DV)},\n year = {2025},\n\
+    \ }"
+- "thumbnail": "./img/magicclay.png"
+  "title": "MagicClay: Sculpting Meshes With Generative Neural Fields"
+  "authors":
+  - "Amir Barda"
+  - "Vova Kim"
+  - "Noam Aigerman"
+  - "Amit Bermano"
+  - "Thibault Groueix"
+  "links":
+    "website": "https://amirbarda.github.io/MagicClay.github.io/"
+    "code": "https://github.com/amirbarda/MagicClay"
+    "pdf": "https://arxiv.org/abs/2403.02460"
+    "slides": "https://drive.google.com/file/d/1I3yzbUMlo95Nzl0Hc-VAxdc2mhuL8aIh/view"
+  "venue": "SIGGRAPH Asia"
+  "tag": "magicclay"
+  "year": !!int "2024"
+  "abstract": "The recent developments in neural fields have brought phenomenal capabilities\
+    \ to the field of shape generation, but they lack crucial properties, such as\
+    \ incremental control --- a fundamental requirement for artistic work. Triangular\
+    \ meshes, on the other hand, are the representation of choice for most geometry-related\
+    \ tasks, offering efficiency and intuitive control, but do not lend themselves\
+    \ to neural optimization. To support downstream tasks, previous art typically\
+    \ proposes a two-step approach, where first, a shape is generated using neural\
+    \ fields, and then a mesh is extracted for further processing. Instead, in this\
+    \ paper, we introduce a hybrid approach that maintains both a mesh and a Signed\
+    \ Distance Field (SDF) representations consistently. Using this representation,\
+    \ we introduce MagicClay --- a tool for sculpting regions of a mesh according\
+    \ to textual prompts while keeping other regions untouched. Our method is designed\
+    \ to be compatible with existing mesh sculpting workflows. The user sculpts the\
+    \ desired shape using the existing brushes and our pipeline then evolves the geometry\
+    \ and triangulation of the selected mesh part according to the given textual prompt.\
+    \ This process operates on the original mesh while preserving its meta-data. Our\
+    \ framework carefully and efficiently balances consistency between the representations\
+    \ and regularizations in every step of the shape optimization. Relying on the\
+    \ mesh representation, we show how to render the SDF at higher resolutions and\
+    \ faster. In addition, we employ recent work in differentiable mesh reconstruction\
+    \ to adaptively allocate triangles in the mesh where required, as indicated by\
+    \ the SDF. Using an implemented prototype, we demonstrate superior generated geometry\
+    \ compared to the state-of-the-art and novel consistent control, allowing sequential\
+    \ prompt-based edits to the same mesh for the first time."
+  "authors_list":
+  - "name": "A. Barda"
+    "equal": !!int "0"
+  - "name": "V. G. Kim"
+    "equal": !!int "0"
+    "webpage": "http://www.vovakim.com/"
+  - "name": "N. Aigerman"
+    "equal": !!int "0"
+    "webpage": "https://noamaig.github.io/"
+  - "name": "A. Bermano"
+    "equal": !!int "0"
+    "webpage": "https://www.cs.tau.ac.il/~amberman/"
+  - "name": "T. Groueix"
+    "equal": !!int "0"
+    "webpage": "https://imagine.enpc.fr/~groueixt/"
+  "id": "12"
+  "bibtex": "@article{magicclay_Barda_2024,\n author = {Barda, Amir and Kim, Vladimir\
+    \ G. and Aigerman, Noam and Bermano, Amit and Groueix, Thibault},\n title = {MagicClay:\
+    \ Sculpting Meshes With Generative Neural Fields},\n journal = {ACM Transactions\
+    \ on Graphics (SIGGRAPH Asia)},\n year = {2024},\n }"
+- "thumbnail": "./img/memoviz.png"
+  "title": "MemoVis: A GenAI-Powered Tool for Creating Companion Reference Images\
+    \ for 3D Design Feedback"
+  "authors":
+  - "Chen Chen"
+  - "Cuong Nguyen"
+  - "Thibault Groueix"
+  - "Vova Kim"
+  - "Nadir Weibel"
+  "venue": "TOCHI"
+  "tag": "memoviz"
+  "year": !!int "2024"
+  "links":
+    "pdf": "https://arxiv.org/abs/2409.06082"
+  "abstract": "Providing asynchronous feedback is a critical step in the 3D design\
+    \ workflow. A common approach to providing feedback is to pair textual comments\
+    \ with companion reference images, which helps illustrate the gist of text. Ideally,\
+    \ feedback providers should possess 3D and image editing skills to create reference\
+    \ images that can effectively describe what they have in mind. However, they often\
+    \ lack such skills, so they have to resort to sketches or online images which\
+    \ might not match well with the current 3D design. To address this, we introduce\
+    \ MemoVis, a text editor interface that assists feedback providers in creating\
+    \ reference images with generative AI driven by the feedback comments. First,\
+    \ a novel real-time viewpoint suggestion feature, based on a vision-language foundation\
+    \ model, helps feedback providers anchor a comment with a camera viewpoint. Second,\
+    \ given a camera viewpoint, we introduce three types of image modifiers, based\
+    \ on pre-trained 2D generative models, to turn a text comment into an updated\
+    \ version of the 3D scene from that viewpoint. We conducted a within-subjects\
+    \ study with feedback providers, demonstrating the effectiveness of MemoVis. The\
+    \ quality and explicitness of the companion images were evaluated by another eight\
+    \ participants with prior 3D design experience."
+  "authors_list":
+  - "name": "C. Chen"
+    "equal": !!int "0"
+    "webpage": "https://cseweb.ucsd.edu//~chc004/"
+  - "name": "C. Nguyen"
+    "equal": !!int "0"
+    "webpage": "http://www.cuongnd.com/"
+  - "name": "T. Groueix"
+    "equal": !!int "0"
+    "webpage": "https://imagine.enpc.fr/~groueixt/"
+  - "name": "V. G. Kim"
+    "equal": !!int "0"
+    "webpage": "http://www.vovakim.com/"
+  - "name": "N. Weibel"
+    "equal": !!int "0"
+    "webpage": "https://hxi.ucsd.edu/author/nadir-weibel/"
+  "id": "13"
+  "bibtex": "@article{memoviz_Chen_2024,\n author = {Chen, Chen and Nguyen, Cuong\
+    \ and Groueix, Thibault and Kim, Vladimir G. and Weibel, Nadir},\n title = {MemoVis:\
+    \ A GenAI-Powered Tool for Creating Companion Reference Images for 3D Design Feedback},\n\
+    \ journal = {Transactions on Computer-Human Interaction},\n year = {2024},\n }"
+- "thumbnail": "./img/matatlas_teaser.jpg"
+  "title": "MatAtlas: Text-driven Consistent Geometry Texturing and Material Assignment"
+  "authors":
+  - "Duygu Ceylan"
+  - "Valentin Deschaintre"
+  - "Thibault Groueix"
+  - "Rosalie Martin"
+  - "Chun-Hao Huang"
+  - "Romain Rouffet"
+  - "Vova Kim"
+  - "Ga\xEBtan Lassagne"
+  "equal_contrib":
+  - !!int "2"
+  - !!int "3"
+  "venue": "ArXiv"
+  "identifier": "2404.02899"
+  "tag": "matatlas"
+  "year": !!int "2024"
+  "links":
+    "pdf": "https://arxiv.org/abs/2404.02899"
+    "webpage": "https://duyguceylan.github.io/matatlas/"
+  "abstract": "We present MatAtlas, a method for consistent text-guided 3D model texturing.\
+    \ Following recent progress we leverage a large scale text-to-image generation\
+    \ model (e.g., Stable Diffusion) as a prior to texture a 3D model. We carefully\
+    \ design an RGB texturing pipeline that leverages a grid pattern diffusion, driven\
+    \ by depth and edges. By proposing a multi-step texture refinement process, we\
+    \ significantly improve the quality and 3D consistency of the texturing output.\
+    \ To further address the problem of baked-in lighting, we move beyond RGB colors\
+    \ and pursue assigning parametric materials to the assets. Given the high-quality\
+    \ initial RGB texture, we propose a novel material retrieval method capitalized\
+    \ on Large Language Models (LLM), enabling editabiliy and relightability. We evaluate\
+    \ our method on a wide variety of geometries and show that our method significantly\
+    \ outperform prior arts. We also analyze the role of each component through a\
+    \ detailed ablation study."
+  "authors_list":
+  - "name": "D. Ceylan"
+    "equal": !!int "0"
+    "webpage": "https://www.duygu-ceylan.com/"
+  - "name": "V. Deschaintre"
+    "equal": !!int "1"
+    "webpage": "https://valentin.deschaintre.fr/"
+  - "name": "T. Groueix"
+    "equal": !!int "1"
+    "webpage": "https://imagine.enpc.fr/~groueixt/"
+  - "name": "R. Martin"
+    "equal": !!int "0"
+    "webpage": "https://research.adobe.com/person/rosalie-martin/"
+  - "name": "C. Huang"
+    "equal": !!int "0"
+    "webpage": "https://paulchhuang.wixsite.com/chhuang"
+  - "name": "R. Rouffet"
+    "equal": !!int "0"
+    "webpage": "https://research.adobe.com/person/romain-rouffet/"
+  - "name": "V. G. Kim"
+    "equal": !!int "0"
+    "webpage": "http://www.vovakim.com/"
+  - "name": "G. Lassagne"
+    "equal": !!int "0"
+    "webpage": "https://gaetanlassagne.wordpress.com/about/"
+  "id": "14"
+  "bibtex": "@article{matatlas_Ceylan_2024,\n author = {Ceylan, Duygu and Deschaintre,\
+    \ Valentin and Groueix, Thibault and Martin, Rosalie and Huang, Chun-Hao and Rouffet,\
+    \ Romain and Kim, Vladimir G. and Lassagne, Ga\xEBtan},\n title = {MatAtlas: Text-driven\
+    \ Consistent Geometry Texturing and Material Assignment},\n journal = {arXiv preprint\
+    \ arXiv:2404.02899},\n year = {2024},\n }"
+- "thumbnail": "./data/escher.jpg"
+  "title": "Generative Escher Meshes"
+  "authors":
+  - "Noam Aigerman"
+  - "Thibault Groueix"
+  "equal_contrib":
+  - !!int "1"
+  - !!int "2"
+  "venue": "SIGGRAPH"
+  "tag": "escher"
+  "year": !!int "2024"
+  "links":
+    "code": "https://github.com/ThibaultGROUEIX/GenerativeEscherMeshes"
+    "pdf": "https://arxiv.org/abs/2309.14564"
+    "webpage": "./escher/index.html"
+  "abstract": "This paper proposes a fully-automatic, text-guided generative method\
+    \ for producing periodic, repeating, tile-able 2D art, such as the one seen on\
+    \ floors, mosaics, ceramics, and the work of M.C. Escher. In contrast to the standard\
+    \ concept of a seamless texture, i.e., square images that are seamless when tiled,\
+    \ our method generates non-square tilings which comprise solely of repeating copies\
+    \ of the same object. It achieves this by optimizing both geometry and color of\
+    \ a 2D mesh, in order to generate a non-square tile in the shape and appearance\
+    \ of the desired object, with close to no additional background details. We enable\
+    \ geometric optimization of tilings by our key technical contribution: an unconstrained,\
+    \ differentiable parameterization of the space of all possible tileable shapes\
+    \ for a given symmetry group. Namely, we prove that modifying the laplacian used\
+    \ in a 2D mesh-mapping technique - Orbifold Tutte Embedding - can achieve all\
+    \ possible tiling configurations for a chosen planar symmetry group. We thus consider\
+    \ both the mesh\u2019s tile-shape and its texture as optimizable parameters, rendering\
+    \ the textured mesh via a differentiable renderer. We leverage a trained image\
+    \ diffusion model to define a loss on the resulting image, thereby updating the\
+    \ mesh\u2019s parameters based on its appearance matching the text prompt. We\
+    \ show our method is able to produce plausible, appealing results, with non-trivial\
+    \ tiles, for a variety of different periodic tiling patterns."
+  "authors_list":
+  - "name": "N. Aigerman"
+    "equal": !!int "1"
+    "webpage": "https://noamaig.github.io/"
+  - "name": "T. Groueix"
+    "equal": !!int "1"
+    "webpage": "https://imagine.enpc.fr/~groueixt/"
+  "id": "15"
+  "bibtex": "@article{escher_Aigerman_2024,\n author = {Aigerman, Noam and Groueix,\
+    \ Thibault},\n title = {Generative Escher Meshes},\n journal = {ACM Transactions\
+    \ on Graphics (SIGGRAPH)},\n year = {2024},\n }"
+- "thumbnail": "./data/tutte.jpg"
+  "title": "TutteNet: Injective 3D Deformations by Composition of 2D Mesh Deformations"
+  "authors":
+  - "Bo Sun"
+  - "Thibault Groueix"
+  - "Chen Song"
+  - "Qixing Huang"
+  - "Noam Aigerman"
+  "venue": "CVPR"
+  "award": "Highlight"
+  "tag": "tutte"
+  "year": !!int "2024"
+  "links":
+    "pdf": "https://arxiv.org/abs/2406.12121"
+    "webpage": "https://gitbosun.github.io/TutteNet/"
+    "video": "https://www.youtube.com/watch?v=0Deg5qukiiM&list=TLGG3kmhp0YXXRQyOTA2MjAyNA&t=4s"
+    "code": "https://github.com/GitBoSun/TutteNet"
+  "abstract": "This work proposes a novel representation of injective deformations\
+    \ of 3D space, which overcomes existing limitations of injective methods, namely\
+    \ inaccuracy, lack of robustness, and incompatibility with general learning and\
+    \ optimization frameworks. Our core idea is to reduce the problem to a \u201C\
+    deep\u201D composition of multiple 2D mesh-based piecewise-linear maps.  Namely,\
+    \ we build differentiable layers that produce mesh deformations through Tutte's\
+    \ embedding (guaranteed to be injective in 2D), and compose these layers over\
+    \ different planes to create complex 3D injective deformations of the 3D volume.\
+    \ We show our method provides the ability to efficiently and accurately optimize\
+    \ and learn complex deformations, outperforming other injective approaches. As\
+    \ a main application, we  produce complex and artifact-free NeRF and SDF deformations."
+  "authors_list":
+  - "name": "B. Sun"
+    "equal": !!int "0"
+    "webpage": "https://sites.google.com/view/bosun/home"
+  - "name": "T. Groueix"
+    "equal": !!int "0"
+    "webpage": "https://imagine.enpc.fr/~groueixt/"
+  - "name": "C. Song"
+    "equal": !!int "0"
+    "webpage": "https://www.cs.utexas.edu/~song/"
+  - "name": "Q. Huang"
+    "equal": !!int "0"
+    "webpage": "https://www.cs.utexas.edu/~huangqx/"
+  - "name": "N. Aigerman"
+    "equal": !!int "0"
+    "webpage": "https://noamaig.github.io/"
+  "id": "16"
+  "bibtex": "@article{tutte_Sun_2024,\n author = {Sun, Bo and Groueix, Thibault and\
+    \ Song, Chen and Huang, Qixing and Aigerman, Noam},\n title = {TutteNet: Injective\
+    \ 3D Deformations by Composition of 2D Mesh Deformations},\n journal = {IEEE Conference\
+    \ on Computer Vision and Pattern Recognition (CVPR)},\n year = {2024},\n }"
+- "thumbnail": "./img/c3dw.png"
+  "title": "Learning Continuous 3D Words for Text-to-Image Generation"
+  "authors":
+  - "Tim Cheng"
+  - "Matheus Gadelha"
+  - "Thibault Groueix"
+  - "Matthew Fisher"
+  - "Radomir Mech"
+  - "Andrew Markham"
+  - "Niki Trigoni"
+  "venue": "CVPR"
+  "tag": "continuouscontrols"
+  "year": !!int "2024"
+  "links":
+    "code": "https://github.com/ttchengab/continuous_3d_words_code/"
+    "pdf": "https://arxiv.org/abs/2402.08654"
+    "webpage": "https://ttchengab.github.io/continuous_3d_words/"
+  "abstract": "Current controls over diffusion models (e.g., through text or ControlNet)\
+    \ for image generation fall short in recognizing abstract, continuous attributes\
+    \ like illumination direction or non-rigid shape change. In this paper, we present\
+    \ an approach for allowing users of text-to-image models to have fine-grained\
+    \ control of several attributes in an image. We do this by engineering special\
+    \ sets of input tokens that can be transformed in a continuous manner -- we call\
+    \ them Continuous 3D Words. These attributes can, for example, be represented\
+    \ as sliders and applied jointly with text prompts for fine-grained control over\
+    \ image generation. Given only a single mesh and a rendering engine, we show that\
+    \ our approach can be adopted to provide continuous user control over several\
+    \ 3D-aware attributes, including time-of-day illumination, bird wing orientation,\
+    \ dollyzoom effect, and object poses. Our method is capable of conditioning image\
+    \ creation with multiple Continuous 3D Words and text descriptions simultaneously\
+    \ while adding no overhead to the generative process."
+  "authors_list":
+  - "name": "T. Cheng"
+    "equal": !!int "0"
+    "webpage": "https://ttchengab.github.io/"
+  - "name": "M. Gadelha"
+    "equal": !!int "0"
+    "webpage": "http://mgadelha.me/"
+  - "name": "T. Groueix"
+    "equal": !!int "0"
+    "webpage": "https://imagine.enpc.fr/~groueixt/"
+  - "name": "M. Fisher"
+    "equal": !!int "0"
+    "webpage": "https://techmatt.github.io/"
+  - "name": "R. Mech"
+    "equal": !!int "0"
+    "webpage": "https://research.adobe.com/person/radomir-mech/"
+  - "name": "A. Markham"
+    "equal": !!int "0"
+    "webpage": "https://www.cs.ox.ac.uk/people/andrew.markham/"
+  - "name": "N. Trigoni"
+    "equal": !!int "0"
+    "webpage": "https://www.cs.ox.ac.uk/people/niki.trigoni/"
+  "id": "17"
+  "bibtex": "@article{continuouscontrols_Cheng_2024,\n author = {Cheng, Ta-Ying and\
+    \ Gadelha, Matheus and Groueix, Thibault and Fisher, Matthew and Mech, Radomir\
+    \ and Markham, Andrew and Trigoni, Niki},\n title = {Learning Continuous 3D Words\
+    \ for Text-to-Image Generation},\n journal = {IEEE Conference on Computer Vision\
+    \ and Pattern Recognition (CVPR)},\n year = {2024},\n }"
+- "thumbnail": "./img/gigapose.png"
+  "title": "GigaPose: Fast and Robust Novel Object Pose Estimation via One Correspondence"
+  "authors":
+  - "Van Nguyen"
+  - "Thibault Groueix"
+  - "Mathieu Salzmann"
+  - "Vincent Lepetit"
+  "venue": "CVPR"
+  "tag": "gigapose"
+  "year": !!int "2024"
+  "links":
+    "pdf": "https://arxiv.org/abs/2311.14155"
+    "code": "https://github.com/nv-nguyen/gigaPose"
+    "webpage": "https://nv-nguyen.github.io/gigaPose/"
+  "abstract": "We present GigaPose, a fast, robust, and accurate method for CAD-based\
+    \ novel object pose estimation in RGB images. GigaPose first leverages discriminative\
+    \ templates, rendered images of the CAD models, to recover the out-of-plane rotation\
+    \ and then uses patch correspondences to estimate the four remaining parameters.\
+    \ Our approach samples templates in only a two-degrees-of-freedom space instead\
+    \ of the usual three and matches the input image to the templates using fast nearest-neighbor\
+    \ search in feature space, results in a speedup factor of 35x compared to the\
+    \ state of the art. Moreover, GigaPose is significantly more robust to segmentation\
+    \ errors. Our extensive evaluation on the seven core datasets of the BOP challenge\
+    \ demonstrates that it achieves state-of-the-art accuracy and can be seamlessly\
+    \ integrated with existing refinement methods. Additionally, we show the potential\
+    \ of GigaPose with 3D models predicted by recent work on 3D reconstruction from\
+    \ a single image, relaxing the need for CAD models and making 6D pose object estimation\
+    \ much more convenient."
+  "authors_list":
+  - "name": "V. N. Nguyen"
+    "equal": !!int "0"
+    "webpage": "https://nv-nguyen.github.io/"
+  - "name": "T. Groueix"
+    "equal": !!int "0"
+    "webpage": "https://imagine.enpc.fr/~groueixt/"
+  - "name": "M. Salzmann"
+    "equal": !!int "0"
+    "webpage": "https://people.epfl.ch/mathieu.salzmann"
+  - "name": "V. Lepetit"
+    "equal": !!int "0"
+    "webpage": "https://vincentlepetit.github.io/"
+  "id": "18"
+  "bibtex": "@article{gigapose_Nguyen_2024,\n author = {Nguyen, Van Nguyen and Groueix,\
+    \ Thibault and Salzmann, Mathieu and Lepetit, Vincent},\n title = {GigaPose: Fast\
+    \ and Robust Novel Object Pose Estimation via One Correspondence},\n journal =\
+    \ {IEEE Conference on Computer Vision and Pattern Recognition (CVPR)},\n year\
+    \ = {2024},\n }"
+- "thumbnail": "./data/nope.gif"
+  "title": "NOPE: Novel Object Pose Estimation from a Single Image"
+  "authors":
+  - "Van Nguyen"
+  - "Thibault Groueix"
+  - "Yinlin Hu"
+  - "Mathieu Salzmann"
+  - "Vincent Lepetit"
+  "venue": "CVPR"
+  "tag": "nope"
+  "year": !!int "2024"
+  "links":
+    "pdf": "https://arxiv.org/abs/2303.13612"
+    "code": "https://github.com/nv-nguyen/nope"
+    "webpage": "https://nv-nguyen.github.io/nope/"
+  "abstract": "The practicality of 3D object pose estimation remains limited for many\
+    \ applications due to the need for prior knowledge of a 3D model and a training\
+    \ period for new objects. To address this limitation, we propose an approach that\
+    \ takes a single image of a new object as input and predicts the relative pose\
+    \ of this object in new images without prior knowledge of the object's 3D model\
+    \ and without requiring training time for new objects and categories. We achieve\
+    \ this by training a model to directly predict discriminative embeddings for viewpoints\
+    \ surrounding the object. This prediction is done using a simple U-Net architecture\
+    \ with attention and conditioned on the desired pose, which yields extremely fast\
+    \ inference. We compare our approach to state-of-the-art methods and show it outperforms\
+    \ them both in terms of accuracy and robustness."
+  "authors_list":
+  - "name": "V. N. Nguyen"
+    "equal": !!int "0"
+    "webpage": "https://nv-nguyen.github.io/"
+  - "name": "T. Groueix"
+    "equal": !!int "0"
+    "webpage": "https://imagine.enpc.fr/~groueixt/"
+  - "name": "Y. Hu"
+    "equal": !!int "0"
+    "webpage": "https://yinlinhu.github.io/"
+  - "name": "M. Salzmann"
+    "equal": !!int "0"
+    "webpage": "https://people.epfl.ch/mathieu.salzmann"
+  - "name": "V. Lepetit"
+    "equal": !!int "0"
+    "webpage": "https://vincentlepetit.github.io/"
+  "id": "19"
+  "bibtex": "@article{nope_Nguyen_2024,\n author = {Nguyen, Van Nguyen and Groueix,\
+    \ Thibault and Hu, Yinlin and Salzmann, Mathieu and Lepetit, Vincent},\n title\
+    \ = {NOPE: Novel Object Pose Estimation from a Single Image},\n journal = {IEEE\
+    \ Conference on Computer Vision and Pattern Recognition (CVPR)},\n year = {2024},\n\
+    \ }"
+- "thumbnail": "./data/psdr.png"
+  "title": "PSDR-Room: Single Photo to Scene using Differentiable Rendering"
+  "authors":
+  - "Kai Yan"
+  - "Fujun Luan"
+  - "Milos Hasan"
+  - "Thibault Groueix"
+  - "Valentin Deschaintre"
+  - "Shuang Zhao"
+  "venue": "SIGGRAPH Asia"
+  "tag": "PSDR-Room"
+  "year": !!int "2023"
+  "links":
+    "code": "https://github.com/andyyankai/psdr-room"
+    "pdf": "https://arxiv.org/abs/2307.03244"
+    "webpage": "https://shuangz.com/projects/psdr-room-sa23/"
+  "abstract": "A 3D digital scene contains many components: lights, materials and\
+    \ geometries, interacting to reach the desired appearance. Staging such a scene\
+    \ is time-consuming and requires both artistic and technical skills. In this work,\
+    \ we propose PSDR-Room, a system allowing to optimize lighting as well as the\
+    \ pose and materials of individual objects to match a target image of a room scene,\
+    \ with minimal user input. To this end, we leverage a recent path-space differentiable\
+    \ rendering approach that provides unbiased gradients of the rendering with respect\
+    \ to geometry, lighting, and procedural materials, allowing us to optimize all\
+    \ of these components using gradient descent to visually match the input photo\
+    \ appearance. We use recent single-image scene understanding methods to initialize\
+    \ the optimization and search for appropriate 3D models and materials. We evaluate\
+    \ our method on real photographs of indoor scenes and demonstrate the editability\
+    \ of the resulting scene components."
+  "authors_list":
+  - "name": "K. Yan"
+    "equal": !!int "0"
+    "webpage": "https://yank.ai/#/"
+  - "name": "F. Luan"
+    "equal": !!int "0"
+    "webpage": "https://luanfujun.com/"
+  - "name": "M. Ha&scaron;an"
+    "equal": !!int "0"
+    "webpage": "http://www.miloshasan.net/"
+  - "name": "T. Groueix"
+    "equal": !!int "0"
+    "webpage": "https://imagine.enpc.fr/~groueixt/"
+  - "name": "V. Deschaintre"
+    "equal": !!int "0"
+    "webpage": "https://valentin.deschaintre.fr/"
+  - "name": "S. Zhao"
+    "equal": !!int "0"
+    "webpage": "https://www.shuangz.com/"
+  "id": "20"
+  "bibtex": "@article{PSDR-Room_Yan_2023,\n author = {Yan, Kai and Luan, Fujun and\
+    \ Ha&scaron;an, Milo&scaron; and Groueix, Thibault and Deschaintre, Valentin and\
+    \ Zhao, Shuang},\n title = {PSDR-Room: Single Photo to Scene using Differentiable\
+    \ Rendering},\n journal = {ACM Transactions on Graphics (SIGGRAPH Asia)},\n year\
+    \ = {2023},\n }"
+- "thumbnail": "./data/3dminer.png"
+  "title": "3DMiner: Discovering Shapes from Large-Scale Unannotated Image Datasets"
+  "authors":
+  - "Tim Cheng"
+  - "Matheus Gadelha"
+  - "Soren Pirk"
+  - "Thibault Groueix"
+  - "Radomir Mech"
+  - "Andrew Markham"
+  - "Niki Trigoni"
+  "venue": "ICCV"
+  "tag": "3dminer"
+  "year": !!int "2023"
+  "links":
+    "pdf": "https://openaccess.thecvf.com/content/ICCV2023/papers/Cheng_3DMiner_Discovering_Shapes_from_Large-Scale_Unannotated_Image_Datasets_ICCV_2023_paper.pdf"
+    "webpage": "https://ttchengab.github.io/3dminerOfficial/"
+  "abstract": "We present 3DMiner - a pipeline for mining 3D shapes from challenging\
+    \ large-scale unannotated image datasets. Unlike other unsupervised 3D reconstruction\
+    \ methods, we assume that, within a large-enough dataset, there must exist images\
+    \ of objects with similar shapes but varying backgrounds, textures, and viewpoints.\
+    \ Our approach leverages the recent advances in learning self-supervised image\
+    \ representations to cluster images with geometrically similar shapes and find\
+    \ common image correspondences between them. We then exploit these correspondences\
+    \ to obtain rough camera estimates as initialization for bundle-adjustment. Finally,\
+    \ for every image cluster, we apply a progressive bundle-adjusting reconstruction\
+    \ method to learn a neural occupancy field representing the underlying shape.\
+    \ We show that this procedure is robust to several types of errors introduced\
+    \ in previous steps (e.g., wrong camera poses, images containing dissimilar shapes,\
+    \ etc.), allowing us to obtain shape and pose annotations for images in-the-wild.\
+    \ When using images from Pix3D chairs, our method is capable of producing significantly\
+    \ better results than state-of-the-art unsupervised 3D reconstruction techniques,\
+    \ both quantitatively and qualitatively. Furthermore, we show how 3DMiner can\
+    \ be applied to in-the-wild data by reconstructing shapes present in images from\
+    \ the LAION-5B dataset."
+  "authors_list":
+  - "name": "T. Cheng"
+    "equal": !!int "0"
+    "webpage": "https://ttchengab.github.io/"
+  - "name": "M. Gadelha"
+    "equal": !!int "0"
+    "webpage": "http://mgadelha.me/"
+  - "name": "S. Pirk"
+    "equal": !!int "0"
+    "webpage": "https://storage.googleapis.com/pirk.io/index.html"
+  - "name": "T. Groueix"
+    "equal": !!int "0"
+    "webpage": "https://imagine.enpc.fr/~groueixt/"
+  - "name": "R. Mech"
+    "equal": !!int "0"
+    "webpage": "https://research.adobe.com/person/radomir-mech/"
+  - "name": "A. Markham"
+    "equal": !!int "0"
+    "webpage": "https://www.cs.ox.ac.uk/people/andrew.markham/"
+  - "name": "N. Trigoni"
+    "equal": !!int "0"
+    "webpage": "https://www.cs.ox.ac.uk/people/niki.trigoni/"
+  "id": "21"
+  "bibtex": "@article{3dminer_Cheng_2023,\n author = {Cheng, Ta-Ying and Gadelha,\
+    \ Matheus and Pirk, S\xF6ren and Groueix, Thibault and Mech, Radomir and Markham,\
+    \ Andrew and Trigoni, Niki},\n title = {3DMiner: Discovering Shapes from Large-Scale\
+    \ Unannotated Image Datasets},\n journal = {International Conference on Computer\
+    \ Vision (ICCV)},\n year = {2023},\n }"
+- "thumbnail": "./data/cnos_ycb_pred.gif"
+  "title": "CNOS: A Strong Baseline for CAD-based Novel Object Segmentation"
+  "authors":
+  - "Van Nguyen"
+  - "Tomas Hodan"
+  - "Georgy Ponimatkin"
+  - "Thibault Groueix"
+  - "Vincent Lepetit"
+  "venue": "ICCV Workshop, BOP challenge"
+  "tag": "cnos"
+  "year": !!int "2023"
+  "links":
+    "pdf": "https://arxiv.org/abs/2307.11067"
+    "code": "https://github.com/nv-nguyen/cnos"
+  "abstract": "We propose a simple three-stage approach to segment unseen objects\
+    \ in RGB images using their CAD models. Leveraging recent powerful foundation\
+    \ models, DINOv2 and Segment Anything, we create descriptors and generate proposals,\
+    \ including binary masks for a given input RGB image. By matching proposals with\
+    \ reference descriptors created from CAD models, we achieve precise object ID\
+    \ assignment along with modal masks. We experimentally demonstrate that our method\
+    \ achieves state-of-the-art results in CAD-based novel object segmentation, surpassing\
+    \ existing approaches on the seven core datasets of the BOP challenge by 19.8%\
+    \ AP using the same BOP evaluation protocol. Our source code is available at https://github.com/nv-nguyen/cnos."
+  "authors_list":
+  - "name": "V. N. Nguyen"
+    "equal": !!int "0"
+    "webpage": "https://nv-nguyen.github.io/"
+  - "name": "T. Hoda&#328;"
+    "equal": !!int "0"
+    "webpage": "https://cmp.felk.cvut.cz/~hodanto2/"
+  - "name": "G. Ponimatkin"
+    "equal": !!int "0"
+    "webpage": "https://ponimatkin.github.io/"
+  - "name": "T. Groueix"
+    "equal": !!int "0"
+    "webpage": "https://imagine.enpc.fr/~groueixt/"
+  - "name": "V. Lepetit"
+    "equal": !!int "0"
+    "webpage": "https://vincentlepetit.github.io/"
+  "id": "22"
+  "bibtex": "@article{cnos_Nguyen_2023,\n author = {Nguyen, Van Nguyen and Hoda&#328;,\
+    \ Tom\xE1\u0161 and Ponimatkin, Georgy and Groueix, Thibault and Lepetit, Vincent},\n\
+    \ title = {CNOS: A Strong Baseline for CAD-based Novel Object Segmentation},\n\
+    \ journal = {ICCV Workshop, BOP challenge},\n year = {2023},\n }"
+- "thumbnail": "./data/textdeformer.png"
+  "title": "TextDeformer: Geometry Manipulation using Text Guidance"
+  "authors":
+  - "William Gao"
+  - "Noam Aigerman"
+  - "Thibault Groueix"
+  - "Vova Kim"
+  - "Rana Hanocka"
+  "venue": "SIGGRAPH"
+  "tag": "textdeformer"
+  "year": !!int "2023"
+  "links":
+    "pdf": "https://arxiv.org/abs/2304.13348"
+    "code": "https://github.com/threedle/TextDeformer"
+    "webpage": "https://threedle.github.io/TextDeformer/"
+    "slides": "https://drive.google.com/file/d/1-vYSSRrcdnPWmuf2z7Mj_AjIrQDh_UAi/view"
+    "poster": "./text_deformer/postertextdeformer.ai"
+  "abstract": "We present a technique for automatically producing a deformation of\
+    \ an input triangle mesh, guided solely by a text prompt. Our framework is capable\
+    \ of deformations that produce both large, low-frequency shape changes, and small\
+    \ high-frequency details. Our framework relies on differentiable rendering to\
+    \ connect geometry to powerful pre-trained image encoders, such as CLIP and DINO.\
+    \ Notably, updating mesh geometry by taking gradient steps through differentiable\
+    \ rendering is notoriously challenging, commonly resulting in deformed meshes\
+    \ with significant artifacts. These difficulties are amplified by noisy and inconsistent\
+    \ gradients from CLIP. To overcome this limitation, we opt to represent our mesh\
+    \ deformation through Jacobians, which updates deformations in a global, smooth\
+    \ manner (rather than locally-sub-optimal steps). Our key observation is that\
+    \ Jacobians are a representation that favors smoother, large deformations, leading\
+    \ to a global relation between vertices and pixels, and avoiding localized noisy\
+    \ gradients. Additionally, to ensure the resulting shape is coherent from all\
+    \ 3D viewpoints, we encourage the deep features computed on the 2D encoding of\
+    \ the rendering to be consistent for a given vertex from all viewpoints. We demonstrate\
+    \ that our method is capable of smoothly-deforming a wide variety of source mesh\
+    \ and target text prompts, achieving both large modifications to, e.g., body proportions\
+    \ of animals, as well as adding fine semantic details, such as shoe laces on an\
+    \ army boot and fine details of a face."
+  "authors_list":
+  - "name": "W. Gao"
+    "equal": !!int "0"
+  - "name": "N. Aigerman"
+    "equal": !!int "0"
+    "webpage": "https://noamaig.github.io/"
+  - "name": "T. Groueix"
+    "equal": !!int "0"
+    "webpage": "https://imagine.enpc.fr/~groueixt/"
+  - "name": "V. G. Kim"
+    "equal": !!int "0"
+    "webpage": "http://www.vovakim.com/"
+  - "name": "R. Hanocka"
+    "equal": !!int "0"
+    "webpage": "https://people.cs.uchicago.edu/~ranahanocka/"
+  "id": "23"
+  "bibtex": "@article{textdeformer_Gao_2023,\n author = {Gao, William and Aigerman,\
+    \ Noam and Groueix, Thibault and Kim, Vladimir G. and Hanocka, Rana},\n title\
+    \ = {TextDeformer: Geometry Manipulation using Text Guidance},\n journal = {ACM\
+    \ Transactions on Graphics (SIGGRAPH)},\n year = {2023},\n }"
+- "thumbnail": "./data/nfr.png"
+  "title": "Neural Face Rigging for Animating and Retargeting Facial Meshes in the\
+    \ Wild"
+  "authors":
+  - "Dafei Qin"
+  - "Jun Saito"
+  - "Noam Aigerman"
+  - "Thibault Groueix"
+  - "Taku Komura"
+  "venue": "SIGGRAPH"
+  "tag": "nfr"
+  "year": !!int "2023"
+  "links":
+    "pdf": "https://arxiv.org/abs/2305.08296"
+    "code": "https://github.com/dafei-qin/NFR_pytorch"
+    "webpage": "https://dafei-qin.github.io/NFR/"
+    "youtube": "https://www.youtube.com/watch?v=x_JkLi36RvY"
+  "abstract": "We propose an end-to-end deep-learning approach for automatic rigging\
+    \ and retargeting of 3D models of human faces in the wild. Our approach, called\
+    \ Neural Face Rigging (NFR), holds three key properties: (i) NFR's expression\
+    \ space maintains human-interpretable editing parameters for artistic controls;\
+    \ (ii) NFR is readily applicable to arbitrary facial meshes with different connectivity\
+    \ and expressions; (iii) NFR can encode and produce fine-grained details of complex\
+    \ expressions performed by arbitrary subjects. To the best of our knowledge, NFR\
+    \ is the first approach to provide realistic and controllable deformations of\
+    \ in-the-wild facial meshes, without the manual creation of blendshapes or correspondence.\
+    \ We design a deformation autoencoder and train it through a multi-dataset training\
+    \ scheme, which benefits from the unique advantages of two data sources: a linear\
+    \ 3DMM with interpretable control parameters as in FACS, and 4D captures of real\
+    \ faces with fine-grained details. Through various experiments, we show NFR's\
+    \ ability to automatically produce realistic and accurate facial deformations\
+    \ across a wide range of existing datasets as well as noisy facial scans in-the-wild,\
+    \ while providing artist-controlled, editable parameters."
+  "authors_list":
+  - "name": "D. Qin"
+    "equal": !!int "0"
+  - "name": "J. Saito"
+    "equal": !!int "0"
+    "webpage": "https://research.adobe.com/person/jun-saito/"
+  - "name": "N. Aigerman"
+    "equal": !!int "0"
+    "webpage": "https://noamaig.github.io/"
+  - "name": "T. Groueix"
+    "equal": !!int "0"
+    "webpage": "https://imagine.enpc.fr/~groueixt/"
+  - "name": "T. Komura"
+    "equal": !!int "0"
+    "webpage": "https://homepages.inf.ed.ac.uk/tkomura/"
+  "id": "24"
+  "bibtex": "@article{nfr_Qin_2023,\n author = {Qin, Dafei and Saito, Jun and Aigerman,\
+    \ Noam and Groueix, Thibault and Komura, Taku},\n title = {Neural Face Rigging\
+    \ for Animating and Retargeting Facial Meshes in the Wild},\n journal = {ACM Transactions\
+    \ on Graphics (SIGGRAPH)},\n year = {2023},\n }"
+- "thumbnail": "./posebert-pami/thumbnail.png"
+  "title": "PoseBERT: A Generic Transformer Module for Temporal 3D Human Modeling"
+  "authors":
+  - "Fabien Baradel"
+  - "Romain Bregier"
+  - "Thibault Groueix"
+  - "Philippe Weinzaepfel"
+  - "Yannis Kalantidis"
+  - "Gregory Rogez"
+  "venue": "TPAMI"
+  "tag": "posebertpami"
+  "year": !!int "2022"
+  "links":
+    "pdf": "https://arxiv.org/abs/2208.10211"
+    "code": "https://github.com/naver/posebert"
+    "webpage": "https://europe.naverlabs.com/blog/posebert/"
+  "abstract": "Training state-of-the-art models for human pose estimation in videos\
+    \ requires datasets with annotations that are really hard and expensive to obtain.\
+    \ Although transformers have been recently utilized for body pose sequence modeling,\
+    \ related methods rely on pseudo-ground truth to augment the currently limited\
+    \ training data available for learning such models. In this paper, we introduce\
+    \ PoseBERT, a transformer module that is fully trained on 3D Motion Capture (MoCap)\
+    \ data via masked modeling. It is simple, generic and versatile, as it can be\
+    \ plugged on top of any image-based model to transform it in a video-based model\
+    \ leveraging temporal information. We showcase variants of PoseBERT with different\
+    \ inputs varying from 3D skeleton keypoints to rotations of a 3D parametric model\
+    \ for either the full body (SMPL) or just the hands (MANO). Since PoseBERT training\
+    \ is task agnostic, the model can be applied to several tasks such as pose refinement,\
+    \ future pose prediction or motion completion without finetuning. Our experimental\
+    \ results validate that adding PoseBERT on top of various state-of-the-art pose\
+    \ estimation methods consistently improves their performances, while its low computational\
+    \ cost allows us to use it in a real-time demo for smoothly animating a robotic\
+    \ hand via a webcam. Test code and models are available at https://github.com/naver/posebert"
+  "authors_list":
+  - "name": "F. Baradel"
+    "equal": !!int "0"
+    "webpage": "https://europe.naverlabs.com/people_user/fabien-baradel/"
+  - "name": "R. Bregier"
+    "equal": !!int "0"
+    "webpage": "https://europe.naverlabs.com/people_user/Romain-Bregier/"
+  - "name": "T. Groueix"
+    "equal": !!int "0"
+    "webpage": "https://imagine.enpc.fr/~groueixt/"
+  - "name": "P. Weinzaepfel"
+    "equal": !!int "0"
+    "webpage": "https://europe.naverlabs.com/people_user/philippe-weinzaepfel/"
+  - "name": "Y. Kalantidis"
+    "equal": !!int "0"
+    "webpage": "https://europe.naverlabs.com/people_user/Yannis-Kalantidis/"
+  - "name": "G. Rogez"
+    "equal": !!int "0"
+    "webpage": "https://europe.naverlabs.com/people_user/Gregory-Rogez/"
+  "id": "25"
+  "bibtex": "@article{posebertpami_Baradel_2022,\n author = {Baradel, Fabien and Bregier,\
+    \ Romain and Groueix, Thibault and Weinzaepfel, Philippe and Kalantidis, Yannis\
+    \ and Rogez, Gregory},\n title = {PoseBERT: A Generic Transformer Module for Temporal\
+    \ 3D Human Modeling},\n journal = {IEEE transactions on pattern analysis and machine\
+    \ intelligence},\n year = {2022},\n }"
+- "thumbnail": "./data/marissa.png"
+  "title": "Recovering Detail in 3D Shapes Using Disparity Maps"
+  "authors":
+  - "Marissa Ramirez de Chanlatte"
+  - "Matheus Gadelha"
+  - "Thibault Groueix"
+  - "Radomir Mech"
+  "venue": "ECCV Workshop, Learning to Generate 3D Shapes and Scenes"
+  "tag": "RecoveringDetails"
+  "year": !!int "2022"
+  "links":
+    "pdf": "https://arxiv.org/abs/2207.00182"
+  "abstract": "We present a fine-tuning method to improve the appearance of 3D geometries\
+    \ reconstructed from single images. We leverage advances in monocular depth estimation\
+    \ to obtain disparity maps and present a novel approach to transforming 2D normalized\
+    \ disparity maps into 3D point clouds by using shape priors to solve an optimization\
+    \ on the relevant camera parameters. After creating a 3D point cloud from disparity,\
+    \ we introduce a method to combine the new point cloud with existing information\
+    \ to form a more faithful and detailed final geometry. We demonstrate the efficacy\
+    \ of our approach with multiple experiments on both synthetic and real images."
+  "authors_list":
+  - "name": "M. Ramirez de Chanlatte"
+    "equal": !!int "0"
+    "webpage": "https://star.berkeley.edu/profiles/marissa-ramirez-de-chanlatte"
+  - "name": "M. Gadelha"
+    "equal": !!int "0"
+    "webpage": "http://mgadelha.me/"
+  - "name": "T. Groueix"
+    "equal": !!int "0"
+    "webpage": "https://imagine.enpc.fr/~groueixt/"
+  - "name": "R. Mech"
+    "equal": !!int "0"
+    "webpage": "https://research.adobe.com/person/radomir-mech/"
+  "id": "26"
+  "bibtex": "@article{RecoveringDetails_Chanlatte_2022,\n author = {Ramirez de Chanlatte,\
+    \ Marissa and Gadelha, Matheus and Groueix, Thibault and Mech, Radomir},\n title\
+    \ = {Recovering Detail in 3D Shapes Using Disparity Maps},\n journal = {ECCV Workshop,\
+    \ Learning to Generate 3D Shapes and Scenes},\n year = {2022},\n }"
+- "thumbnail": "./data/jointatlas.png"
+  "title": "Learning Joint Surface Atlases"
+  "authors":
+  - "Theo Deprelle"
+  - "Thibault Groueix"
+  - "Noam Aigerman"
+  - "Vova Kim"
+  - "Mathieu Aubry"
+  "venue": "ECCV Workshop, Learning to Generate 3D Shapes and Scenes"
+  "tag": "jointatlas"
+  "year": !!int "2022"
+  "links":
+    "pdf": "https://arxiv.org/abs/2206.06273"
+    "code": "https://github.com/TheoDEPRELLE/Joint-Atlas-Surfaces"
+    "webpage": "https://imagine.enpc.fr/~deprellt/joint-surface/"
+  "abstract": "This paper describes new techniques for learning atlas-like representations\
+    \ of 3D surfaces, i.e. homeomorphic transformations from a 2D domain to surfaces.\
+    \ Compared to prior work, we propose two major contributions. First, instead of\
+    \ mapping a fixed 2D domain, such as a set of square patches, to the surface,\
+    \ we learn a continuous 2D domain with arbitrary topology by optimizing a point\
+    \ sampling distribution represented as a mixture of Gaussians. Second, we learn\
+    \ consistent mappings in both directions: charts, from the 3D surface to 2D domain,\
+    \ and parametrizations, their inverse. We demonstrate that this improves the quality\
+    \ of the learned surface represen- tation, as well as its consistency in a collection\
+    \ of related shapes. It thus leads to improvements for applications such as correspondence\
+    \ estimation, texture transfer, and consistent UV mapping. As an additional technical\
+    \ contribution, we outline that, while incorporating normal consistency has clear\
+    \ benefits, it leads to issues in the optimization, and that these issues can\
+    \ be mitigated using a simple repulsive regularization. We demonstrate that our\
+    \ contributions provide better surface representation than existing baselines."
+  "authors_list":
+  - "name": "T. Deprelle"
+    "equal": !!int "0"
+    "webpage": "https://theodeprelle.github.io/"
+  - "name": "T. Groueix"
+    "equal": !!int "0"
+    "webpage": "https://imagine.enpc.fr/~groueixt/"
+  - "name": "N. Aigerman"
+    "equal": !!int "0"
+    "webpage": "https://noamaig.github.io/"
+  - "name": "V. G. Kim"
+    "equal": !!int "0"
+    "webpage": "http://www.vovakim.com/"
+  - "name": "M. Aubry"
+    "equal": !!int "0"
+    "webpage": "https://imagine.enpc.fr/~aubrym/"
+  "id": "27"
+  "bibtex": "@article{jointatlas_Deprelle_2022,\n author = {Deprelle, Theo and Groueix,\
+    \ Thibault and Aigerman, Noam and Kim, Vladimir G. and Aubry, Mathieu},\n title\
+    \ = {Learning Joint Surface Atlases},\n journal = {ECCV Workshop, Learning to\
+    \ Generate 3D Shapes and Scenes},\n year = {2022},\n }"
+- "thumbnail": "./data/njf.png"
+  "title": "Neural Jacobian Fields: Learning Intrinsic Mappings of Arbitrary Meshes"
+  "authors":
+  - "Noam Aigerman"
+  - "Kunal Gupta"
+  - "Vova Kim"
+  - "Sid Chaudhuri"
+  - "Jun Saito"
+  - "Thibault Groueix"
+  "venue": "SIGGRAPH"
+  "tag": "njf"
+  "year": !!int "2022"
+  "links":
+    "pdf": "https://arxiv.org/abs/2205.02904"
+    "code": "https://github.com/ThibaultGROUEIX/NeuralJacobianFields"
+  "abstract": "This paper introduces a framework designed to accurately predict piecewise\
+    \ linear mappings of arbitrary meshes via a neural network, enabling training\
+    \ and evaluating over heterogeneous collections of meshes that do not share a\
+    \ triangulation, as well as producing highly detail-preserving maps whose accuracy\
+    \ exceeds current state of the art. The framework is based on reducing the neural\
+    \ aspect to a prediction of a matrix for a single given point, conditioned on\
+    \ a global shape descriptor. The field of matrices is then projected onto the\
+    \ tangent bundle of the given mesh, and used as candidate jacobians for the predicted\
+    \ map. The map is computed by a standard Poisson solve, implemented as a differentiable\
+    \ layer with cached pre-factorization for efficient training. This construction\
+    \ is agnostic to the triangulation of the input, thereby enabling applications\
+    \ on datasets with varying triangulations. At the same time, by operating in the\
+    \ intrinsic gradient domain of each individual mesh, it allows the framework to\
+    \ predict highly-accurate mappings. We validate these properties by conducting\
+    \ experiments over a broad range of scenarios, from semantic ones such as morphing,\
+    \ registration, and deformation transfer, to optimization-based ones, such as\
+    \ emulating elastic deformations and contact correction, as well as being the\
+    \ first work, to our knowledge, to tackle the task of learning to compute UV parameterizations\
+    \ of arbitrary meshes. The results exhibit the high accuracy of the method as\
+    \ well as its versatility, as it is readily applied to the above scenarios without\
+    \ any changes to the framework."
+  "authors_list":
+  - "name": "N. Aigerman"
+    "equal": !!int "0"
+    "webpage": "https://noamaig.github.io/"
+  - "name": "K. Gupta"
+    "equal": !!int "0"
+    "webpage": "https://kunalmgupta.github.io/"
+  - "name": "V. G. Kim"
+    "equal": !!int "0"
+    "webpage": "http://www.vovakim.com/"
+  - "name": "S. Chaudhuri"
+    "equal": !!int "0"
+    "webpage": "https://www.cse.iitb.ac.in/~sidch/"
+  - "name": "J. Saito"
+    "equal": !!int "0"
+    "webpage": "https://research.adobe.com/person/jun-saito/"
+  - "name": "T. Groueix"
+    "equal": !!int "0"
+    "webpage": "https://imagine.enpc.fr/~groueixt/"
+  "id": "28"
+  "bibtex": "@article{njf_Aigerman_2022,\n author = {Aigerman, Noam and Gupta, Kunal\
+    \ and Kim, Vladimir G. and Chaudhuri, Siddhartha and Saito, Jun and Groueix, Thibault},\n\
+    \ title = {Neural Jacobian Fields: Learning Intrinsic Mappings of Arbitrary Meshes},\n\
+    \ journal = {ACM Transactions on Graphics (SIGGRAPH)},\n year = {2022},\n }"
+- "thumbnail": "./posebert/posebert.gif"
+  "title": "Leveraging MoCap Data for Human Mesh Recovery"
+  "authors":
+  - "Fabien Baradel"
+  - "Thibault Groueix"
+  - "Romain Bregier"
+  - "Philippe Weinzaepfel"
+  - "Yannis Kalantidis"
+  - "Gregory Rogez"
+  "venue": "3DV"
+  "tag": "LeveragingMoCap"
+  "year": !!int "2021"
+  "links":
+    "pdf": "https://arxiv.org/abs/2110.09243"
+    "code": "https://github.com/naver/posebert"
+    "webpage": "https://europe.naverlabs.com/blog/posebert/"
+    "slides": "https://drive.google.com/file/d/1YUwAe0vsVdqOB6384DaiEq0vmQvqO_lT/view"
+    "poster": "https://drive.google.com/file/d/1d9X2DNNWkbXafjJaOMcrhaWvm8shu0et/view"
+  "abstract": "Training state-of-the-art models for human body pose and shape recovery\
+    \ from images or videos requires datasets with corresponding annotations that\
+    \ are really hard and expensive to obtain. Our goal in this paper is to study\
+    \ whether poses from 3D Motion Capture (MoCap) data can be used to improve image-based\
+    \ and video-based human mesh recovery methods. We find that fine-tune image-based\
+    \ models with synthetic renderings from MoCap data can increase their performance,\
+    \ by providing them with a wider variety of poses, textures and backgrounds. In\
+    \ fact, we show that simply fine-tuning the batch normalization layers of the\
+    \ model is enough to achieve large gains. We further study the use of MoCap data\
+    \ for video, and introduce PoseBERT, a transformer module that directly regresses\
+    \ the pose parameters and is trained via masked modeling. It is simple, generic\
+    \ and can be plugged on top of any state-of-the-art image-based model in order\
+    \ to transform it in a video-based model leveraging temporal information. Our\
+    \ experimental results show that the proposed approaches reach state-of-the-art\
+    \ performance on various datasets including 3DPW, MPI-INF-3DHP, MuPoTS-3D, MCB\
+    \ and AIST. Test code and models will be available soon."
+  "authors_list":
+  - "name": "F. Baradel"
+    "equal": !!int "0"
+    "webpage": "https://europe.naverlabs.com/people_user/fabien-baradel/"
+  - "name": "T. Groueix"
+    "equal": !!int "0"
+    "webpage": "https://imagine.enpc.fr/~groueixt/"
+  - "name": "R. Bregier"
+    "equal": !!int "0"
+    "webpage": "https://europe.naverlabs.com/people_user/Romain-Bregier/"
+  - "name": "P. Weinzaepfel"
+    "equal": !!int "0"
+    "webpage": "https://europe.naverlabs.com/people_user/philippe-weinzaepfel/"
+  - "name": "Y. Kalantidis"
+    "equal": !!int "0"
+    "webpage": "https://europe.naverlabs.com/people_user/Yannis-Kalantidis/"
+  - "name": "G. Rogez"
+    "equal": !!int "0"
+    "webpage": "https://europe.naverlabs.com/people_user/Gregory-Rogez/"
+  "id": "29"
+  "bibtex": "@article{LeveragingMoCap_Baradel_2021,\n author = {Baradel, Fabien and\
+    \ Groueix, Thibault and Bregier, Romain and Weinzaepfel, Philippe and Kalantidis,\
+    \ Yannis and Rogez, Gregory},\n title = {Leveraging MoCap Data for Human Mesh\
+    \ Recovery},\n journal = {International Conference on 3D Vision (3DV)},\n year\
+    \ = {2021},\n }"
+- "thumbnail": "./dti_clustering/dti3.png"
+  "thumbnail2": "./dti_clustering/dti2.png"
+  "title": "Deep Transformation-Invariant Clustering"
+  "authors":
+  - "Tom Monnier"
+  - "Thibault Groueix"
+  - "Mathieu Aubry"
+  "venue": "NeurIPS"
+  "award": "Oral"
+  "tag": "dticlustering"
+  "year": !!int "2020"
+  "links":
+    "pdf": "https://arxiv.org/abs/2006.11132"
+    "webpage": "https://imagine.enpc.fr/~monniert/DTIClustering/"
+    "code": "https://github.com/monniert/dti-clustering"
+  "abstract": "Recent advances in image clustering typically focus on learning better\
+    \ deep representations. In contrast, we present an orthogonal approach that does\
+    \ not rely on abstract features but instead learns to predict image transformations\
+    \ and directly performs clustering in pixel space. This learning process naturally\
+    \ fits in the gradient-based training of K-means and Gaussian mixture model, without\
+    \ requiring any additional loss or hyper-parameters. It leads us to two new deep\
+    \ transformation-invariant clustering frameworks, which jointly learn prototypes\
+    \ and transformations. More specifically, we use deep learning modules that enable\
+    \ us to resolve invariance to spatial, color and morphological transformations.\
+    \ Our approach is conceptually simple and comes with several advantages, including\
+    \ the possibility to easily adapt the desired invariance to the task and a strong\
+    \ interpretability of both cluster centers and assignments to clusters. We demonstrate\
+    \ that our novel approach yields competitive and highly promising results on standard\
+    \ image clustering benchmarks. Finally, we showcase its robustness and the advantages\
+    \ of its improved interpretability by visualizing clustering results over real\
+    \ photograph collections."
+  "authors_list":
+  - "name": "T. Monnier"
+    "equal": !!int "0"
+    "webpage": "https://tmonnier.com/"
+  - "name": "T. Groueix"
+    "equal": !!int "0"
+    "webpage": "https://imagine.enpc.fr/~groueixt/"
+  - "name": "M. Aubry"
+    "equal": !!int "0"
+    "webpage": "https://imagine.enpc.fr/~aubrym/"
+  "id": "30"
+  "bibtex": "@article{dticlustering_Monnier_2020,\n author = {Monnier, Tom and Groueix,\
+    \ Thibault and Aubry, Mathieu},\n title = {Deep Transformation-Invariant Clustering},\n\
+    \ journal = {Conference on Neural Information Processing Systems (NeurIPS)},\n\
+    \ year = {2020},\n }"
+- "thumbnail": "./elementary_structure/elementary.gif"
+  "title": "Learning elementary structures for 3D shape generation and matching"
+  "authors":
+  - "Theo Deprelle"
+  - "Thibault Groueix"
+  - "Matthew Fisher"
+  - "Vova Kim"
+  - "Bryan Russell"
+  - "Mathieu Aubry"
+  "venue": "NeurIPS"
+  "tag": "elementarystructures"
+  "year": !!int "2019"
+  "links":
+    "pdf": "https://arxiv.org/abs/1908.04725"
+    "webpage": "https://imagine.enpc.fr/~deprellt/atlasnet2/"
+    "code": "https://github.com/TheoDEPRELLE/AtlasNetV2"
+  "abstract": " We propose to represent shapes as the deformation and combination\
+    \ of learnable elementary 3D structures, which are primitives resulting from training\
+    \ over a collection of shape. We demonstrate that the learned elementary 3D structures\
+    \ lead to clear improvements in 3D shape generation and matching. More precisely,\
+    \ we present two complementary approaches for learning elementary structures:\
+    \ (i) patch deformation learning and (ii) point translation learning. Both approaches\
+    \ can be extended to abstract structures of higher dimensions for improved results.\
+    \ We evaluate our method on two tasks: reconstructing ShapeNet objects and estimating\
+    \ dense correspondences between human scans (FAUST inter challenge). We show 16%\
+    \ improvement over surface deformation approaches for shape reconstruction and\
+    \ outperform FAUST inter challenge state of the art by 6%."
+  "authors_list":
+  - "name": "T. Deprelle"
+    "equal": !!int "0"
+    "webpage": "https://theodeprelle.github.io/"
+  - "name": "T. Groueix"
+    "equal": !!int "0"
+    "webpage": "https://imagine.enpc.fr/~groueixt/"
+  - "name": "M. Fisher"
+    "equal": !!int "0"
+    "webpage": "https://techmatt.github.io/"
+  - "name": "V. G. Kim"
+    "equal": !!int "0"
+    "webpage": "http://www.vovakim.com/"
+  - "name": "B. Russell"
+    "equal": !!int "0"
+    "webpage": "http://bryanrussell.org/"
+  - "name": "M. Aubry"
+    "equal": !!int "0"
+    "webpage": "https://imagine.enpc.fr/~aubrym/"
+  "id": "31"
+  "bibtex": "@article{elementarystructures_Deprelle_2019,\n author = {Deprelle, Theo\
+    \ and Groueix, Thibault and Fisher, Matthew and Kim, Vladimir G. and Russell,\
+    \ Bryan and Aubry, Mathieu},\n title = {Learning elementary structures for 3D\
+    \ shape generation and matching},\n journal = {Conference on Neural Information\
+    \ Processing Systems (NeurIPS)},\n year = {2019},\n }"
+- "thumbnail": "./data/sgp.png"
+  "title": "Unsupervised cycle-consistent deformation for shape matching"
+  "authors":
+  - "Thibault Groueix"
+  - "Matthew Fisher"
+  - "Vova Kim"
+  - "Bryan Russell"
+  - "Mathieu Aubry"
+  "venue": "SGP"
+  "tag": "cycleconsistentdeformation"
+  "year": !!int "2019"
+  "links":
+    "pdf": "https://arxiv.org/abs/1907.03165"
+    "webpage": "sgp/index.html"
+    "code": "https://github.com/ThibaultGROUEIX/CycleConsistentDeformation"
+    "slides": "https://drive.google.com/file/d/1ZkNUmi9S7d0MIBTv2FrYrvITJBLisPcC/view"
+  "abstract": "We propose a self-supervised approach to deep surface deformation.\
+    \ Given a pair of shapes, our algorithm directly predicts a parametric transformation\
+    \ from one shape to the other respecting correspondences. Our insight is to use\
+    \ cycle-consistency to define a notion of good correspondences in groups of objects\
+    \ and use it as a supervisory signal to train our network. Our method does not\
+    \ rely on a template, assume near isometric deformations or rely on point-correspondence\
+    \ supervision. We demonstrate the efficacy of our approach by using it to transfer\
+    \ segmentation across shapes. We show, on Shapenet, that our approach is competitive\
+    \ with comparable state-of-the-art methods when annotated training data is readily\
+    \ available, but outperforms them by a large margin in the few-shot segmentation\
+    \ scenario."
+  "authors_list":
+  - "name": "T. Groueix"
+    "equal": !!int "0"
+    "webpage": "https://imagine.enpc.fr/~groueixt/"
+  - "name": "M. Fisher"
+    "equal": !!int "0"
+    "webpage": "https://techmatt.github.io/"
+  - "name": "V. G. Kim"
+    "equal": !!int "0"
+    "webpage": "http://www.vovakim.com/"
+  - "name": "B. Russell"
+    "equal": !!int "0"
+    "webpage": "http://bryanrussell.org/"
+  - "name": "M. Aubry"
+    "equal": !!int "0"
+    "webpage": "https://imagine.enpc.fr/~aubrym/"
+  "id": "32"
+  "bibtex": "@article{cycleconsistentdeformation_Groueix_2019,\n author = {Groueix,\
+    \ Thibault and Fisher, Matthew and Kim, Vladimir G. and Russell, Bryan and Aubry,\
+    \ Mathieu},\n title = {Unsupervised cycle-consistent deformation for shape matching},\n\
+    \ journal = {Eurographics Symposium on Geometry Processing (SGP)},\n year = {2019},\n\
+    \ }"
+- "thumbnail": "./3D-CODED/gif/faust/112RecBestRotReg.ply.gif"
+  "title": "3D-CODED : 3D Correspondences by Deep Deformation"
+  "authors":
+  - "Thibault Groueix"
+  - "Matthew Fisher"
+  - "Vova Kim"
+  - "Bryan Russell"
+  - "Mathieu Aubry"
+  "venue": "ECCV"
+  "tag": "3D-CODED"
+  "year": !!int "2018"
+  "links":
+    "pdf": "https://arxiv.org/abs/1806.05228"
+    "webpage": "./3D-CODED/index.html"
+    "code": "https://github.com/ThibaultGROUEIX/3D-CODED"
+    "slides": "https://drive.google.com/file/d/1YCFzUDLK0RX5c1a0L-lfTr0oh8D0inf5/view"
+  "abstract": "We present a new deep learning approach for matching deformable shapes\
+    \ by introducing Shape Deformation Networks which jointly encode 3D shapes and\
+    \ correspondences. This is achieved by factoring the surface representation into\
+    \ (i) a template, that parameterizes the surface, and (ii) a learnt global feature\
+    \ vector that parameterizes the transformation of the template into the input\
+    \ surface. By predicting this feature for a new shape, we implicitly predict correspondences\
+    \ between this shape and the template. We show that these correspondences can\
+    \ be improved by an additional step which improves the shape feature by minimizing\
+    \ the Chamfer distance between the input and transformed template. We demonstrate\
+    \ that our simple approach improves on state-of-the-art results on the difficult\
+    \ FAUST-inter challenge, with an average correspondence error of 2.88cm. We show,\
+    \ on the TOSCA dataset, that our method is robust to many types of perturbations,\
+    \ and generalizes to non-human shapes. This robustness allows it to perform well\
+    \ on real unclean, meshes from the the SCAPE dataset."
+  "authors_list":
+  - "name": "T. Groueix"
+    "equal": !!int "0"
+    "webpage": "https://imagine.enpc.fr/~groueixt/"
+  - "name": "M. Fisher"
+    "equal": !!int "0"
+    "webpage": "https://techmatt.github.io/"
+  - "name": "V. G. Kim"
+    "equal": !!int "0"
+    "webpage": "http://www.vovakim.com/"
+  - "name": "B. Russell"
+    "equal": !!int "0"
+    "webpage": "http://bryanrussell.org/"
+  - "name": "M. Aubry"
+    "equal": !!int "0"
+    "webpage": "https://imagine.enpc.fr/~aubrym/"
+  "id": "33"
+  "bibtex": "@article{3D-CODED_Groueix_2018,\n author = {Groueix, Thibault and Fisher,\
+    \ Matthew and Kim, Vladimir G. and Russell, Bryan and Aubry, Mathieu},\n title\
+    \ = {3D-CODED : 3D Correspondences by Deep Deformation},\n journal = {European\
+    \ Conference on Computer Vision (ECCV)},\n year = {2018},\n }"
+- "thumbnail": "data/teaser1.png"
+  "title": "AtlasNet: A Papier-M&acirc;ch&eacute; Approach to Learning 3D Surface\
+    \ Generation"
+  "authors":
+  - "Thibault Groueix"
+  - "Matthew Fisher"
+  - "Vova Kim"
+  - "Bryan Russell"
+  - "Mathieu Aubry"
+  "venue": "CVPR"
+  "award": "Spotlight, Best Poster Award at PAISS"
+  "tag": "atlasnet"
+  "year": !!int "2018"
+  "links":
+    "pdf": "https://arxiv.org/abs/1802.05384"
+    "webpage": "./atlasnet/index.html"
+    "code": "https://github.com/ThibaultGROUEIX/atlasnet"
+    "slides": "https://drive.google.com/file/d/1wMY3tCp-nHFOaD1H24JnbADvcz8F3lBw/view"
+    "blog": "https://research.adobe.com/a-papier-mache-approach-to-learning-3d-surface-generation/"
+  "abstract": "We introduce a method for learning to generate the surface of 3D shapes.\
+    \ Our approach represents a 3D shape as a collection of parametric surface elements\
+    \ and, in contrast to methods generating voxel grids or point clouds, naturally\
+    \ infers a surface representation of the shape. Beyond its novelty, our new shape\
+    \ generation framework, AtlasNet, comes with significant advantages, such as improved\
+    \ precision and generalization capabilities, and the possibility to generate a\
+    \ shape of arbitrary resolution without memory issues. We demonstrate these benefits\
+    \ and compare to strong baselines on the ShapeNet benchmark for two applications:\
+    \ (i) auto-encoding shapes, and (ii) single-view reconstruction from a still image.\
+    \ We also provide results showing its potential for other applications, such as\
+    \ morphing, parametrization, super-resolution, matching, and co-segmentation."
+  "authors_list":
+  - "name": "T. Groueix"
+    "equal": !!int "0"
+    "webpage": "https://imagine.enpc.fr/~groueixt/"
+  - "name": "M. Fisher"
+    "equal": !!int "0"
+    "webpage": "https://techmatt.github.io/"
+  - "name": "V. G. Kim"
+    "equal": !!int "0"
+    "webpage": "http://www.vovakim.com/"
+  - "name": "B. Russell"
+    "equal": !!int "0"
+    "webpage": "http://bryanrussell.org/"
+  - "name": "M. Aubry"
+    "equal": !!int "0"
+    "webpage": "https://imagine.enpc.fr/~aubrym/"
+  "id": "34"
+  "bibtex": "@article{atlasnet_Groueix_2018,\n author = {Groueix, Thibault and Fisher,\
+    \ Matthew and Kim, Vladimir G. and Russell, Bryan and Aubry, Mathieu},\n title\
+    \ = {AtlasNet: A Papier-M&acirc;ch&eacute; Approach to Learning 3D Surface Generation},\n\
+    \ journal = {IEEE Conference on Computer Vision and Pattern Recognition (CVPR)},\n\
+    \ year = {2018},\n }"
+- "thumbnail": "data/our_dolphin_small.png"
+  "thumbnail2": "data/path_tracing_dolphin_small.png"
+  "title": "Interactive Monte-Carlo Ray-Tracing Upsampling"
+  "authors":
+  - "Malik Boughida"
+  - "Thibault Groueix"
+  - "Tamy Boubekeur"
+  "venue": "Eurographics"
+  "tag": "bilateralupsampling"
+  "award": "Poster"
+  "year": !!int "2016"
+  "links":
+    "pdf": "./data/paper_jointbilateralupsampling.pdf"
+    "webpage": "https://diglib.eg.org/handle/10.2312/egp20161048"
+    "slides": "https://drive.google.com/file/d/1Rk5S3CAQoWZvnkwA6MhyYjwNbvpopfhf/view"
+    "poster": "./data/poster1014_A4_final.pdf"
+  "abstract": "We propose a practical method to approximate global illumination at\
+    \ interactive framerates for dynamic scenes. We address multi-bounce, visibility-aware\
+    \ indirect lighting, for diffuse to moderately glossy materials, relying on GPU-accelerated\
+    \ ray-tracing for this purpose. While Monte-Carlo ray-tracing algorithms offer\
+    \ unbiased results, they produce images which are, under interactive constraints,\
+    \ extremely noisy, even with GPU acceleration. Unfortunately, filtering them to\
+    \ reach visual appeal induces a large kernel, which is not compatible with interactive\
+    \ framerate. We address this problem using a simple downsampling approach. First,\
+    \ we trace indirect paths on a uniformly distributed subset of pixels, decorrelating\
+    \ diffuse and specular components of lighting. Then, we perform a joint bilateral\
+    \ upsampling on both components, taking inspiration from deferred shading by driving\
+    \ this upsampling with a full-resolution G-Buffer. Our solution provides smooth\
+    \ results, does not require any pre-computations, and is both easy to implement\
+    \ and flexible, as it can be used with any generation strategy for indirect rays."
+  "authors_list":
+  - "name": "M. Boughida"
+    "equal": !!int "0"
+    "webpage": "https://www.linkedin.com/in/malik-boughida-13706928"
+  - "name": "T. Groueix"
+    "equal": !!int "0"
+    "webpage": "https://imagine.enpc.fr/~groueixt/"
+  - "name": "T. Boubekeur"
+    "equal": !!int "0"
+    "webpage": "https://perso.telecom-paristech.fr/boubek/"
+  "id": "35"
+  "bibtex": "@article{bilateralupsampling_Boughida_2016,\n author = {Boughida, Malik\
+    \ and Groueix, Thibault and Boubekeur, Tamy},\n title = {Interactive Monte-Carlo\
+    \ Ray-Tracing Upsampling},\n journal = {Eurographics},\n year = {2016},\n }"

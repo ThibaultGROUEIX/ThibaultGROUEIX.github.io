@@ -1,0 +1,771 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <title>Prototype V02-05</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
+    <link rel=stylesheet href="../css/base.css"/>
+</head>
+<body>
+
+<script src="libs/Three.js"></script>
+<script src="libs/Detector.js"></script>
+<script src="libs/OrbitControls.js"></script>
+<script src="libs/KeyboardState.js"></script>
+<script src="libs/THREEx.FullScreen.js"></script>
+<script src="libs/THREEx.WindowResize.js"></script>
+<script src="libs/tweenjs-0.5.1.min.js"></script>
+
+<div id="ThreeJS" style="position: absolute; left:0px; top:0px"></div>
+<script>
+/*
+	Prototype_V02-05
+	Seth Moczydlowski
+	April 12th, 2014
+	http://www.moczys.com
+	
+ */
+
+// MAIN
+
+// standard global variables
+var container, scene, camera, renderer, controls;
+var keyboard = new KeyboardState();
+
+// custom global variables
+var targetList = [];
+var vertexTargets = [];
+var otherTargets = [];
+var controlTargets = [];
+
+var editMode = 0;
+/*
+0 = panel view
+1 =  view
+
+*/
+
+var lastPoint;
+var MOUSEDOWN=false;
+var projector, mouse = { x: 0, y: 0 },INTERSECTED;
+var floorSide=1000;
+var baseColor=new THREE.Color( 0xf2f1ed );
+var highlightedColor=new THREE.Color( 0x5d9cd4 );
+var selectedColor=new THREE.Color( 0x4466dd );
+var panelHighlightColor = new THREE.Color( 0xf2f1ed );
+var panelColor = new THREE.Color( 0x5d9cd4 );
+
+var wireframeMat=new THREE.MeshBasicMaterial({
+        wireframe: true,
+        color: 'white',
+		opacity: 1.0,
+		transparent: true,
+		visible: true
+      });
+	  /*
+	  var wireframeMat=new THREE.MeshLambertMaterial({
+        opacity: 0.5,
+        color: 'white',
+		transparent:true,
+		shading:THREE.NoShading,
+		visible: true
+      });*/
+
+var panelMat =new THREE.MeshLambertMaterial({
+	color: panelColor,
+	shading: THREE.FlatShading,
+	visible: true,
+	opacity: 1.0,
+	transparent:true
+  });
+
+var panelHighlightMat =new THREE.MeshLambertMaterial({
+	color: panelHighlightColor,
+	shading: THREE.FlatShading,
+	visible: true
+});
+	  
+var panelList = [];
+var interstitialPlanes= [];
+
+var mouseSphereCoords = null;
+var mouseSphere=[];
+
+var tetSide = 100;
+var position = [0,0,100];
+
+var editMode = 0;
+
+var vertexEdit = 1;
+
+init();
+animate();
+
+// FUNCTIONS 		
+function init() 
+{
+	// SCENE
+	scene = new THREE.Scene();
+	// CAMERA
+	var SCREEN_WIDTH = window.innerWidth, SCREEN_HEIGHT = window.innerHeight;
+	var VIEW_ANGLE = 45, ASPECT = SCREEN_WIDTH / SCREEN_HEIGHT, NEAR = 0.1, FAR = 20000;
+	camera = new THREE.PerspectiveCamera( VIEW_ANGLE, ASPECT, NEAR, FAR);
+	scene.add(camera);
+	camera.position.set(0,250,950);
+	camera.lookAt(scene.position);	
+	// RENDERER
+	if ( Detector.webgl )
+		renderer = new THREE.WebGLRenderer( {antialias:true} );
+	else
+		renderer = new THREE.CanvasRenderer(); 
+	renderer.setSize(SCREEN_WIDTH, SCREEN_HEIGHT);
+	container = document.getElementById( 'ThreeJS' );
+	container.appendChild( renderer.domElement );
+	// EVENTS
+	THREEx.WindowResize(renderer, camera);
+	THREEx.FullScreen.bindKey({ charCode : 'm'.charCodeAt(0) });
+	// CONTROLS
+	controls = new THREE.OrbitControls( camera, renderer.domElement );
+	// LIGHT
+	var light = new THREE.AmbientLight( 0x333333 ); // soft white light
+	scene.add( light );
+	var light = new THREE.PointLight(0xffffff,1,4500);
+	light.position.set(-300,1000,-300);
+	scene.add(light);
+	// FLOOR
+	var faceMat = new THREE.MeshBasicMaterial({color: 0x888888,side: THREE.DoubleSide});
+	var wireMat = new THREE.MeshBasicMaterial({color:0xaaaaaa,wireframe:true,transparent:true});
+	var multiMat = [faceMat ,wireMat];
+
+	var floor= THREE.SceneUtils.createMultiMaterialObject(new THREE.PlaneGeometry(floorSide, floorSide, 10, 10),multiMat);
+	floor.position.y = -100;
+	floor.rotation.x = Math.PI / 2;
+	scene.add(floor);
+	
+	// ENVIRONMENT
+	var skyBoxGeometry = new THREE.CubeGeometry( 10000, 10000, 10000 );
+	var skyBoxMaterial = new THREE.MeshBasicMaterial( { color: 0xdddddd, side: THREE.BackSide } );
+	var skyBox = new THREE.Mesh( skyBoxGeometry, skyBoxMaterial );
+	scene.add(skyBox);
+	
+	////////////
+	// CUSTOM //
+	////////////
+
+	initTet();
+	initAxis();
+	initPlanes();
+	setAxisPosition(new THREE.Vector3(0,100,0));
+	setAxisVisibility(false);
+	
+	var newSphereGeom= new THREE.SphereGeometry(5,5,5);
+	var sphere= new THREE.Mesh(newSphereGeom, new THREE.MeshBasicMaterial({ color: 0x2266dd }));
+	scene.add(sphere);
+	mouseSphere.push(sphere);
+	
+	
+	//////////////////////////////////////////////////////////////////////
+	
+	// initialize object to perform world/screen calculations
+	projector = new THREE.Projector();
+	
+	// when the mouse moves, call the given function
+	document.addEventListener( 'mousedown', onDocumentMouseDown, false );
+	document.addEventListener( 'mousemove', onDocumentMouseMove, false );
+	document.addEventListener( 'mouseup', onDocumentMouseUp, false );
+}
+
+function initTet()
+{	//creates initial starting geometry
+	var tetGeom= new THREE.TetrahedronGeometry(tetSide,0);
+	tetSide = tetGeom.vertices[0].distanceTo(tetGeom.vertices[1]);
+	var tet= new THREE.Mesh( tetGeom,wireframeMat);
+	
+	// rotate mesh into upright position
+	//tet.position.set(position[0], position[2], position[1]);
+	//tet.rotation.y = Math.PI/4;
+	//tet.rotation.x = Math.PI+(Math.PI-Math.acos(1/3))/2;
+	
+	tet.geometry.vertices.forEach(function(arrayItem)
+	{
+		addVertexTarget(arrayItem);
+	});
+	
+	// add mesh to scene and targetList for selection
+	scene.add(tet);
+	targetList.push(tet);
+	updatePanels(targetList[0]);
+}
+
+function initPlanes()
+{ //XYplane, YZplane, XZplane;
+	
+	XYplane = new THREE.Mesh( new THREE.PlaneGeometry( 10000, 10000, 8, 8 ), new THREE.MeshBasicMaterial( { color: 0xFF0000, opacity: 0.25, transparent: true, wireframe: true } ) );
+	XYplane.visible = false;
+	XYplane.material.side = THREE.DoubleSide;
+	YZplane = new THREE.Mesh( new THREE.PlaneGeometry( 10000, 10000, 8, 8 ), new THREE.MeshBasicMaterial( { color: 0x0000FF, opacity: 0.25, transparent: true, wireframe: true } ) );
+	YZplane.visible = false;
+	YZplane.material.side = THREE.DoubleSide;
+	YZplane.rotation.y = -Math.PI/2;
+	scene.add( XYplane );
+	scene.add( YZplane );
+}
+
+function setAxisVisibility(value)
+{
+	controlTargets[0].children.forEach(function(arrayItem)
+	{
+		arrayItem.visible=value;
+	});
+}
+
+function setAxisPosition(position)
+{
+	controlTargets[0].position = position;
+	//XYplane.position.set(position);
+	//YZplane.position.set(position);
+	XYplane.position = position;
+	YZplane.position = position;
+}
+
+function addVertexTarget(position)
+{
+	var newSphereGeom= new THREE.SphereGeometry(8,5,5);
+	var sphere= new THREE.Mesh(newSphereGeom, new THREE.MeshBasicMaterial({ color: 0x444444 }));
+	sphere.position = position;
+	scene.add(sphere);
+	sphere.visible = false;
+	vertexTargets.push(sphere);
+}
+function updateVertexTargets(geometry)
+{
+	vertexTargets = [];
+	geometry.vertices.forEach(function(arrayItem)
+	{
+		addVertexTarget(arrayItem.clone());
+	});
+}
+
+function initAxis(){
+	var xArrowPlus = arrowMesh(5,30,10,10,new THREE.Color(0xFF0000));
+	xArrowPlus.rotation.z = -Math.PI/2;
+	xArrowPlus.position.x +=40;
+	xArrowPlus.name = "xpos";
+	var xArrowMinus = arrowMesh(5,30,10,10,new THREE.Color(0xFF0000));
+	xArrowMinus.rotation.z = Math.PI/2;
+	xArrowMinus.position.x -=40;
+	xArrowMinus.name = "xneg";
+	var yArrowPlus = arrowMesh(5,30,10,10,new THREE.Color(0x00FF00));
+	yArrowPlus.position.y += 40;
+	yArrowPlus.name = "ypos";
+	var yArrowMinus = arrowMesh(5,30,10,10,new THREE.Color(0x00FF00));
+	yArrowMinus.rotation.x = -Math.PI
+	yArrowMinus.position.y -= 40;
+	yArrowMinus.name = "yneg";
+	var zArrowPlus = arrowMesh(5,30,10,10,new THREE.Color(0x0000FF));
+	zArrowPlus.rotation.x = Math.PI/2;
+	zArrowPlus.position.z += 40;
+	zArrowPlus.name = "zpos";
+	var zArrowMinus = arrowMesh(5,30,10,10,new THREE.Color(0x0000FF));
+	zArrowMinus.rotation.x = -Math.PI/2;
+	zArrowMinus.position.z -= 40;
+	zArrowMinus.name = "zneg";
+	var group = new THREE.Object3D();
+	group.add(xArrowPlus);
+	group.add(xArrowMinus);
+	group.add(yArrowPlus);
+	group.add(yArrowMinus);
+	group.add(zArrowPlus);
+	group.add(zArrowMinus);
+	scene.add(group);
+	controlTargets.push(group);
+	/*scene.add(xArrow);
+	scene.add(yArrow);
+	scene.add(zArrow);
+	controlTargets.push(xArrow);
+	controlTargets.push(yArrow);
+	controlTargets.push(zArrow);*/
+}
+
+function arrowMesh(lineWidth, lineLength, headWidth, headLength, colorInp)
+{
+	var lineGeom = new THREE.CylinderGeometry( lineWidth, lineWidth, lineLength, 10 );
+	lineGeom.vertices.forEach( function(arrayItem)
+	{
+		arrayItem.y -= lineLength/2;
+	});
+	var headGeom = new THREE.CylinderGeometry( 0,headWidth,headLength,10);
+	headGeom.vertices.forEach(function(arrayItem)
+	{
+		arrayItem.y += headLength/2;
+	});	
+	THREE.GeometryUtils.merge(lineGeom,headGeom);
+	
+	var newMesh = new THREE.Mesh(lineGeom, new THREE.MeshLambertMaterial( { color: colorInp, wireframe: false, shading: THREE.FlatShading } ));
+	return newMesh;
+}
+
+function onDocumentMouseMove( event ) 
+{
+	// the following line would stop any other event handler from firing
+	// (such as the mouse's TrackballControls)
+	//event.preventDefault();
+	
+	// update the mouse variable
+	mouse.x = ( event.clientX / window.innerWidth ) * 2 - 1;
+	mouse.y = - ( event.clientY / window.innerHeight ) * 2 + 1;
+	
+	
+	if(MOUSEDOWN&&editMode==2)
+	{
+	// Added to stop rotation while moving a vertex with the arrow handles
+	    controls.noRotate = true;
+	
+	    var vector = new THREE.Vector3( mouse.x, mouse.y, 0.5 );
+	    projector.unprojectVector( vector, camera );
+	
+	    var raycaster = new THREE.Raycaster( camera.position, vector.sub( camera.position ).normalize() );
+	    //lastPoint = vertexIntersects[0].object;
+	    var instance = vertexTargets.indexOf(lastPoint);
+	    if(vertexEdit==1){
+	        var intersects = raycaster.intersectObject(XYplane);
+	
+	        vertexTargets[instance].position.x=intersects[0].point.x;
+	        targetList[0].geometry.vertices[instance].x=intersects[0].point.x;
+	        //console.log("x = "+intersects[0].point.x);
+	    }
+	    else if(vertexEdit==2){
+	        var intersects = raycaster.intersectObject(XYplane);
+	        vertexTargets[instance].position.y=intersects[0].point.y;
+	        targetList[0].geometry.vertices[instance].y=intersects[0].point.y;
+	        //console.log("y = "+intersects[0].point.y);
+	    }
+	    else if(vertexEdit==3){
+	        var intersects = raycaster.intersectObject(YZplane);
+	        vertexTargets[instance].position.z=intersects[0].point.z;
+	        targetList[0].geometry.vertices[instance].z=intersects[0].point.z;
+	        //console.log("z = "+intersects[0].point.z);
+	    }
+	    setAxisPosition(vertexTargets[instance].position.clone());
+	    var geom = targetList[0].geometry;
+	    geom.computeCentroids();
+	    geom.computeFaceNormals();
+	    geom.computeVertexNormals();
+	    geom.verticesNeedUpdate = true;
+	    geom.normalsNeedUpdate = true;
+	    updatePanels(targetList[0]);
+	
+	}
+}
+
+
+function onDocumentMouseDown( event ) 
+{
+	// the following line would stop any other event handler from firing
+	// (such as the mouse's TrackballControls)
+	// event.preventDefault();
+	
+	//console.log("Click.");
+	MOUSEDOWN = true;
+	// update the mouse variable
+	mouse.x = ( event.clientX / window.innerWidth ) * 2 - 1;
+	mouse.y = - ( event.clientY / window.innerHeight ) * 2 + 1;
+	
+	checkSelection();   
+	if(editMode==2){
+	    //controls.enabled = false;
+	    //controls.rotate = false;
+	
+	// Added here to disable rotation when the arrow handles are active
+	    controls.noRotate = true;
+	}
+	else{
+	    //controls.enabled = true;
+	    //controls.rotate = true;
+	
+	// Added here to enable rotation all other times
+	    controls.noRotate = false;
+	}
+
+}
+
+function onDocumentMouseUp( event ) 
+{
+	//event.preventDefault();
+	if (editMode!=2){
+	    //controls.enabled = true;
+	    //controls.rotate = true;
+	}
+	MOUSEDOWN = false;
+	
+	// add here to enable rotation whenever the mouse button is lifted
+	controls.noRotate = false;
+
+}
+
+function updatePanels(inpGeom)
+{
+	for (var i=0;i<panelList.length;i++){
+		scene.remove(panelList[i]);
+	}
+	panelList = [];
+	
+	for (var i=0;i<inpGeom.geometry.faces.length;i++)
+	{
+		var vertNums = [inpGeom.geometry.faces[i].a,inpGeom.geometry.faces[i].b,inpGeom.geometry.faces[i].c];
+		var vertex1 = inpGeom.geometry.vertices[vertNums[0]].clone();
+		var vertex2 = inpGeom.geometry.vertices[vertNums[1]].clone();
+		var vertex3 = inpGeom.geometry.vertices[vertNums[2]].clone();
+		
+		makePanel(vertex1,vertex2,vertex3);
+	}
+	
+	for (var i=0;i<interstitialPlanes.length;i++)
+	{
+		var vertex1 = targetList[0].geometry.vertices[interstitialPlanes[i][0]];
+		var vertex2 = targetList[0].geometry.vertices[interstitialPlanes[i][1]];
+		var vertex3 = targetList[0].geometry.vertices[interstitialPlanes[i][2]];
+		makePanel(vertex1,vertex2,vertex3);
+	}
+
+	
+	
+}
+function makePanel(inpVert1,inpVert2,inpVert3)
+{
+	
+	var offset = 8.0;
+	var theoreticalPts = [];
+	theoreticalPts[0] = inpVert1;
+	theoreticalPts[1] = inpVert2;
+	theoreticalPts[2] = inpVert3;
+	
+	var panelThickness = 3.0;
+	var thicknessVec;
+	
+	var cases = [];
+	cases[0] = [0,1,2];
+	cases[1] = [1,2,0];
+	cases[2] = [2,0,1];
+	
+	var offsetPts = [];
+	for(var i=0;i<3;i++){
+		var a = theoreticalPts[cases[i][0]].clone();
+		var b = theoreticalPts[cases[i][1]].clone();
+		var c = theoreticalPts[cases[i][2]].clone();
+		
+		var lineVec1 = b.sub(a).clone();
+		var lineVec2 = c.sub(a).clone();
+		
+		var divAngle = lineVec1.angleTo(lineVec2)/2;
+		
+		var crossVec = lineVec1.clone();
+		crossVec.cross(lineVec2).normalize();
+		thicknessVec = crossVec.clone();		
+		
+		var bisector = lineVec1.clone();
+		bisector.applyAxisAngle(crossVec,divAngle).setLength(offset/Math.sin(divAngle));
+		
+		var newPoint = a.clone();
+		newPoint.add(bisector.clone());
+		offsetPts[i]= newPoint.clone();
+		
+	}
+	
+	var newGeom = new THREE.Geometry();
+	
+	for (var i=0;i<3;i++){
+		var pt1 = offsetPts[cases[i][0]].clone();
+		pt1.add(thicknessVec.clone().setLength(panelThickness/2));
+		var pt2 = pt1.clone().add(thicknessVec.clone().negate().setLength(panelThickness));
+		newGeom.vertices.push(pt1.clone());
+		newGeom.vertices.push(pt2.clone());
+	}
+	/*
+	for (var i=0;i<6;i++)
+	{
+	var testSphereGeom= new THREE.SphereGeometry(1,1,5);
+	var testSphere= new THREE.Mesh(testSphereGeom, new THREE.MeshBasicMaterial({ color: 0x883333 }));
+	
+	testSphere.position.set(newGeom.vertices[i].x,newGeom.vertices[i].y,newGeom.vertices[i].z);
+	scene.add(testSphere);
+	}*/
+	
+	newGeom.faces.push(new THREE.Face3(0,1,2));
+	newGeom.faces.push(new THREE.Face3(1,3,2));
+	newGeom.faces.push(new THREE.Face3(2,3,4));
+	newGeom.faces.push(new THREE.Face3(3,5,4));
+	newGeom.faces.push(new THREE.Face3(4,5,0));
+	newGeom.faces.push(new THREE.Face3(5,1,0));
+	newGeom.faces.push(new THREE.Face3(0,2,4));
+	newGeom.faces.push(new THREE.Face3(1,5,3));
+		
+	newGeom.computeCentroids();
+	newGeom.computeFaceNormals();
+	newGeom.computeVertexNormals();
+	newGeom.verticesNeedUpdate = true;
+	newGeom.normalsNeedUpdate = true;
+	
+	var object = new THREE.Mesh(newGeom,panelMat);
+	
+	//object.position.set(position[0], position[2], position[1]);
+	//object.rotation.y = Math.PI/4;
+	//object.rotation.x = Math.PI+(Math.PI-Math.acos(1/3))/2;
+	
+	scene.add(object);
+	panelList.push(object);
+}
+
+function addGrowth(faceNum, meshGeom)
+{
+	// copies vertices & faces of meshGeom
+	var newGeom = new THREE.Geometry();
+	meshGeom.object.geometry.vertices.forEach( function(arrayItem)
+	{
+		newGeom.vertices.push(arrayItem.clone());
+	});
+	meshGeom.object.geometry.faces.forEach( function(arrayItem)
+	{
+		newGeom.faces.push(new THREE.Face3(arrayItem.a,arrayItem.b,arrayItem.c));
+	});
+	
+	// records vertex numbers of the selected face
+	var vertNums = [];
+	vertNums[0] = meshGeom.object.geometry.faces[faceNum].a;
+	vertNums[1] = meshGeom.object.geometry.faces[faceNum].b;
+	vertNums[2] = meshGeom.object.geometry.faces[faceNum].c;
+	
+	//creates new vertex from centroid
+	var newPt = meshGeom.object.geometry.faces[faceNum].centroid.clone();
+	var addVec = meshGeom.object.geometry.faces[faceNum].normal.clone();
+	//moves new vertex to calculated location (height of tetrahedron) by scalar multiplication
+	addVec.multiplyScalar(tetSide*Math.sqrt(6)/3)
+	newPt.add(addVec);
+	//add new point
+	newGeom.vertices.push(newPt);
+	//addVertexTarget(newPt);
+	
+	var newPtNum = newGeom.vertices.length-1
+	//modify existing face to include new point
+	newGeom.faces[faceNum].c = newPtNum;
+	// add two new faces to complete geometry
+	newGeom.faces.push(new THREE.Face3(vertNums[1],vertNums[2],newPtNum));
+	newGeom.faces.push(new THREE.Face3(vertNums[2],vertNums[0],newPtNum));
+	// compute geometry parameters
+	newGeom.computeCentroids();
+	newGeom.computeFaceNormals();
+	newGeom.computeVertexNormals();
+	newGeom.verticesNeedUpdate = true;
+	newGeom.normalsNeedUpdate = true;
+	
+	// add & position new geometry
+	var object = new THREE.Mesh(newGeom,wireframeMat);
+
+	//object.position.set(position[0], position[2], position[1]);
+	//object.rotation.y = Math.PI/4;
+	//object.rotation.x = Math.PI+(Math.PI-Math.acos(1/3))/2;
+	//remove old geometry
+	scene.remove(targetList[0]);
+	
+	targetList.shift();
+	// add new geometry
+	scene.add(object);
+	targetList.push(object);
+
+	updateVertexTargets(targetList[0].geometry);
+	updatePanels(targetList[0]);
+}
+
+function checkSelection(){
+	// find intersections
+
+	// create a Ray with origin at the mouse position
+	//   and direction into the scene (camera direction)
+	var vector = new THREE.Vector3( mouse.x, mouse.y, 1 );
+	projector.unprojectVector( vector, camera );
+	var ray = new THREE.Raycaster( camera.position, vector.sub( camera.position ).normalize() );
+
+	// create an array containing all objects in the scene with which the ray intersects
+	var intersects = ray.intersectObjects( targetList );
+	var vertexIntersects = ray.intersectObjects(vertexTargets);
+	if (editMode==1){
+		lastPoint = vertexIntersects[0].object;
+		var instance = vertexTargets.indexOf(lastPoint);
+		setAxisPosition(vertexTargets[instance].position.clone());
+		//controlTargets[0].position = vertexTargets[instance].position.clone();
+		//controlTargets[0].visible = true;
+		setAxisVisibility(true);
+		editMode=2;
+	
+	}
+	else if (editMode==2){
+		var controlIntersects = ray.intersectObjects(controlTargets[0].children);
+		if ( controlIntersects.length > 0 )
+		{
+			var direction = controlIntersects[0].object.name;
+			console.log(direction.toString());
+			if(direction=='xpos'||direction=='xneg')
+			{
+				vertexEdit=1;
+			}
+			else if(direction=='ypos'||direction=='yneg')
+			{
+				vertexEdit=2;
+			}
+			else
+			{
+				vertexEdit=3;
+			}
+		}
+		else{
+			setAxisVisibility(false);
+			editMode=0;
+		}
+	}
+	else{
+		setAxisVisibility(false);
+	//if an intersection is detected
+		if ( intersects.length > 0 )
+		{
+			console.log("Hit @ " + toString( intersects[0].point ) );
+			// actions for face
+			
+			var pt1 = intersects[0].face.a;
+			var pt2 = intersects[0].face.b;
+			var pt3 = intersects[0].face.c;
+			
+			interstitialPlanes.push([pt1,pt2,pt3]);
+			addGrowth(intersects[0].faceIndex, intersects[0]);
+			
+		}
+	}
+}
+function checkHighlight(){
+	// find intersections
+
+	// create a Ray with origin at the mouse position
+	//   and direction into the scene (camera direction)
+	var vector = new THREE.Vector3( mouse.x, mouse.y, 1 );
+	projector.unprojectVector( vector, camera );
+	var ray = new THREE.Raycaster( camera.position, vector.sub( camera.position ).normalize() );
+
+	// create an array containing all objects in the scene with which the ray intersects
+	var intersects = ray.intersectObjects( targetList );
+	var vertexIntersects = ray.intersectObjects(vertexTargets);
+	var panelIntersects = ray.intersectObjects(panelList);
+	// INTERSECTED = the object in the scene currently closest to the camera 
+	//		and intersected by the Ray projected from the mouse position 	
+    if (editMode<2){
+		// if there is one (or more) intersections
+		if ( intersects.length > 0 )
+		{	// case if mouse is not currently over an object
+			if(INTERSECTED==null){
+				INTERSECTED = intersects[ 0 ];
+			}
+			else{	// if the mouse is over an object
+
+				INTERSECTED = intersects[ 0 ];			
+			}
+			// update mouseSphere coordinates
+			
+			
+			mouseSphereCoords = [INTERSECTED.point.x,INTERSECTED.point.y,INTERSECTED.point.z];
+			
+		} 
+		else // there are no intersections
+		{
+			// restore previous intersection object (if it exists) to its original color
+			if ( INTERSECTED ){
+
+			
+			}
+			// remove previous intersection object reference
+			//     by setting current intersection object to "nothing"
+			
+			INTERSECTED = null;
+			mouseSphereCoords = null;
+		}
+		
+		vertexTargets.forEach(function(arrayItem)
+			{
+				arrayItem.visible = false;
+			});
+		
+		if(vertexIntersects.length >0){
+			var instance = vertexTargets.indexOf(vertexIntersects[0].object);
+			vertexTargets[instance].visible = true;
+			panelList.forEach(function(arrayItem)
+			{
+				arrayItem.visible= false;
+			});
+			targetList[0].material.visible = true;
+			INTERSECTED = null;
+			mouseSphereCoords = null;
+			editMode=1;
+		}
+		else
+		{
+			panelList.forEach(function(arrayItem)
+			{
+				arrayItem.visible= true;
+			});
+			//targetList[0].material.visible = false;
+			editMode=0;
+		}
+		
+		panelList.forEach(function(arrayItem)
+			{
+				arrayItem.material= panelMat;
+			});
+		
+		if(panelIntersects.length>0)
+		{
+			var instance = panelList.indexOf(panelIntersects[0].object);
+			panelList[instance].material = panelHighlightMat;
+			console.log("panel " +instance);
+		}
+		else
+		{
+			
+		}
+	}
+}
+
+function CheckMouseSphere(){
+	// if the coordinates exist, make the sphere visible
+	if(mouseSphereCoords != null){
+		//console.log(mouseSphereCoords[0].toString()+","+mouseSphereCoords[1].toString()+","+mouseSphereCoords[2].toString());
+		mouseSphere[0].position.set(mouseSphereCoords[0],mouseSphereCoords[1],mouseSphereCoords[2]);
+		mouseSphere[0].visible = true;
+	}
+	else{ // otherwise hide the sphere
+		mouseSphere[0].visible = false;
+	}
+}
+function toString(v) { return "[ " + v.x + ", " + v.y + ", " + v.z + " ]"; }
+
+
+function animate() 
+{
+    requestAnimationFrame( animate );
+	render();		
+	update();
+}
+
+function update()
+{
+	checkHighlight();
+	CheckMouseSphere();
+	keyboard.update();
+	
+	controls.update();
+}
+
+function render() 
+{
+	renderer.render( scene, camera );
+}
+
+</script>
+</body>
+</html>

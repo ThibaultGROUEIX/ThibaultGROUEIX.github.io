@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Unsupervised cycle-consistent deformation for shape matching">
+    <meta name="author" content="Groueix Thibault">
+
+    <title>Unsupervised cycle-consistent deformation for shape matching</title>
+    <link rel="icon" type="image/jpg" href="logo_enpc_small.png">
+
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+
+  </head>
+
+  <body>
+
+
+  <div class="container">
+      <div class="header">
+        <h3> <center> <b>Unsupervised cycle-consistent deformation for shape matching</b> </center> </h3>
+      </div>
+
+      <center>
+        <img src="sgp/teaser.png" title="" style="max-width:35%;vertical-align:top" /> 
+        <!--  <img src="obmanimages/bodynet.gif" title="" style="max-width:25%;"/> -->
+      </center>
+    
+      <div class="row">
+        <h3>People</h3>
+        <center>
+                <table style="width:70%">
+                <tr>
+      <td><a href="http://imagine.enpc.fr/~groueixt/"><img id="image" src="sgp/thib.png" height ="120"></img> <br/> Thibault  Groueix</a></td>
+      <td><a href="https://techmatt.github.io/"><img id="image" src="sgp/mat.png" height ="120"></img> <br/> Matthew Fisher</a></td>
+      <td><a href="http://vovakim.com/"><img id="image" src="sgp/vova.png" height ="120"></img> <br/> Vova Kim</a></td>
+      <td><a href="http://bryanrussell.org/"><img id="image" src="sgp/bryan.png" height ="120"></img> <br/> Bryan  Russell </a></td>
+      <td><a href="http://imagine.enpc.fr/~aubrym/"><img id="image" src="sgp/mathieu.png" height ="120"></img> <br/> Mathieu Aubry</a></td>
+                </tr>
+                </table>
+        </center>
+      </div>
+
+
+
+
+      <div class="row">
+        <h3>Abstract</h3>
+        <p style="text-align: justify;">
+We propose a self-supervised approach to deep surface deformation. Given a pair of shapes, our algorithm directly predicts
+a parametric transformation from one shape to the other respecting correspondences. Our insight is to use cycle-consistency
+to define a notion of good correspondences in groups of objects and use it as a supervisory signal to train our network. Our
+method does not rely on a template, assume near isometric deformations or rely on point-correspondence supervision.
+We demonstrate the efficacy of our approach by using it to transfer segmentation across shapes. We show, on Shapenet, that
+our approach is competitive with comparable state-of-the-art methods when annotated training data is readily available, but
+outperforms them by a large margin in the few-shot segmentation scenario.
+  </p>
+  </div>
+
+<div class="row">
+          <h3>Paper</h3>
+
+      <center>
+              <table style="width:70%">
+              <tr>
+    <td><a href="https://arxiv.org/abs/1907.03165"><img style="box-shadow: 5px 5px 2px #888888; margin: 10px" src="sgp/paper-screenshot.png" height="150px"></img> <br/> &nbsp&nbsp  &nbsp&nbsp   Paper &nbsp&nbsp    </a></td>
+    <td><a onclick="console.log('Download_SLIDES'); var that=this; ga('send', 'event', 'Download','sgp19_slides',this.href);setTimeout(function(){location.href=that.href;},400); return false;" href="https://drive.google.com/file/d/1ZkNUmi9S7d0MIBTv2FrYrvITJBLisPcC/view"> <img style="box-shadow: 5px 5px 2px #888888; margin: 10px" src="sgp/slides-screenshot.png" height="150px"></img> <br/>&nbsp&nbsp   &nbsp&nbsp   Slides &nbsp&nbsp    </a></td>
+              </tr>
+              </table>
+      </center>
+    </div>
+
+
+<div class="row">
+          <h3>Code<img  src="sgp/logo.png" height="30px"></h3>
+
+
+    
+
+
+    <td>Pytorch implementation,  data, and trained models for the project on <a href="https://github.com/ThibaultGROUEIX/CycleConsistentDeformation"><img  src="sgp/pytorch-logo.png" height="30px">https://github.com/ThibaultGROUEIX/CycleConsistentDeformation.<img  src="sgp/pytorch-logo.png" height="30px"></a>
+   </td>
+
+ 
+
+
+    </div>
+
+
+<div class="row">
+<h3>BibTeX</h3>
+                  <pre><tt>@INPROCEEDINGS{groueix19cycleconsistentdeformation,
+  title &nbsp&nbsp&nbsp&nbsp= {Unsupervised cycle-consistent deformation for shape matching},
+  author &nbsp&nbsp = {Groueix, Thibault and Fisher, Matthew and Kim, Vladimir G. and Russell, Bryan and Aubry, Mathieu},
+  booktitle = {Symposium on Geometry Processing (SGP)},
+  year &nbsp&nbsp&nbsp&nbsp&nbsp= {2019}
+}</tt></pre>
+    </div>
+
+      <div class="row">
+        <h3>Copyright Notice</h3>
+        <p style="color:grey;font-size:12px;">The documents contained in these directories are included by the contributing authors as a means to ensure timely dissemination of scholarly and technical work on a non-commercial basis. Copyright and all rights therein are maintained by the authors or by other copyright holders, notwithstanding that they have offered their works here electronically. It is understood that all persons copying this information will adhere to the terms and constraints invoked by each author's copyright.</p>
+      </div>
+      </div>
+
+    </div> <!-- /container -->
+    <script type="text/javascript" src="../script/analytics.js"></script>
+
+    <!-- Bootstrap core JavaScript
+    ================================================== -->
+    <!-- Placed at the end of the document so the pages load faster -->
+  </body>
+</html>

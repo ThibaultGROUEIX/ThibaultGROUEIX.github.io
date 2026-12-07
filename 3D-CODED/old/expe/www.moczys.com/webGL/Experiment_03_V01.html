@@ -1,0 +1,192 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+    <title>Experiment 03: Additive Geometry</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
+    <link rel=stylesheet href="css/base.css"/>
+</head>
+<body>
+
+<script src="libs/Three.js"></script>
+<script src="libs/Detector.js"></script>
+<script src="libs/OrbitControls.js"></script>
+<script src="libs/KeyboardState.js"></script>
+<script src="libs/THREEx.FullScreen.js"></script>
+<script src="libs/THREEx.WindowResize.js"></script>
+<script src="libs/csg.js"></script>
+<script src="libs/ThreeCSG.js"></script>
+<script src="libs/droid_sans_regular.typeface.js"></script>
+<div id="ThreeJS" style="position: absolute; left:0px; top:0px"></div>
+<script>
+/*
+	Experiment 03-01
+	Seth Moczydlowski
+	January 12th, 2014
+	http://www.moczys.com
+	
+ */
+
+// MAIN
+
+// standard global variables
+var container, scene, camera, renderer, controls;
+var keyboard = new KeyboardState();
+
+// custom global variables
+var mesh,newMesh;
+
+init();
+animate();
+
+// FUNCTIONS 		
+function init() 
+{	// HTML ELEMENTS
+	container = document.createElement( 'div' );
+	document.body.appendChild( container );
+
+	var info = document.createElement( 'div' );
+	info.style.position = 'absolute';
+	info.style.top = '20px';
+	info.style.left = '50px';
+	info.style.width = '400px';
+	info.style.height = '30px';
+	info.innerHTML = '<p>Click/drag to rotate. Mouse wheel to zoom.</p><p>Press "shift" to reveal mesh.</p>';
+	container.appendChild( info );
+	
+	// SCENE
+	scene = new THREE.Scene();
+	// CAMERA
+	var SCREEN_WIDTH = window.innerWidth, SCREEN_HEIGHT = window.innerHeight;
+	var VIEW_ANGLE = 45, ASPECT = SCREEN_WIDTH / SCREEN_HEIGHT, NEAR = 0.1, FAR = 20000;
+	camera = new THREE.PerspectiveCamera( VIEW_ANGLE, ASPECT, NEAR, FAR);
+	scene.add(camera);
+	camera.position.set(0,250,950);
+	camera.lookAt(scene.position);	
+	// RENDERER
+	if ( Detector.webgl )
+		renderer = new THREE.WebGLRenderer( {antialias:true} );
+	else
+		renderer = new THREE.CanvasRenderer(); 
+	renderer.setSize(SCREEN_WIDTH, SCREEN_HEIGHT);
+	container = document.getElementById( 'ThreeJS' );
+	container.appendChild( renderer.domElement );
+	// WINDOW EVENTS
+	THREEx.WindowResize(renderer, camera);
+	THREEx.FullScreen.bindKey({ charCode : 'm'.charCodeAt(0) });
+	// ORBIT CONTROLS
+	controls = new THREE.OrbitControls( camera, renderer.domElement );
+	// LIGHTING
+	var light = new THREE.AmbientLight( 0x111111); // soft white light
+	scene.add( light );
+	var light = new THREE.PointLight(0xffffff,1,4500);
+	light.position.set(-300,1000,-300);
+	scene.add(light);
+	// FLOOR
+	var faceMat = new THREE.MeshBasicMaterial({color: 0x888888,side: THREE.DoubleSide});
+	var wireMat = new THREE.MeshBasicMaterial({color:0xaaaaaa,wireframe:true,transparent:true});
+	var multiMat = [faceMat ,wireMat];
+
+	var floor= THREE.SceneUtils.createMultiMaterialObject(new THREE.PlaneGeometry(1000, 1000, 10, 10),multiMat);
+	
+	floor.rotation.x = Math.PI / 2;
+	scene.add(floor);
+	
+	// ENVIRONMENT
+	var skyBoxGeometry = new THREE.CubeGeometry( 10000, 10000, 10000 );
+	var skyBoxMaterial = new THREE.MeshBasicMaterial( { color: 0xdddddd, side: THREE.BackSide } );
+	var skyBox = new THREE.Mesh( skyBoxGeometry, skyBoxMaterial );
+	scene.add(skyBox);
+	
+	// -----------------------------------------------------------------------------------------
+	// CUSTOM CODE
+	// -----------------------------------------------------------------------------------------
+	
+	// traditional mesh generation
+	var shape1 = new THREE.Mesh( new THREE.CubeGeometry(100,100,100,5,5,5));
+	var shape2 = new THREE.Mesh( new THREE.CubeGeometry(100,100,100,5,5,5));
+	shape1.position.x=60;
+	shape1.position.x=-60;
+	shape2.position.x-30;
+	shape2.rotation.z = Math.PI / 3;
+	shape2.rotation.y = Math.PI / 4;
+	shape2.rotation.x = Math.PI / 5;
+	
+
+	var combine = new THREE.Geometry();
+	// merging with Geometry Utils
+	THREE.GeometryUtils.merge( combine, shape1 );
+	THREE.GeometryUtils.merge( combine, shape2 );
+	mesh = new THREE.Mesh( combine, new THREE.MeshNormalMaterial({ shading:THREE.FlatShading }));
+	mesh.position.y= 80;
+	mesh.position.x=-100;
+	scene.add( mesh );
+	
+	// use ThreeCSG to combine the two meshes into a single solid mesh
+	var shape1csg = new ThreeBSP(shape1 );
+	var shape2csg = new ThreeBSP(shape2 );
+	var newBSP = shape1csg.union(shape2csg);
+	newMesh = newBSP.toMesh( new THREE.MeshNormalMaterial({ shading:THREE.FlatShading }));
+	newMesh.position.y= 80;
+	newMesh.position.x= 100;
+	scene.add( newMesh );
+	
+	// add text labels
+	var textGeom = new THREE.TextGeometry( "GeometryUtils.merge",
+	{
+		size: 14, height: 4, curveSegments: 3,
+		font: "droid sans"
+	});
+	var textMesh = new THREE.Mesh(textGeom, new THREE.MeshBasicMaterial( { color: 0x4444cc } ) );
+	textGeom.computeBoundingBox();
+	var textWidth = textGeom.boundingBox.max.x - textGeom.boundingBox.min.x;
+	textMesh.position.set( -0.5 * textWidth-120, 170, 0 );
+	scene.add(textMesh);
+	
+	var textGeom = new THREE.TextGeometry( "ThreeCSG.js",
+	{
+		size: 14, height: 4, curveSegments: 3,
+		font: "droid sans"
+	});
+	var textMesh = new THREE.Mesh(textGeom, new THREE.MeshBasicMaterial( { color: 0x4444cc } ) );
+	textGeom.computeBoundingBox();
+	var textWidth = textGeom.boundingBox.max.x - textGeom.boundingBox.min.x;
+	textMesh.position.set( -0.5 * textWidth+120, 170, 0 );
+	scene.add(textMesh);
+	// -----------------------------------------------------------------------------------------
+	// -----------------------------------------------------------------------------------------
+}
+
+function toggleWireFrame(i) {
+    bool = i.material.wireframe;
+    i.material.wireframe = !bool;
+}
+
+function animate() 
+{
+    requestAnimationFrame( animate );
+	render();		
+	update();
+}
+
+function update()
+{	keyboard.update();
+	if ( keyboard.down("shift") ) 
+	{	  
+		toggleWireFrame(mesh);
+		toggleWireFrame(newMesh);
+	}
+	
+	controls.update();
+}
+
+function render() 
+{
+	renderer.render( scene, camera );
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,191 @@
+/*
+ * Start Bootstrap - Logo Nav (http://startbootstrap.com/)
+ * Copyright 2013-2016 Start Bootstrap
+ * Licensed under MIT (https://github.com/BlackrockDigital/startbootstrap/blob/gh-pages/LICENSE)
+ */
+
+ html,body{
+    width:100%;
+    height:90%;
+    margin: 1em 0 1em 0;
+
+}
+figure {
+    display: inline-block;
+}
+figcaption { 
+    display: block;
+}
+h1, h2 {
+    margin: 1em 0 1em 0;
+}
+
+p, li, td{
+    font-size: 1.5em;
+}
+
+@media(min-width:768px) {
+    body {
+        padding-top: 10px; /* Required padding for .navbar-fixed-top. Change if height of navigation changes. */
+        padding-bottom: 100px;
+    }
+}
+
+table {
+    margin-top: 2em;
+    margin-bottom: 2em;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+.jumbotron {
+  position: absolute;
+  height: 75vh;
+  background: #65c3ad;
+  background: -webkit-linear-gradient(300deg, #15213a 10%, rgb(42, 67, 111) 90%);
+  background: linear-gradient(150deg, #15213a 10%, rgb(42, 67, 111) 90%);
+  background: -webkit-linear-gradient(300deg, #002728 10%, #005456 90%);
+  background: linear-gradient(150deg, #002728 10%, #005456 90%);
+
+  background: #fff;
+  color: #c54c4c;
+
+  border-bottom: 1px solid #ddd;
+  overflow: hidden;
+
+  padding-top: 150px;
+}
+
+
+
+
+/* NAVBAR */
+body .menu {
+    list-style: none;
+    margin: 0;
+    opacity: 50;
+    padding: 0 0 10px;
+}
+
+body .menu li {
+    border-left: 1px solid #045608;
+    display: inline-block;
+    letter-spacing: 4px;
+    line-height: 2em;
+    margin: 0;
+    padding: 0;
+    padding-left: 10px;
+    padding-right: 10px;
+    position: relative;
+    text-align: left;
+    vertical-align: left;
+}
+
+body .menu li a,
+body .menu li a:active,
+body .menu li:visited {
+    color: #045608;
+    cursor: pointer;
+    font-weight: normal;
+    font-size: 1em;
+    text-decoration: none;
+    -webkit-transition: color 0.5s ease-in-out;
+            transition: color 0.5s ease-in-out;
+}
+
+body .menu li  {
+    color: #045608;
+    font-size: 2em;
+
+}
+body .menu li:hover > a {
+    color: #33a7ff;
+}
+
+body .menu li:first-child {
+    border: 0;
+}
+
+body .menu li:hover:after {
+    width: 90%;
+}
+
+body .menu li:after {
+    background: #33a7ff;
+    bottom: -4px;
+    content: "";
+    display: block;
+    height: 2px;
+    margin: auto;
+    position: relative;
+    left: -1px;
+    width: 0;
+    -webkit-transition: width 0.5s ease-in-out;
+            transition: width 0.5s ease-in-out;
+}/* NAVBAR */
+body .menu2 {
+    list-style: none;
+    margin: 0;
+    opacity: 50;
+    padding: 0 0 6px;
+}
+
+body .menu2 li {
+    border-left: 1px solid #045608;
+    display: inline-block;
+    letter-spacing: 3px;
+    line-height: 1em;
+    margin: 0;
+    padding: 0;
+    padding-left: 6px;
+    padding-right: 0px;
+    position: relative;
+    text-align: left;
+    vertical-align: left;
+}
+
+body .menu2 li a,
+body .menu2 li a:active,
+body .menu2 li:visited {
+    color: #045608;
+    cursor: pointer;
+    font-weight: normal;
+    font-size: 1em;
+    text-decoration: none;
+    -webkit-transition: color 0.5s ease-in-out;
+            transition: color 0.5s ease-in-out;
+}
+
+body .menu2 li:hover > a {
+    color: #33a7ff;
+}
+
+body .menu2 li:first-child {
+    border: 0;
+}
+
+body .menu2 li:hover:after {
+    width: 90%;
+}
+
+body .menu2 li:after {
+    background: #33a7ff;
+    bottom: -4px;
+    content: "";
+    display: block;
+    height: 2px;
+    margin: auto;
+    position: relative;
+    left: -1px;
+    width: 0;
+    -webkit-transition: width 0.5s ease-in-out;
+            transition: width 0.5s ease-in-out;
+}
+.results
+{
+   top: 0px;
+   margin:0px;
+   padding: 0px 2px 2px 3px;
+   border-width: 2px;
+   border-bottom: 2px blue solid;
+   width: 100%;
+}

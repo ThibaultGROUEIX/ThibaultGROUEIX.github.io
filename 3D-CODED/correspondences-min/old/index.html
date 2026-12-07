@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>AtlasNet: A Papier-M&acirc;ch&eacute; Approach to Learning Mesh Synthesis</title>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="css/default.css" rel="stylesheet" type="text/css" media="all" />
+    <link href="css/fonts.css" rel="stylesheet" type="text/css" media="all" />
+    <link rel="icon" type="image/jpg" href="../logo_enpc_small.png">
+
+    <link rel="stylesheet" type="text/css" href="css/component.css" />
+    <script src="jquery-3.1.1.min.js"></script>
+    <script src="three.js"></script>
+    <script src="Detector.js"></script>
+    <script src="OrbitControls.js"></script>
+    <script src="OBJLoader.js"></script>
+    <script src="MTLLoader.js"></script>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #33a7ff;
+        }
+
+        .header {
+            margin: 0;
+            padding: 0;
+            background: #33a7ff;
+            color: rgba(0,0,0,.6);
+        }
+        .footer {
+            margin: 0;
+            padding: 0;
+            background: #33a7ff;
+            color: rgba(0,0,0,.6);
+        }
+
+        .left {
+            margin-top: 2em;
+            float: left;
+            width: 232px;
+            height: 700px;
+            text-align: left;
+            overflow-y: scroll;
+        }
+
+        .experiments {
+            border: 2px solid #ac3020;
+            border-radius: 5px;
+            padding: 20px;
+            margin: 5px;
+        }
+
+        .experiments p{
+            font-size: 2em;
+        }
+
+        .experiments .set{
+            border: 2px solid #ac3020;
+            border-radius: 5px;
+            padding: 10px;
+            margin: 5px;
+        }
+
+        #container {
+            margin-left: 60px;
+            margin-top: 2em;
+            display: inline-block;
+        }
+        #SVR{
+          margin:0 auto;
+          max-width:100%;
+          height:auto;
+          display: inline-block
+        }
+        #PSR{
+          margin:0 auto;
+          max-width:100%;
+          height:auto;
+          display: inline-block
+        }
+    </style>
+
+</head>
+<body>
+    <div class="header">
+        <div id="logo">
+            <h1><a href="#">AtlasNet: A Papier-M&acirc;ch&eacute; Approach to Learning Mesh Synthesis</a></h1>
+            <h2><a href="#"> &nbsp;  &nbsp; &nbsp; &nbsp; &nbsp;Thibault Groueix, Matthew Fisher, Vladimir G. Kim, Bryan C. Russell, Mathieu Aubry</a></h2>
+            <br>
+            <h3><a href="#"> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;Click on the images on the left panel to view different results of autoencoder's reconstruction of 3D meshes from 3D point clouds, taken from the test set of ShapeNetCore dataset. We show the ground truth mesh, and two reconstructions using two different versions of our algorithm. </a></h3>
+
+        </div>
+        <div id="menu">
+            <ul>
+                <li><a href="../" accesskey="1" title="">Homepage</a></li>
+                <li ><a href="../viewer-svr" accesskey="2" title="">Single-View Reconstruction</a></li>
+                <li class="active"><a href="#" accesskey="2" title="">Auto Encoder</a></li>
+                <li><a href="https://arxiv.org/abs/1802.05384" accesskey="3" title="">Paper</a></li>
+                <li><a href="https://github.com/ThibaultGROUEIX/AtlasNet" accesskey="4" title="">Code</a></li>
+                <!-- <li><a href="http://cvgl.stanford.edu/people.html" accesskey="5" title="">About Us</a></li> -->
+            </ul>
+        </div>
+    </div>
+
+    <div class="wrapper">
+        <div class="left"><h2>Selection tool</h2>
+        </div>
+        <div title="Ground Truth Mesh" id="container"><h4>Ground Truth Mesh (Input)</h4>
+        </div>
+        <div title="AtlasNet : 25 learned parameterizations" id="SVR">    <h4>AtlasNet (25 learned parameterizations) - Mesh</h4>
+        </div>
+        <div title="AtlasNet : 1 sphere" id="PSR"><h4> AtlasNet (1 sphere) - Mesh</h4>
+        </div>
+    </div>
+
+    <script type="text/javascript" src="../../script/analytics.js"></script>
+
+    <script>
+    (function() {
+      var json = "results.json";
+      $.getJSON(json)
+        .done(function( data ) {
+          $.each( data.children, function( i, item ) {
+            var exp_div = $("<div/>" , {class: 'experiments'});
+            $('<p>', {text: item.name}).appendTo(exp_div);
+            $.each( item.children, function(i, item_child ) {
+              var cur_div = $("<div />", {class: 'set', 'data-path': item_child.path});
+              $.each( item_child.children, function(i, item_grand_child ) {
+                if (item_grand_child.name[0] == 'i'){
+                  cur_div.append($('<img>', {src: item_grand_child.path,  height:"130", width:"130"}));
+                }
+              });
+              cur_div.click(reload1);
+              cur_div.click(reload2);
+              cur_div.click(reload3);
+              cur_div.appendTo(exp_div);
+            });
+            exp_div.appendTo( ".left" );
+          });
+        });
+    })();
+    </script>
+
+
+    <script>
+        if (!Detector.webgl) {
+            Detector.addGetWebGLMessage();
+        }
+
+        var container;
+        var objLoader;
+
+        var camera, controls, scene, renderer;
+        var lighting, ambient, keyLight, fillLight, backLight;
+
+        var windowX = 400;
+        var windowY = 250;
+
+
+        init2();
+        animate2();
+
+        function init2() {
+
+            container = document.getElementById('container');
+            // container.id = 'container'
+            // document.body.appendChild(container);
+
+            /* Camera */
+
+            camera = new THREE.PerspectiveCamera(10, 1, 0.1, 2500);
+            camera.position.set( 5, 5, -10 );
+
+            /* Scene */
+
+            scene = new THREE.Scene();
+            lighting = true;
+
+            ambient = new THREE.AmbientLight(0xffffff, 0.5);
+            scene.add(ambient);
+
+            keyLight = new THREE.DirectionalLight(new THREE.Color('hsl(30, 100%, 75%)'), 1.0);
+            keyLight.position.set(-100, 0, 100);
+
+            fillLight = new THREE.DirectionalLight(0xffffff, 0.15);
+            fillLight.position.set(100, 0, 100);
+            fillLight1 = new THREE.DirectionalLight(0xffffff, 0.15);
+            fillLight.position.set(100, 50, 100);
+            fillLight2 = new THREE.DirectionalLight(0xffffff, 0.15);
+            fillLight.position.set(100, -50, 100);
+            fillLight3 = new THREE.DirectionalLight(0xffffff, 0.15);
+            fillLight.position.set(100, 50, -100);
+            fillLight4 = new THREE.DirectionalLight(0xffffff, 0.15);
+            fillLight.position.set(100, -50, -100);
+
+
+            backLight = new THREE.DirectionalLight(0xffffff, 1.0);
+            backLight.position.set(100, 0, -100).normalize();
+
+            scene.add(keyLight, fillLight, backLight , fillLight1, fillLight2, fillLight3, fillLight4);
+
+            /* Model */
+
+            objLoader = new THREE.OBJLoader();
+            objLoader.load('results/02_chair/cc3d9160369d09845e61ef8e2af974/output_GT.obj', function (object) {
+                object.name = 'object';
+                scene.add(object);
+            });
+
+            Material = new THREE.Material();
+            Material.side = THREE.DoubleSide;
+
+            /* Renderer */
+
+            renderer = new THREE.WebGLRenderer();
+            renderer.setPixelRatio(window.devicePixelRatio);
+            renderer.setSize(windowX, windowY);
+            renderer.setClearColor(new THREE.Color("hsl(5, 0%, 70%)"));
+
+            container.appendChild(renderer.domElement);
+
+            /* Controls */
+
+            controls = new THREE.OrbitControls(camera, renderer.domElement);
+            controls.enableDamping = true;
+            controls.dampingFactor = 0.25;
+            controls.enableZoom = false;
+
+            /* Events */
+
+            window.addEventListener('resize', onWindowResize, false);
+            window.addEventListener('keydown', onKeyboardEvent, false);
+
+        }
+
+        function onWindowResize() {
+
+
+            camera.aspect = windowX / windowY;
+            camera.updateProjectionMatrix();
+
+            renderer.setSize(windowX, windowY);
+
+        }
+
+        function onKeyboardEvent(e) {
+
+            if (e.code === 'KeyL') {
+
+                lighting = !lighting;
+
+                if (lighting) {
+
+                    ambient.intensity = 0.25;
+                    scene.add(keyLight);
+                    scene.add(fillLight);
+                    scene.add(backLight);
+
+                } else {
+
+                    ambient.intensity = 1.0;
+                    scene.remove(keyLight);
+                    scene.remove(fillLight);
+                    scene.remove(backLight);
+
+                }
+
+            }
+
+        }
+
+        function animate2() {
+
+            requestAnimationFrame(animate2);
+
+            controls.update();
+
+            render2();
+
+        }
+
+        function render2() {
+
+            renderer.render(scene, camera);
+
+        }
+
+        function reload1() {
+            var path= $(this).attr('data-path');
+            var sphereObject = scene.getObjectByName("object");
+            scene.remove(sphereObject);
+            objLoader.load(path + '/output_GT.obj', function (object) {
+                object.name = 'object';
+                scene.add(object);
+            });
+        }
+
+
+    </script>
+
+    <script>
+        if (!Detector.webgl) {
+            Detector.addGetWebGLMessage();
+        }
+
+        var SVR;
+        var objLoader2;
+
+        var camera2, controls2, scene2, renderer2;
+        var lighting, ambient, keyLight, fillLight, backLight;
+
+        var windowX = 400;
+        var windowY = 250;
+
+
+        init();
+        animate();
+
+        function init() {
+
+            SVR = document.getElementById('SVR');
+            // SVR.id = 'SVR'
+            // document.body.appendChild(SVR);
+
+            /* Camera */
+
+            camera2 = new THREE.PerspectiveCamera(10, 1, 0.1, 2500);
+            camera2.position.set( 5, 5, -10 );
+
+            /* Scene */
+
+            scene2 = new THREE.Scene();
+            lighting = true;
+
+            ambient = new THREE.AmbientLight(0xffffff, 0.15);
+            scene2.add(ambient);
+
+            keyLight = new THREE.DirectionalLight(0xffffff, 0.15);
+            keyLight.position.set(-100, 0, 100);
+
+            fillLight = new THREE.DirectionalLight(0xffffff, 0.15);
+            fillLight.position.set(100, 0, 100);
+            fillLight1 = new THREE.DirectionalLight(0xffffff, 0.15);
+            fillLight.position.set(100, 50, 100);
+            fillLight2 = new THREE.DirectionalLight(0xffffff, 0.15);
+            fillLight.position.set(100, -50, 100);
+            fillLight3 = new THREE.DirectionalLight(0xffffff, 0.15);
+            fillLight.position.set(100, 50, -100);
+            fillLight4 = new THREE.DirectionalLight(0xffffff, 0.15);
+            fillLight.position.set(100, -50, -100);
+
+            backLight = new THREE.DirectionalLight(0xffffff, 1.0);
+            backLight.position.set(100, 0, -100).normalize();
+            scene2.position.set( -0.25,-0.25,0 );
+
+            scene2.add(keyLight, fillLight, backLight , fillLight1, fillLight2, fillLight3, fillLight4);
+
+            /* Model */
+
+            objLoader2 = new THREE.OBJLoader();
+            objLoader2.load('results/02_chair/cc3d9160369d09845e61ef8e2af974/output_atlas.obj', function (object2) {
+                object2.name = 'object2';
+
+                scene2.add(object2);
+            });
+
+            /* Renderer */
+
+            renderer2 = new THREE.WebGLRenderer();
+            renderer2.setPixelRatio(window.devicePixelRatio);
+            renderer2.setSize(windowX, windowY);
+            renderer2.setClearColor(new THREE.Color("hsl(5, 0%, 70%)"));
+
+            SVR.appendChild(renderer2.domElement);
+
+            /* Controls */
+
+            controls2 = new THREE.OrbitControls(camera2, renderer2.domElement);
+            controls2.enableDamping = true;
+            controls2.dampingFactor = 0.25;
+            controls2.enableZoom = false;
+
+            /* Events */
+
+            window.addEventListener('resize', onWindowResize, false);
+            window.addEventListener('keydown', onKeyboardEvent, false);
+
+        }
+
+        function onWindowResize() {
+
+
+            camera2.aspect = windowX / windowY;
+            camera2.updateProjectionMatrix();
+
+            renderer2.setSize(windowX, windowY);
+
+        }
+
+        function onKeyboardEvent(e) {
+
+            if (e.code === 'KeyL') {
+
+                lighting = !lighting;
+
+                if (lighting) {
+
+                    ambient.intensity = 0.25;
+                    scene2.add(keyLight);
+                    scene2.add(fillLight);
+                    scene2.add(backLight);
+
+                } else {
+
+                    ambient.intensity = 1.0;
+                    scene2.remove(keyLight);
+                    scene2.remove(fillLight);
+                    scene2.remove(backLight);
+
+                }
+
+            }
+
+        }
+
+        function animate() {
+
+            requestAnimationFrame(animate);
+
+            controls2.update();
+
+            render();
+
+        }
+
+        function render() {
+
+            renderer2.render(scene2, camera2);
+
+        }
+
+        function reload2() {
+            var path= $(this).attr('data-path');
+            var sphereObject = scene2.getObjectByName("object2");
+            scene2.remove(sphereObject);
+            objLoader2.load(path + '/output_atlas.obj', function (object2) {
+                object2.name = 'object2';
+                scene2.add(object2);
+            });
+        }
+
+
+    </script>
+
+
+        <script>
+            if (!Detector.webgl) {
+                Detector.addGetWebGLMessage();
+            }
+
+            var PSR;
+            var objLoader3;
+
+            var camera3, controls3, scene3, renderer3;
+            var lighting, ambient, keyLight, fillLight, backLight;
+
+            var windowX = 400;
+            var windowY = 250;
+
+
+            init3();
+            animate3();
+
+            function init3() {
+
+                PSR = document.getElementById('PSR');
+                // PSR.id = 'PSR'
+                // document.body.appendChild(PSR);
+
+                /* Camera */
+
+                camera3 = new THREE.PerspectiveCamera(10, 1, 0.1, 2500);
+                camera3.position.set( 5, 5, -10 );
+
+                /* Scene */
+
+                scene3 = new THREE.Scene();
+                scene3.position.set(0,0,0);
+
+                lighting = true;
+
+                ambient = new THREE.AmbientLight(0xffffff, 0.5);
+                scene3.add(ambient);
+
+                keyLight = new THREE.DirectionalLight(new THREE.Color('hsl(30, 100%, 75%)'), 1.0);
+                keyLight.position.set(-100, 0, 100);
+
+                fillLight = new THREE.DirectionalLight(0xffffff, 0.15);
+                fillLight.position.set(100, 0, 100);
+                fillLight1 = new THREE.DirectionalLight(0xffffff, 0.15);
+                fillLight.position.set(100, 50, 100);
+                fillLight2 = new THREE.DirectionalLight(0xffffff, 0.15);
+                fillLight.position.set(100, -50, 100);
+                fillLight3 = new THREE.DirectionalLight(0xffffff, 0.15);
+                fillLight.position.set(100, 50, -100);
+                fillLight4 = new THREE.DirectionalLight(0xffffff, 0.15);
+                fillLight.position.set(100, -50, -100);
+
+
+                backLight = new THREE.DirectionalLight(0xffffff, 1.0);
+                backLight.position.set(100, 0, -100).normalize();
+
+                scene3.add(keyLight, fillLight, backLight , fillLight1, fillLight2, fillLight3, fillLight4);
+
+                /* Model */
+
+                objLoader3 = new THREE.OBJLoader();
+                objLoader3.load('results/02_chair/cc3d9160369d09845e61ef8e2af974/output_sphere.obj', function (object3) {
+                    object3.name = 'object3';
+
+                    scene3.add(object3);
+                });
+
+                /* Renderer */
+
+                renderer3 = new THREE.WebGLRenderer();
+                renderer3.setPixelRatio(window.devicePixelRatio);
+                renderer3.setSize(windowX, windowY);
+                renderer3.setClearColor(new THREE.Color("hsl(5, 0%, 70%)"));
+
+                PSR.appendChild(renderer3.domElement);
+
+                /* Controls */
+
+                controls3 = new THREE.OrbitControls(camera3, renderer3.domElement);
+                controls3.enableDamping = true;
+                controls3.dampingFactor = 0.25;
+                controls3.enableZoom = false;
+
+                /* Events */
+
+                window.addEventListener('resize', onWindowResize, false);
+                window.addEventListener('keydown', onKeyboardEvent, false);
+
+            }
+
+            function onWindowResize() {
+
+
+                camera3.aspect = windowX / windowY;
+                camera3.updateProjectionMatrix();
+
+                renderer3.setSize(windowX, windowY);
+
+            }
+
+            function onKeyboardEvent(e) {
+
+                if (e.code === 'KeyL') {
+
+                    lighting = !lighting;
+
+                    if (lighting) {
+
+                        ambient.intensity = 0.25;
+                        scene3.add(keyLight);
+                        scene3.add(fillLight);
+                        scene3.add(backLight);
+
+                    } else {
+
+                        ambient.intensity = 1.0;
+                        scene3.remove(keyLight);
+                        scene3.remove(fillLight);
+                        scene3.remove(backLight);
+
+                    }
+
+                }
+
+            }
+
+            function animate3() {
+
+                requestAnimationFrame(animate3);
+
+                controls3.update();
+
+                render3();
+
+            }
+
+            function render3() {
+
+                renderer3.render(scene3, camera3);
+
+            }
+
+            function reload3() {
+                var path= $(this).attr('data-path');
+                var sphereObject = scene3.getObjectByName("object3");
+                scene3.remove(sphereObject);
+                objLoader3.load(path + '/output_sphere.obj', function (object3) {
+                    object3.name = 'object3';
+                    scene3.add(object3);
+                });
+            }
+
+
+        </script>
+
+
+
+    <div class="footer">
+
+<p>  Inspired by <a href="http://3d-r2n2.stanford.edu/viewer/"> 3D-R2N2's page</a>, made by <a href="https://chrischoy.github.io/" > Chris Choy </a>. Made by <a href="http://imagine.enpc.fr/~groueixt/" > Thibault Groueix.</a> </p> </div>
+</body>
+</html>

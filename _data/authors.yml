@@ -1,0 +1,430 @@
+"Dafei Qin":
+  firstname: "Dafei"
+  lastname: "Qin"
+"Taku Komura":
+  firstname: "Taku"
+  lastname: "Komura"
+  webpage: "https://homepages.inf.ed.ac.uk/tkomura/"
+"William Gao":
+  firstname: "William"
+  lastname: "Gao"
+"Thibault Groueix":
+  firstname: "Thibault"
+  lastname: "Groueix"
+  webpage: "https://imagine.enpc.fr/~groueixt/"
+"Vova Kim":
+  firstname: "Vladimir G."
+  lastname: "Kim"
+  webpage: "http://www.vovakim.com/"
+"Rana Hanocka":
+  firstname: "Rana"
+  lastname: "Hanocka"
+  webpage: "https://people.cs.uchicago.edu/~ranahanocka/"
+"Noam Aigerman":
+  firstname: "Noam"
+  lastname: "Aigerman"
+  webpage: "https://noamaig.github.io/"
+"Van Nguyen":
+  firstname: "Van Nguyen"
+  lastname: "Nguyen"
+  webpage: "https://nv-nguyen.github.io/"
+"Vincent Lepetit":
+  firstname: "Vincent"
+  lastname: "Lepetit"
+  webpage: "https://vincentlepetit.github.io/"
+"Mathieu Salzmann":
+  firstname: "Mathieu"
+  lastname: "Salzmann"
+  webpage: "https://people.epfl.ch/mathieu.salzmann"
+"Yinlin Hu":
+  firstname: "Yinlin"
+  lastname: "Hu"
+  webpage: "https://yinlinhu.github.io/"
+"Fabien Baradel":
+  firstname: "Fabien"
+  lastname: "Baradel"
+  webpage: "https://europe.naverlabs.com/people_user/fabien-baradel/"
+"Romain Bregier":
+  firstname: "Romain"
+  lastname: "Bregier"
+  webpage: "https://europe.naverlabs.com/people_user/Romain-Bregier/"
+"Philippe Weinzaepfel":
+  firstname: "Philippe"
+  lastname: "Weinzaepfel"
+  webpage: "https://europe.naverlabs.com/people_user/philippe-weinzaepfel/"
+"Yannis Kalantidis":
+  firstname: "Yannis"
+  lastname: "Kalantidis"
+  webpage: "https://europe.naverlabs.com/people_user/Yannis-Kalantidis/"
+"Gregory Rogez":
+  firstname: "Gregory"
+  lastname: "Rogez"
+  webpage: "https://europe.naverlabs.com/people_user/Gregory-Rogez/"
+"Radomir Mech":
+  firstname: "Radomir"
+  lastname: "Mech"
+  webpage: "https://research.adobe.com/person/radomir-mech/"
+"Marissa Ramirez de Chanlatte":
+  firstname: "Marissa"
+  lastname: "Ramirez de Chanlatte"
+  webpage: "https://star.berkeley.edu/profiles/marissa-ramirez-de-chanlatte"
+"Matheus Gadelha":
+  firstname: "Matheus"
+  lastname: "Gadelha"
+  webpage: "http://mgadelha.me/"
+"Theo Deprelle":
+  firstname: "Theo"
+  lastname: "Deprelle"
+  webpage: "https://theodeprelle.github.io/"
+"Mathieu Aubry":
+  firstname: "Mathieu"
+  lastname: "Aubry"
+  webpage: "https://imagine.enpc.fr/~aubrym/"
+"Kunal Gupta":
+  firstname: "Kunal"
+  lastname: "Gupta"
+  webpage: "https://kunalmgupta.github.io/"
+"Jun Saito":
+  firstname: "Jun"
+  lastname: "Saito"
+  webpage: "https://research.adobe.com/person/jun-saito/"
+"Sid Chaudhuri":
+  firstname: "Siddhartha"
+  lastname: "Chaudhuri"
+  webpage: "https://www.cse.iitb.ac.in/~sidch/"
+"Tom Monnier":
+  firstname: "Tom"
+  lastname: "Monnier"
+  webpage: "https://imagine.enpc.fr/~monniert/"
+"Bryan Russell":
+  firstname: "Bryan"
+  lastname: "Russell"
+  webpage: "http://bryanrussell.org/"
+"Matthew Fisher":
+  firstname: "Matthew"
+  lastname: "Fisher"
+  webpage: "https://techmatt.github.io/"
+"Malik Boughida":
+  firstname: "Malik"
+  lastname: "Boughida"
+  webpage: "https://www.linkedin.com/in/malik-boughida-13706928"
+"Tamy Boubekeur":
+  firstname: "Tamy"
+  lastname: "Boubekeur"
+  webpage: "https://perso.telecom-paristech.fr/boubek/"
+"Georgy Ponimatkin":
+  firstname: "Georgy"
+  lastname: "Ponimatkin"
+  webpage: https://ponimatkin.github.io/
+"Tomas Hodan":
+  firstname: "Tomáš"
+  lastname: "Hoda&#328;"
+  webpage: https://cmp.felk.cvut.cz/~hodanto2/
+"Kai Yan":
+  firstname: "Kai"
+  lastname: "Yan"
+  webpage: https://yank.ai/#/
+"Fujun Luan":
+  firstname: "Fujun"
+  lastname: "Luan"
+  webpage: https://luanfujun.com/
+"Valentin Deschaintre":
+  firstname: "Valentin"
+  lastname: "Deschaintre"
+  webpage: https://valentin.deschaintre.fr/
+"Milos Hasan":
+  firstname: "Milo&scaron;"
+  lastname: "Ha&scaron;an"
+  webpage: http://www.miloshasan.net/
+"Shuang Zhao":
+  firstname: "Shuang"
+  lastname: "Zhao"
+  webpage: https://www.shuangz.com/
+"Soren Pirk":
+  firstname: "Sören"
+  lastname: "Pirk"
+  webpage: https://storage.googleapis.com/pirk.io/index.html
+"Tim Cheng":
+  firstname: "Ta-Ying"
+  lastname: "Cheng"
+  webpage: https://ttchengab.github.io/
+"Andrew Markham":
+  firstname: "Andrew"
+  lastname: "Markham"
+  webpage: https://www.cs.ox.ac.uk/people/andrew.markham/
+"Niki Trigoni":
+  firstname: "Niki"
+  lastname: "Trigoni"
+  webpage: https://www.cs.ox.ac.uk/people/niki.trigoni/
+"Cuong Nguyen":
+  firstname: "Cuong"
+  lastname: "Nguyen"
+  webpage: http://www.cuongnd.com/
+"Chen Chen":
+  firstname: "Chen"
+  lastname: "Chen"
+  webpage: https://cseweb.ucsd.edu//~chc004/
+"Brian Kim":
+  firstname: "Hyun Woo"
+  lastname: "Kim"
+  webpage: https://www.linkedin.com/in/hyun-woo-brian-kim-02b7561a9/
+"Itai Lang":
+  firstname: "Itai"
+  lastname: "Lang"
+  webpage: https://itailang.github.io/
+"Bo Sun":
+  firstname: "Bo"
+  lastname: "Sun"
+  webpage: https://sites.google.com/view/bosun/home
+"Chen Song":
+  firstname: "Chen"
+  lastname: "Song"
+  webpage: https://www.cs.utexas.edu/~song/
+"Qixing Huang":
+  firstname: "Qixing"
+  lastname: "Huang"
+  webpage: https://www.cs.utexas.edu/~huangqx/
+"Duygu Ceylan":
+  firstname: "Duygu"
+  lastname: "Ceylan"
+  webpage: https://www.duygu-ceylan.com/
+"Rosalie Martin":
+  firstname: "Rosalie"
+  lastname: "Martin"
+  webpage: https://research.adobe.com/person/rosalie-martin/
+"Chun-Hao Huang":
+  firstname: "Chun-Hao"
+  lastname: "Huang"
+  webpage: https://paulchhuang.wixsite.com/chhuang
+"Romain Rouffet":
+  firstname: "Romain"
+  lastname: "Rouffet"
+  webpage: https://research.adobe.com/person/romain-rouffet/
+"Gaëtan Lassagne":
+  firstname: "Gaëtan"
+  lastname: "Lassagne"
+  webpage: https://gaetanlassagne.wordpress.com/about/
+"Nadir Weibel":
+  firstname: "Nadir"
+  lastname: "Weibel"
+  webpage: https://hxi.ucsd.edu/author/nadir-weibel/
+"Amir Barda":
+  firstname: "Amir"
+  lastname: "Barda"
+"Amit Bermano":
+  firstname: "Amit"
+  lastname: "Bermano"
+  webpage: https://www.cs.tau.ac.il/~amberman/
+"Michael Fischer":
+  firstname: "Michael"
+  lastname: "Fischer"
+  webpage: https://mfischer-ucl.github.io/
+"Iliyan Georgiev":
+  firstname: "Iliyan"
+  lastname: "Georgiev"
+  webpage: https://iliyan.com/
+"Tobias Ritschel":
+  firstname: "Tobias"
+  lastname: "Ritschel"
+  webpage: https://www.homepages.ucl.ac.uk/~ucactri/
+"Aditya Ganeshan":
+  firstname: "Aditya"
+  lastname: "Ganeshan"
+  webpage: https://bardofcodes.github.io/
+"Paul Guerrero":
+  firstname: "Paul"
+  lastname: "Guerrero"
+  webpage: https://paulguerrero.net/
+"Daniel Ritchie":
+  firstname: "Daniel"
+  lastname: "Ritchie"
+  webpage: https://dritchie.github.io/
+"Nicolas Violante":
+  firstname: "Nicolas"
+  lastname: "Violante"
+  webpage: https://nviolante25.github.io/
+"Andréas Meuleman":
+  firstname: "Andréas"
+  lastname: "Meuleman"
+  webpage: https://ameuleman.github.io/
+"Alban Gauthier":
+  firstname: "Alban"
+  lastname: "Gauthier"
+  webpage: https://albangauthier.github.io/
+"Fredo Durand":
+  firstname: "Fredo"
+  lastname: "Durand"
+  webpage: https://people.csail.mit.edu/fredo/
+"George Drettakis":
+  firstname: "George"
+  lastname: "Drettakis"
+  webpage: https://www-sop.inria.fr/members/George.Drettakis/
+"Dale Decatur":
+  firstname: "Dale"
+  lastname: "Decatur"
+  webpage: https://ddecatur.github.io/
+"Wang Yifan":
+  firstname: "Wang"
+  lastname: "Yifan"
+  webpage: https://yifita.netlify.app/
+"Mikhail Bessmeltsev":
+  firstname: "Mikhail"
+  lastname: "Bessmeltsev"
+  webpage: https://www-labs.iro.umontreal.ca/~bmpix/
+"Ivan Puhachov":
+  firstname: "Ivan"
+  lastname: "Puhachov"
+  webpage: https://puhachov.xyz/
+"Rio Aguina-Kang":
+  firstname: "Rio"
+  lastname: "Aguina-Kang"
+"Kevin Blackburn-Matzen":
+  firstname: "Kevin"
+  lastname: "Blackburn-Matzen"
+  webpage: https://www.kmatzen.com/
+"Arman Maesumi":
+  firstname: "Arman"
+  lastname: "Maesumi"
+  webpage: https://armanmaesumi.github.io/
+"Tanish Makadia":
+  firstname: "Tanish"
+  lastname: "Makadia"
+  webpage: https://tanishmakadia.com/
+"Zhiqin Chen":
+  firstname: "Zhiqin"
+  lastname: "Chen"
+  webpage: https://czq142857.github.io/
+"Dilin Wang":
+  firstname: "Dilin"
+  lastname: "Wang"
+  webpage: https://wdilin.github.io/
+
+"Hyunyoung Jung":
+  firstname: "Hyunyoung"
+  lastname: "Jung"
+  webpage: https://hyblue.github.io/
+
+"Tom Monnier":
+  firstname: "Tom"
+  lastname: "Monnier"
+  webpage: https://tmonnier.com/
+
+"Kihyuk Sohn":
+  firstname: "Kihyuk"
+  lastname: "Sohn"
+  webpage: https://sites.google.com/site/kihyuksml/
+
+"Chuhang Zou":
+  firstname: "Chuhang"
+  lastname: "Zou"
+  webpage: https://zouchuhang.github.io/
+
+
+"Di Liu":
+  firstname: "Di"
+  lastname: "Liu"
+  webpage: https://lsn33096.github.io/index.html
+
+"Zixuan Huang":
+  firstname: "Zixuan"
+  lastname: "Huang"
+  webpage: https://zixuanh.com/
+
+"Thu Nguyen-Phuoc":
+  firstname: "Thu"
+  lastname: "Nguyen-Phuoc"
+  webpage: https://www.monkeyoverflow.com/
+
+"Yuchen Fan":
+  firstname: "Yuchen"
+  lastname: "Fan"
+  webpage: https://ychfan.github.io/
+
+"Sergiu Oprea":
+  firstname: "Sergiu"
+  lastname: "Oprea"
+  webpage: https://sergiuoprea.com/
+
+"Ziyan Wang":
+  firstname: "Ziyan"
+  lastname: "Wang"
+  webpage: https://ziyanw1.github.io/
+
+"Roman Shapovalov":
+  firstname: "Roman"
+  lastname: "Shapovalov"
+  webpage: https://shapovalov.ro/
+
+"Nikolaos Sarafianos":
+  firstname: "Nikolaos"
+  lastname: "Sarafianos"
+  webpage: https://nsarafianos.github.io/
+
+"Antoine Toisoul":
+  firstname: "Antoine"
+  lastname: "Toisoul"
+  webpage: https://www.antoinetlc.com/
+
+"Prithviraj Dhar":
+  firstname: "Prithviraj"
+  lastname: "Dhar"
+  webpage: https://sites.google.com/site/prithvirajdhar274/
+
+
+"Minghao Chen":
+  firstname: "Minghao"
+  lastname: "Chen"
+  webpage: https://silent-chen.github.io/
+
+"Geon Yeong Park":
+  firstname: "Geon Yeong"
+  lastname: "Park"
+  webpage: https://geonyeong-park.github.io/
+
+"Yassir Azziz":
+  firstname: "Yassir"
+  lastname: "Azziz"
+  webpage: "https://www.linkedin.com/in/yassir-azziz-79038b107/"
+
+"Rakesh Ranjan":
+  firstname: "Rakesh"
+  lastname: "Ranjan"
+  webpage: "https://www.linkedin.com/in/rakesh-r-3848538/"
+
+"Andrea Vedaldi":
+  firstname: "Andrea"
+  lastname: "Vedaldi"
+  webpage: https://www.robots.ox.ac.uk/~vedaldi/
+
+"Xiaoyu Xiang":
+  firstname: "Xiaoyu"
+  lastname: "Xiang"
+  webpage: https://engineering.purdue.edu/people/xiaoyu.xiang.1
+
+"Mahima Gupta":
+  firstname: "Mahima"
+  lastname: "Gupta"
+  webpage: https://www.linkedin.com/in/mahimag/
+
+"Xiao Chu":
+  firstname: "Xiao"
+  lastname: "Chu"
+  webpage: https://www.linkedin.com/in/xiao-chu-9894ab5a/
+
+"Yu-Ying Yeh":
+  firstname: "Yu-Ying"
+  lastname: "Yeh"
+  webpage: https://yuyingyeh.github.io/
+
+"David Freud":
+  firstname: "David"
+  lastname: "Freud"
+
+"Yotam Erel":
+  firstname: "Yotam"
+  lastname: "Erel"
+  webpage: https://yoterel.github.io/
+"Thomas Leimkühler":
+  firstname: "Thomas"
+  lastname: "Leimkühler"
+  webpage: https://visrep.rwth-aachen.de/

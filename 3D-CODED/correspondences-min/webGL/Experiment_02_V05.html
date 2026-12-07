@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <title>Experiment 02: Selecting/Highlighting Faces</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
+    <link rel=stylesheet href="css/base.css"/>
+</head>
+<body>
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js" type="text/javascript"></script>
+  <script src="../old/Detector.js"></script>
+  <script src="../old/three.min.js"></script>
+  <script src="../old/scene.js"></script>
+  <script src="../old/OBJLoader.js"></script>
+  <script src="../old/OrbitControls.js"></script>
+  <script src="../old/OBMLoader.min.js"></script>
+<script src="libs/KeyboardState.js"></script>
+<script src="libs/THREEx.FullScreen.js"></script>
+<script src="libs/THREEx.WindowResize.js"></script>
+
+<div id="ThreeJS" style="position: absolute; left:0px; top:0px"></div>
+<script>
+/*
+	Experiment 02-05
+	Seth Moczydlowski
+	January 8th, 2014
+	http://www.moczys.com
+
+	Code architecture adapted from:
+	http://stemkoski.github.io/Three.js/Template.html
+
+	Three.js "tutorials by example"
+	Author: Lee Stemkoski
+ */
+
+// MAIN
+
+// standard global variables
+var container, scene, camera, renderer, controls;
+var keyboard = new KeyboardState();
+
+// custom global variables
+var targetList = [];
+var projector, mouse = { x: 0, y: 0 },INTERSECTED;
+var selectedFaces = [];
+var floorSide=1000;
+var baseColor=new THREE.Color( 0x44dd66 );
+var highlightedColor=new THREE.Color( 0xddaa00 );
+var selectedColor=new THREE.Color( 0x4466dd );
+var mouseSphereCoords = null;
+var mouseSphere=[];
+
+init();
+animate();
+
+// FUNCTIONS
+function init()
+{
+	// SCENE
+	scene = new THREE.Scene();
+  lighting = true;
+
+  ambient = new THREE.AmbientLight(0xffffff, 0.5);
+  scene.add(ambient);
+
+  keyLight = new THREE.DirectionalLight(new THREE.Color('hsl(30, 100%, 75%)'), 1.0);
+  keyLight.position.set(-100, 0, 100);
+
+  fillLight = new THREE.DirectionalLight(0xffffff, 0.15);
+  fillLight.position.set(100, 0, 100);
+  fillLight1 = new THREE.DirectionalLight(0xffffff, 0.15);
+  fillLight.position.set(100, 50, 100);
+  fillLight2 = new THREE.DirectionalLight(0xffffff, 0.15);
+  fillLight.position.set(100, -50, 100);
+  fillLight3 = new THREE.DirectionalLight(0xffffff, 0.15);
+  fillLight.position.set(100, 50, -100);
+  fillLight4 = new THREE.DirectionalLight(0xffffff, 0.15);
+  fillLight.position.set(100, -50, -100);
+
+
+  backLight = new THREE.DirectionalLight(0xffffff, 1.0);
+  backLight.position.set(100, 0, -100).normalize();
+
+  scene.add(keyLight, fillLight, backLight , fillLight1, fillLight2, fillLight3, fillLight4);
+
+  // var objLoader = new THREE.OBMLoader();
+  // objLoader.load('../../../../PA/112RecBestRoti-87.obm', function (object) {
+  // scene.add(object);
+  //   });
+  var objLoader1 = new THREE.OBJLoader();
+  objLoader1.load('../112RecBestRoti-87.obj', function (object) {
+  object.matrix.scale( 10 );
+  object.scale.set(200,200,200);
+  object.position.set(0,200,0);
+  targetList.push(object["children"][0]);
+  scene.add(object);
+    });
+  // var objLoader = new THREE.OBJLoader();
+  // objLoader.load('../../../../PA/112RecBestRoti-87.obj', function (object) {
+  // object.matrix.scale( 10 );
+  // object.scale.set(200,200,200);
+  // object.position.set(200,200,0);
+  // targetList.push(object);
+  //
+  // scene.add(object);
+  //   });
+  // var objLoader2 = new THREE.OBJLoader();
+  // objLoader2.load('../../../../PA/112.obj', function (object) {
+  // object.matrix.scale( 10 );
+  // object.scale.set(200,200,200);
+  // object.position.set(200,200,200);
+  // object.name = 'meshA';
+  //
+  // targetList.push(object["children"][0]);
+  //
+  // scene.add(object);
+  //   });
+  // var objLoader3 = new THREE.OBJLoader();
+  // objLoader3.load('../../../../PA/155.obj', function (object) {
+  // object.matrix.scale( 10 );
+  // object.scale.set(200,200,200);
+  // object.name = 'meshB';
+  //
+  // object.position.set(0,200,200);
+  // targetList.push(object["children"][0]);
+  //
+  // scene.add(object);
+    // });
+	// CAMERA
+	var SCREEN_WIDTH = window.innerWidth, SCREEN_HEIGHT = window.innerHeight;
+	var VIEW_ANGLE = 45, ASPECT = SCREEN_WIDTH / SCREEN_HEIGHT, NEAR = 0.001, FAR = 20000;
+  camera = new THREE.PerspectiveCamera(45, SCREEN_WIDTH / SCREEN_HEIGHT, NEAR, FAR);
+  camera.position.set(0,250,950);
+	scene.add(camera);
+	camera.lookAt(scene.position);
+	// RENDERER
+		renderer = new THREE.WebGLRenderer( {antialias:true} );
+    renderer.setClearColor(new THREE.Color("hsl(0, 100%, 100%)")); /* Background color*/
+    renderer.localClippingEnabled = true;  /* HYPER IMPORTANT */
+
+	renderer.setSize(SCREEN_WIDTH, SCREEN_HEIGHT);
+	container = document.getElementById( 'ThreeJS' );
+	container.appendChild( renderer.domElement );
+	// EVENTS
+	THREEx.WindowResize(renderer, camera);
+	THREEx.FullScreen.bindKey({ charCode : 'm'.charCodeAt(0) });
+	// CONTROLS
+	controls = new THREE.OrbitControls( camera, renderer.domElement );
+	// LIGHT
+	var light = new THREE.AmbientLight( 0x333333 ); // soft white light
+	scene.add( light );
+	var light = new THREE.PointLight(0xffffff,1,4500);
+	light.position.set(-300,1000,-300);
+	scene.add(light);
+	// FLOOR
+	var faceMat = new THREE.MeshBasicMaterial({color: 0x888888,side: THREE.DoubleSide});
+	var wireMat = new THREE.MeshBasicMaterial({color:0xaaaaaa,wireframe:true,transparent:true});
+	var multiMat = [faceMat ,wireMat];
+
+	var floor= THREE.SceneUtils.createMultiMaterialObject(new THREE.PlaneGeometry(floorSide, floorSide, 10, 10),multiMat);
+
+	floor.rotation.x = Math.PI / 2;
+	scene.add(floor);
+
+	// SKYBOX
+	var skyBoxGeometry = new THREE.CubeGeometry( 10000, 10000, 10000 );
+	var skyBoxMaterial = new THREE.MeshBasicMaterial( { color: 0xdddddd, side: THREE.BackSide } );
+	var skyBox = new THREE.Mesh( skyBoxGeometry, skyBoxMaterial );
+	scene.add(skyBox);
+
+	////////////
+	// CUSTOM //
+	////////////
+
+
+	var newSphereGeom= new THREE.SphereGeometry(5,5,5);
+	var sphere= new THREE.Mesh(newSphereGeom, new THREE.MeshBasicMaterial({ color: 0x2266dd }));
+	scene.add(sphere);
+	mouseSphere.push(sphere);
+
+	//////////////////////////////////////////////////////////////////////
+
+	// initialize object to perform world/screen calculations
+	projector = new THREE.Projector();
+
+	// when the mouse moves, call the given function
+	document.addEventListener( 'mousedown', onDocumentMouseDown, false );
+	document.addEventListener( 'mousemove', onDocumentMouseMove, false );
+}
+
+
+function onDocumentMouseMove( event )
+{
+	// the following line would stop any other event handler from firing
+	// (such as the mouse's TrackballControls)
+	//event.preventDefault();
+
+	// update the mouse variable
+	mouse.x = ( event.clientX / window.innerWidth ) * 2 - 1;
+	mouse.y = - ( event.clientY / window.innerHeight ) * 2 + 1;
+}
+
+
+function onDocumentMouseDown( event )
+{
+	// the following line would stop any other event handler from firing
+	// (such as the mouse's TrackballControls)
+	// event.preventDefault();
+
+	//console.log("Click.");
+
+	// update the mouse variable
+	mouse.x = ( event.clientX / window.innerWidth ) * 2 - 1;
+	mouse.y = - ( event.clientY / window.innerHeight ) * 2 + 1;
+
+	checkSelection();
+
+}
+
+
+
+
+function CheckMouseSphere(){
+	// if the coordinates exist, make the sphere visible
+	if(mouseSphereCoords != null){
+		//console.log(mouseSphereCoords[0].toString()+","+mouseSphereCoords[1].toString()+","+mouseSphereCoords[2].toString());
+		mouseSphere[0].position.set(mouseSphereCoords[0],mouseSphereCoords[1],mouseSphereCoords[2]);
+		mouseSphere[0].visible = true;
+	}
+	else{ // otherwise hide the sphere
+		mouseSphere[0].visible = false;
+	}
+}
+function toString(v) { return "[ " + v.x + ", " + v.y + ", " + v.z + " ]"; }
+
+
+function animate()
+{
+    requestAnimationFrame( animate );
+	render();
+	update();
+}
+
+function update()
+{
+	checkHighlight();
+	CheckMouseSphere();
+	keyboard.update();
+
+
+	ColorSelected();
+	//intersects[ 0 ].object.geometry.colorsNeedUpdate = true;
+	controls.update();
+}
+
+function render()
+{
+	renderer.render( scene, camera );
+}
+
+</script>
+<div style="position: absolute; z-index: 1; left: 50px; top: 20px; width:400px; height:30px;">
+	<p>Click/drag to rotate. Mouse wheel to zoom.</p>
+	<p>Press the "up" arrow to add a random octahedron!</p>
+	<p>Mouse-over faces to highlight, click to select.</p>
+</div>
+</body>
+</html>

@@ -1,0 +1,2373 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <title>n-Hedral Customizer</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
+    <link rel=stylesheet href="css/base.css"/>
+    <link href='http://fonts.googleapis.com/css?family=Roboto+Condensed:300italic,400italic,700italic,400,300,700|Sintony' rel='stylesheet' type='text/css'>
+    
+    
+</head>
+<body>
+
+<script src="libs/Three.js"></script>
+<script src="libs/Detector.js"></script>
+<script src="libs/OrbitControls.js"></script>
+<script src="libs/KeyboardState.js"></script>
+<script src="libs/THREEx.FullScreen.js"></script>
+<script src="libs/THREEx.WindowResize.js"></script>
+<script src="libs/FileSaver.js"></script>
+<script src="libs/STLFileSaver.js"></script>
+<script src="libs/canvas-toBlob.js"></script>
+
+<div id="ThreeJS" style="position: absolute; left:0px; top:0px"></div>
+<script>
+/*
+	n-Hedral Customizer
+	Seth Moczydlowski
+	May 2nd, 2014
+	http://www.moczys.com
+	
+ */
+
+// MAIN
+
+// standard global variables
+var container, scene, camera, renderer, controls;
+var keyboard = new KeyboardState();
+
+// custom global variables
+var targetList = [];
+var vertexTargets = [];
+var otherTargets = [];
+var controlTargets = [];
+var floorPanels = [];
+var panelList = [];
+var interstitialPlanes= [];
+var mouseSphereCoords = null;
+var mouseSphere=[];
+var jointList=[];
+var jointVertexNumbers=[];
+
+var wireframeOn=false;
+
+var tetSide = 100;
+var position = [0,0,100];
+
+var controlOpt = 0;
+var mouseDragY=0;
+var sliderStart = 0;
+var loSliderBound = 64;
+var hiSliderBound = 146;
+var sliders = [0,0];
+
+var roundedCorners=true;
+
+var vertexEdit = 1;
+var editMode = 0;
+
+var lastPoint;
+var MOUSEDOWN=false;
+var projector, mouse = { x: 0, y: 0 },INTERSECTED;
+var floorSide=1000;
+
+var wireOpacity=1.0;
+var directionsOpen=false;
+var materialSelection = 1;
+
+var wireframeMat=new THREE.MeshBasicMaterial({
+        wireframe: true,
+        color: new THREE.Color(0x00CC66),
+		wireframeLinewidth: 2,
+		opacity: wireOpacity,
+		transparent: true,
+		visible: true
+      });
+
+var panelMatBlue =new THREE.MeshLambertMaterial({
+	color: new THREE.Color(0x62b9e8),
+	shading: THREE.NoShading,
+	visible: true,
+	opacity: 1.0,
+	transparent:true
+  });
+  var panelMatRed =new THREE.MeshLambertMaterial({
+	color: new THREE.Color(0xf16150),
+	shading: THREE.NoShading,
+	visible: true,
+	opacity: 1.0,
+	transparent:true
+  });
+   var panelMatYellow =new THREE.MeshLambertMaterial({
+	color: new THREE.Color(0xffd84c),
+	shading: THREE.NoShading,
+	visible: true,
+	opacity: 1.0,
+	transparent:true
+  });
+  var birchImage = THREE.ImageUtils.loadTexture('resources/birch.jpg');
+ var panelMatBirch =new THREE.MeshLambertMaterial({
+	map: birchImage,
+	shading: THREE.NoShading,
+	visible: true,
+	opacity: 1.0,
+	transparent:true
+  });
+  var walnutImage = THREE.ImageUtils.loadTexture('resources/walnut.jpg');
+   var panelMatWalnut =new THREE.MeshLambertMaterial({
+	map: walnutImage,
+	shading: THREE.NoShading,
+	visible: true,
+	opacity: 1.0,
+	transparent:true
+  });
+
+var panelHighlightMat =new THREE.MeshBasicMaterial({
+	color: new THREE.Color( 0xf2f1ed ),
+	shading: THREE.NoShading,
+	emmisive: 'white',
+	visible: true
+});
+	  
+// Program runnning
+init();
+animate();
+
+// FUNCTIONS 		
+function init() 
+{
+	//HTML ELEMENTS
+	createHTML();
+	checkMaterial();
+	
+	// SCENE
+	scene = new THREE.Scene();
+	// CAMERA
+	var SCREEN_WIDTH = window.innerWidth-4, SCREEN_HEIGHT = window.innerHeight-4;
+	var VIEW_ANGLE = 45, ASPECT = SCREEN_WIDTH / SCREEN_HEIGHT, NEAR = 0.1, FAR = 20000;
+	camera = new THREE.PerspectiveCamera( VIEW_ANGLE, ASPECT, NEAR, FAR);
+	scene.add(camera);
+	camera.position.set(0,250,950);
+	camera.lookAt(scene.position);	
+	// RENDERER
+	if ( Detector.webgl )
+		renderer = new THREE.WebGLRenderer( {antialias:true,preserveDrawingBuffer:true} );
+	else
+		renderer = new THREE.CanvasRenderer(); 
+	renderer.setSize(SCREEN_WIDTH, SCREEN_HEIGHT);
+	container = document.getElementById( 'ThreeJS' );
+	container.appendChild( renderer.domElement );
+	// EVENTS
+	THREEx.WindowResize(renderer, camera);
+	THREEx.FullScreen.bindKey({ charCode : 'm'.charCodeAt(0) });
+	// CONTROLS
+	controls = new THREE.OrbitControls( camera, renderer.domElement );
+	controls.maxPolarAngle = Math.PI/2; 
+	// LIGHT
+	var mainLight = 0.8;
+	var otherLights = 0.15;
+	var light = new THREE.AmbientLight( 0x222222 ); // soft white light
+	scene.add( light );
+	var light = new THREE.PointLight(0xffffff,mainLight,4500);
+	light.position.set(500,800,500);
+	scene.add(light);
+	var light = new THREE.PointLight(0xffffff,otherLights,4500);
+	light.position.set(0,500,500);
+	scene.add(light);
+	var light = new THREE.PointLight(0xffffff,otherLights,4500);
+	light.position.set(-500,500,500);
+	scene.add(light);
+	var light = new THREE.PointLight(0xffffff,otherLights,4500);
+	light.position.set(-500,500,0);
+	scene.add(light);
+	var light = new THREE.PointLight(0xffffff,otherLights,4500);
+	light.position.set(-500,500,-500);
+	scene.add(light);
+	var light = new THREE.PointLight(0xffffff,otherLights,4500);
+	light.position.set(0,500,-500);
+	scene.add(light);
+	var light = new THREE.PointLight(0xffffff,otherLights,4500);
+	light.position.set(500,100,-500);
+	scene.add(light);
+	var light = new THREE.PointLight(0xffffff,otherLights,4500);
+	light.position.set(500,100,0);
+	scene.add(light);
+	
+	var directionalLight = new THREE.DirectionalLight( 0xffffff, 0.5 );
+	directionalLight.position.set( 500, 800, 500 );
+	
+	directionalLight.castShadow = true;
+	directionalLight.onlyShadow = true;
+	scene.add( directionalLight );
+	
+	// FLOOR
+	var faceMat = new THREE.MeshLambertMaterial({color: 0xeeeeee,side: THREE.DoubleSide,shading: THREE.FlatShading});
+	var wireMat = new THREE.MeshBasicMaterial({color:0x999999,wireframe:true,transparent:true});
+
+	var floor = new THREE.Mesh(new THREE.PlaneGeometry(floorSide, floorSide, 10, 10),faceMat);
+	floor.receiveShadow = true;
+	floor.position.y = -2;
+	floor.rotation.x = Math.PI / 2;
+	
+	var floorWire = floor.clone();
+	floorWire.material = wireMat;
+	scene.add(floor);
+	scene.add(floorWire);
+	floorPanels.push(floor);
+	floorPanels.push(floorWire);
+	
+	// ENVIRONMENT
+	var skyBoxGeometry = new THREE.CubeGeometry( 10000, 10000, 10000 );
+	var skyBoxMaterial = new THREE.MeshBasicMaterial( { color: 0xffffff, side: THREE.BackSide } );
+	var skyBox = new THREE.Mesh( skyBoxGeometry, skyBoxMaterial );
+	scene.add(skyBox);
+	
+	renderer.shadowMapEnabled = true;
+	////////////
+	// CUSTOM //
+	////////////
+	
+	initTet();
+	initAxis();
+	initPlanes();
+	setAxisPosition(new THREE.Vector3(0,100,0));
+	setAxisVisibility(false);
+	cornerSelection();
+	
+	var newSphereGeom= new THREE.SphereGeometry(5,5,5);
+	var sphere= new THREE.Mesh(newSphereGeom, new THREE.MeshBasicMaterial({ color: 0x2266dd }));
+	scene.add(sphere);
+	mouseSphere.push(sphere);
+	
+	//////////////////////////////////////////////////////////////////////
+	
+	// initialize object to perform world/screen calculations
+	projector = new THREE.Projector();
+	
+	// when the mouse moves, call the given function
+	document.addEventListener( 'mousedown', onDocumentMouseDown, false );
+	document.addEventListener( 'mousemove', onDocumentMouseMove, false );
+	document.addEventListener( 'mouseup', onDocumentMouseUp, false );
+}
+
+function createHTML()
+{
+// Create HTML interface elements in layers over the full screen rendering canvas
+	
+	//initialize a container div
+	container = document.createElement( 'div' );
+	document.body.appendChild( container );
+
+	//add elements
+	
+	var info = document.createElement( 'div' );
+	info.style.position = 'absolute';
+	info.style.top = '120px';
+	info.style.left = '65px';
+	info.style.width = '300px';
+	info.style.height = '0px';
+	info.style.fontFamily = 'Roboto Condensed';
+	info.style.fontWeight = 'normal';
+	info.style.fontSize = '14pt';
+	info.style.color = '#444444';
+	info.innerHTML = '<p>Welcome to the <b>n-Hedral</b> Customizer!</p>';
+	container.appendChild( info );
+	
+	var info = document.createElement( 'div' );
+	info.style.position = 'absolute';
+	info.style.top = '155px';
+	info.style.left = '65px';
+	info.style.width = '290px';
+	info.style.height = '0px';
+	info.style.fontFamily = 'Roboto Condensed';
+	info.style.fontWeight = 'normal';
+	info.style.fontSize = '12pt';
+	info.style.color = '#444444';
+	info.innerHTML = '<p><b>n-Hedral</b> is a customizable furniture system that utilizes CNC manufacturing to create one-of-a-kind furniture pieces that YOU design. Use this app to create something amazing!</p>';
+	container.appendChild( info );
+	
+	var info = document.createElement( 'div' );
+	info.style.position = 'relative';
+	info.style.top = '20px';
+	//info.style.left = '65px';
+	info.style.width = '400px';
+	info.style.textAlign = 'center';
+	info.style.height = '20px';
+	info.style.fontFamily = 'Roboto Condensed';
+	info.style.fontWeight = 'normal';
+	info.style.fontSize = '12pt';
+	info.style.color = '#dddddd';
+	info.style.margin='0 auto';
+	info.innerHTML = '<p>CAMERA CONTROLS:<br><b>left-click + drag</b> = rotate<br><b>right-click + drag</b> = pan </p>';
+	container.appendChild( info );
+
+	// logo - upper left
+	var info = document.createElement( 'div' );
+	info.style.position = 'absolute';
+	info.style.top = '20px';
+	info.style.left = '22px';
+	info.style.width = '400px';
+	info.style.height = '30px';
+	info.innerHTML = '<img src="resources/n-Hedral_Logo.png" width="293">';
+	container.appendChild( info );
+	
+	var info = document.createElement( 'div' );
+	info.style.position = 'absolute';
+	info.style.top = '40px';
+	info.style.left = '20px';
+	info.style.width = '500px';
+	info.style.height = '36px';
+	info.style.fontFamily = 'Roboto Condensed';
+	info.style.fontWeight = 'normal';
+	info.style.fontSize = '19pt';
+	info.style.color = '#444444';
+	info.innerHTML = '<p>customizable furniture system</p>';
+	container.appendChild( info );
+	
+	// Seth Moczydlowski - lower right
+	var info = document.createElement( 'div' );
+	info.style.position = 'absolute';
+	info.style.right = '30px';
+	info.style.bottom = '22px';
+	info.style.width = '300px';
+	info.style.height = '30px';
+	info.innerHTML = '<img src="resources/logo-sethmoczydlowski.png" width="300">';
+	container.appendChild( info );
+	
+	// Reset button-lower left
+	var info = document.createElement( 'div' );
+	info.id = 'reset1';
+	info.style.position = 'absolute';
+	info.style.left = '20px';
+	info.style.bottom = '22px';
+	info.style.width = '38px';
+	info.style.height = '38px';
+	info.style.backgroundColor = "#444444";
+	info.style.borderRadius = "10px";
+	info.style.boxShadow = "5px 5px 5px #666";
+	container.appendChild( info );
+	
+	var info = document.createElement( 'div' );
+	info.id = 'reset2';
+	info.style.position = 'absolute';
+	info.style.left = '25px';
+	info.style.bottom = '27px';
+	info.style.width = '29x';
+	info.style.height = '29px';
+	info.innerHTML = '<img src="resources/Restart_Icon.png" width="29" height="29">';
+	container.appendChild( info );
+	
+	var info = document.createElement( 'div' );
+	info.id = 'reset3';
+	info.style.position = 'absolute';
+	info.style.bottom = '40px';
+	info.style.left = '68px';
+	info.style.width = '100px';
+	info.style.height = '36px';
+	info.style.fontFamily = 'Sintony';
+	info.style.fontWeight = 'normal';
+	info.style.fontSize = '16pt';
+	info.style.color = '#999999';
+	info.innerHTML = '<p>reset</p>';
+	container.appendChild( info );
+	// Reset Button - transparent
+	var info = document.createElement( 'div' );
+	info.id = 'reset4';
+	info.style.position = 'absolute';
+	info.style.left = '20px';
+	info.style.bottom = '22px';
+	info.style.width = '100px';
+	info.style.height = '38px';
+	info.style.backgroundColor = "#ffffff";
+	info.style.borderRadius = "10px";
+	info.style.opacity = '0.0';
+	info.onmouseover = function(){resetDim();};
+	info.onmouseout = function(){resetBright();};
+	info.onclick = function(){resetCustomizer();};
+	container.appendChild( info );
+	
+	//Wireframe toggle
+	var info = document.createElement( 'div' );
+	info.id = 'wireframeToggle';
+	info.style.position = 'absolute';
+	info.style.bottom = '70px';
+	info.style.left = '23px';
+	info.style.width = '140px';
+	info.style.height = '36px';
+	info.style.fontFamily = 'Sintony';
+	info.style.fontWeight = 'normal';
+	info.style.fontSize = '11pt';
+	info.style.color = '#999999';
+	info.innerHTML = '<p>wireframe on</p>';
+	container.appendChild( info );
+	
+	var info = document.createElement( 'div' );
+	info.style.position = 'absolute';
+	info.style.left = '20px';
+	info.style.bottom = '72px';
+	info.style.width = '100px';
+	info.style.height = '20px';
+	info.style.backgroundColor = "#000000";
+	info.style.borderRadius = "10px";
+	info.style.opacity = 0.0;
+	info.onmouseover = function(){var x=document.getElementById("wireframeToggle");x.style.opacity=0.6;};
+	info.onmouseout = function(){var x=document.getElementById("wireframeToggle");x.style.opacity=1.0;};
+	info.onclick = function(){toggleWireframe();};
+	container.appendChild( info );
+	
+	
+	// Instructions slide out
+	var info = document.createElement( 'div' );
+	info.id = 'directions1';
+	info.style.position = 'absolute';
+	info.style.left = '-20px';
+	info.style.top = '130px';
+	info.style.width = '60px';
+	info.style.height = '140px';
+	info.style.backgroundColor = "#444444";
+	info.style.borderRadius = "10px";
+	container.appendChild( info );
+	
+	var info = document.createElement( 'div' );
+	info.id = 'directions2';
+	info.style.position = 'absolute';
+	info.style.top = '260px';
+	info.style.left = '-15px';
+	info.style.width = '0px';
+	info.style.height = '0px';
+	info.style.fontFamily = 'Sintony';
+	info.style.fontWeight = 'normal';
+	info.style.fontSize = '16pt';
+	info.style.color = '#999999';
+	var rad = -Math.PI/2;
+	info.style.transform="rotate("+rad+"rad)";
+    info.style.mozTransform="rotate("+rad+"rad)";
+    info.style.webkitTransform="rotate("+rad+"rad)";
+    info.style.OTransform="rotate("+rad+"rad)";
+    info.style.msTransform="rotate("+rad+"rad)";
+	info.innerHTML = '<p>instructions</p>';
+	container.appendChild( info );
+	
+	var info = document.createElement( 'div' );
+	info.style.position = 'absolute';
+	info.style.left = '-20px';
+	info.style.top = '130px';
+	info.style.width = '60px';
+	info.style.height = '140px';
+	info.style.backgroundColor = "#444444";
+	info.style.opacity = 0.0;
+	info.style.borderRadius = "10px";
+	info.onmouseover = function(){directionsDim();};
+	info.onmouseout = function(){directionsBright();};
+	info.onclick = function(){directionsOpen=true;directionsControl();};
+	container.appendChild( info );
+	
+	var info = document.createElement( 'div' );
+	info.id = 'directions3';
+	info.style.position = 'absolute';
+	info.style.left = '-20px';
+	info.style.top = '130px';
+	info.style.width = '417px';
+	info.style.height = '510px';
+	info.style.backgroundColor = "#444444";
+	info.style.visibility = 'hidden';
+	info.style.borderRadius = "10px";
+	container.appendChild( info );
+	
+	var info = document.createElement( 'div' );
+	info.id = 'directions4';
+	info.style.position = 'absolute';
+	info.style.left = '10px';
+	info.style.top = '145px';
+	info.style.visibility = 'hidden';
+	info.innerHTML = '<img src="resources/directions.png" >';
+	container.appendChild( info );
+	
+	//Options Bar - Upper Right
+	
+	//"Modify the design"
+	var info = document.createElement( 'div' );
+	info.style.position = 'absolute';
+	info.style.top = '0px';
+	info.style.right = '20px';
+	info.style.width = '420px';
+	info.style.height = '40px';
+	info.style.fontFamily = 'Sintony';
+	info.style.fontWeight = 'normal';
+	info.style.fontSize = '12pt';
+	info.style.color = '#444444';
+	info.innerHTML = '<p>MODIFY THE DESIGN:</p> ';
+	container.appendChild( info );
+	
+	//"Choose the Material
+	var info = document.createElement( 'div' );
+	info.style.position = 'absolute';
+	info.style.top = '222px';
+	info.style.right = '20px';
+	info.style.width = '420px';
+	info.style.height = '20px';
+	info.style.fontFamily = 'Sintony';
+	info.style.fontWeight = 'normal';
+	info.style.fontSize = '12pt';
+	info.style.color = '#444444';
+	info.innerHTML = '<p>CHOOSE THE MATERIAL:</p>';
+	container.appendChild( info );
+	
+	// Edge Gap Label
+	var info = document.createElement( 'div' );
+	info.style.position = 'absolute';
+	info.style.top = '174px';
+	info.style.right = '310px';
+	info.style.width = '100px';
+	info.style.height = '20px';
+	info.style.fontFamily = 'Sintony';
+	info.style.fontWeight = 'normal';
+	info.style.fontSize = '10pt';
+	info.style.color = '#444444';
+	info.innerHTML = '<p>Edge Gap</p>';
+	container.appendChild( info );
+	
+	var info = document.createElement( 'div' );
+	info.style.position = 'absolute';
+	info.style.top = '190px';
+	info.style.right = '309px';
+	info.style.width = '100px';
+	info.style.height = '20px';
+	info.style.fontFamily = 'Sintony';
+	info.style.fontWeight = 'normal';
+	info.style.fontSize = '10pt';
+	info.style.color = '#444444';
+	info.innerHTML = '<p>Distance</p>';
+	container.appendChild( info );
+	
+	// Corner Setback
+	var info = document.createElement( 'div' );
+	info.style.position = 'absolute';
+	info.style.top = '174px';
+	info.style.right = '220px';
+	info.style.width = '100px';
+	info.style.height = '20px';
+	info.style.fontFamily = 'Sintony';
+	info.style.fontWeight = 'normal';
+	info.style.fontSize = '10pt';
+	info.style.color = '#444444';
+	info.innerHTML = '<p>Corner</p>';
+	container.appendChild( info );
+		
+	var info = document.createElement( 'div' );
+	info.style.position = 'absolute';
+	info.style.top = '190px';
+	info.style.right = '222px';
+	info.style.width = '100px';
+	info.style.height = '20px';
+	info.style.fontFamily = 'Sintony';
+	info.style.fontWeight = 'normal';
+	info.style.fontSize = '10pt';
+	info.style.color = '#444444';
+	info.innerHTML = '<p>Setback</p>';
+	container.appendChild( info );
+	
+	//"Panel Shape"
+	var info = document.createElement( 'div' );
+	info.style.position = 'absolute';
+	info.style.top = '174px';
+	info.style.right = '102px';
+	info.style.width = '100px';
+	info.style.height = '20px';
+	info.style.fontFamily = 'Sintony';
+	info.style.fontWeight = 'normal';
+	info.style.fontSize = '10pt';
+	info.style.color = '#444444';
+	info.innerHTML = '<p>Panel Shape</p>';
+	container.appendChild( info );
+	
+	var info = document.createElement( 'div' );
+	info.style.position = 'absolute';
+	info.style.top = '190px';
+	info.style.right = '91px';
+	info.style.width = '100px';
+	info.style.height = '20px';
+	info.style.fontFamily = 'Sintony';
+	info.style.fontWeight = 'normal';
+	info.style.fontSize = '10pt';
+	info.style.color = '#444444';
+	info.innerHTML = '<p>Selection</p>';
+	container.appendChild( info );
+	
+	//div line - uppermost
+	var info = document.createElement( 'div' );
+	info.style.position = 'absolute';
+	info.style.right = '40px';
+	info.style.top = '38px';
+	info.style.width = '400px';
+	info.style.height = '2px';
+	info.style.backgroundColor = "#444444";
+	container.appendChild( info );
+	
+	// Rounded Corner
+	var info = document.createElement( 'div' );
+	info.id = 'corner1-1';
+	info.style.position = 'absolute';
+	info.style.border = '4px solid transparent';
+	info.style.right = '80px';
+	info.style.top = '65px';
+	info.style.width = '150px';
+	info.style.height = '40px';
+	info.style.borderRadius = "10px";
+	info.style.backgroundColor = "#999999";
+	container.appendChild( info );
+	
+	var info = document.createElement( 'div' );
+	info.id = 'corner1-2';
+	info.style.position = 'absolute';
+	info.style.right = '92px';
+	info.style.top = '73px';
+	info.style.width = '32x';
+	info.style.height = '32px';
+	info.innerHTML = '<img src="resources/CornersIcon-Round.png" width="32" height="32">';
+	container.appendChild( info );
+	
+	var info = document.createElement( 'div' );
+	info.id = 'corner1-3';
+	info.style.position = 'absolute';
+	info.style.top = '55px';
+	info.style.right = '215px';
+	info.style.width = '0px';
+	info.style.height = '0px';
+	info.style.fontFamily = 'Roboto Condensed';
+	info.style.fontWeight = 'normal';
+	info.style.fontSize = '16pt';
+	info.style.color = '#dddddd';
+	info.innerHTML = '<p>Rounded</p>';
+	container.appendChild( info );
+	
+	// Truncated Corners
+	var info = document.createElement( 'div' );
+	info.id = 'corner2-1';
+	info.style.position = 'absolute';
+	info.style.border = '4px solid transparent';
+	info.style.right = '80px';
+	info.style.top = '125px';
+	info.style.width = '150px';
+	info.style.height = '40px';
+	info.style.borderRadius = "10px";
+	info.style.backgroundColor = "#999999";
+	container.appendChild( info );
+	
+	var info = document.createElement( 'div' );
+	info.id = 'corner2-2';
+	info.style.position = 'absolute';
+	info.style.right = '92px';
+	info.style.top = '133px';
+	info.style.width = '32x';
+	info.style.height = '32px';
+	info.innerHTML = '<img src="resources/CornersIcon-Truncated.png" width="32" height="32">';
+	container.appendChild( info );
+	
+	var info = document.createElement( 'div' );
+	info.id = 'corner2-3';
+	info.style.position = 'absolute';
+	info.style.top = '115px';
+	info.style.right = '220px';
+	info.style.width = '0px';
+	info.style.height = '0px';
+	info.style.fontFamily = 'Roboto Condensed';
+	info.style.fontWeight = 'normal';
+	info.style.fontSize = '16pt';
+	info.style.color = '#dddddd';
+	info.innerHTML = '<p>Truncated</p>';
+	container.appendChild( info );
+	
+	
+	//Image Capture Button
+	var info = document.createElement( 'div' );
+	info.id = 'capture1';
+	info.style.position = 'absolute';
+	info.style.right = '340px';
+	info.style.top = '387px';
+	info.style.width = '100px';
+	info.style.height = '60px';
+	info.style.backgroundColor = "#444444";
+	info.style.borderRadius = "10px";
+	container.appendChild( info );
+	
+	
+	var info = document.createElement( 'div' );
+	info.id = 'capture2';
+	info.style.position = 'absolute';
+	info.style.top = '370px';
+	info.style.right = '415px';
+	info.style.width = '0px';
+	info.style.height = '0px';
+	info.style.fontFamily = 'Roboto Condensed';
+	info.style.fontWeight = 'normal';
+	info.style.fontSize = '16pt';
+	info.style.color = '#dddddd';
+	info.innerHTML = '<p>Image</p>';
+	container.appendChild( info );
+	
+	var info = document.createElement( 'div' );
+	info.id = 'capture3';
+	info.style.position = 'absolute';
+	info.style.top = '390px';
+	info.style.right = '420px';
+	info.style.width = '0px';
+	info.style.height = '0px';
+	info.style.fontFamily = 'Roboto Condensed';
+	info.style.fontWeight = 'normal';
+	info.style.fontSize = '16pt';
+	info.style.color = '#dddddd';
+	info.innerHTML = '<p>Capture</p>';
+	container.appendChild( info );
+	
+	//Download Geometry Button
+	var info = document.createElement( 'div' );
+	info.id = 'download1';
+	info.style.position = 'absolute';
+	info.style.right = '220px';
+	info.style.top = '387px';
+	info.style.width = '100px';
+	info.style.height = '60px';
+	info.style.backgroundColor = "#444444";
+	info.style.borderRadius = "10px";
+	container.appendChild( info );
+	
+	var info = document.createElement( 'div' );
+	info.id = 'download2';
+	info.style.position = 'absolute';
+	info.style.top = '370px';
+	info.style.right = '310px';
+	info.style.width = '0px';
+	info.style.height = '0px';
+	info.style.fontFamily = 'Roboto Condensed';
+	info.style.fontWeight = 'normal';
+	info.style.fontSize = '16pt';
+	info.style.color = '#dddddd';
+	info.innerHTML = '<p>Download</p>';
+	container.appendChild( info );
+	
+	var info = document.createElement( 'div' );
+	info.id = 'download3';
+	info.style.position = 'absolute';
+	info.style.top = '390px';
+	info.style.right = '285px';
+	info.style.width = '0px';
+	info.style.height = '0px';
+	info.style.fontFamily = 'Roboto Condensed';
+	info.style.fontWeight = 'normal';
+	info.style.fontSize = '16pt';
+	info.style.color = '#dddddd';
+	info.innerHTML = '<p>STL</p>';
+	container.appendChild( info );
+	
+	//Purchase Button
+	var info = document.createElement( 'div' );
+	info.id = 'purchase1';
+	info.style.position = 'absolute';
+	info.style.right = '40px';
+	info.style.top = '387px';
+	info.style.width = '160px';
+	info.style.height = '60px';
+	info.style.backgroundColor = "#444444";
+	info.style.borderRadius = "10px";
+	info.style.opacity = 0.6;
+	container.appendChild( info );
+	
+	var info = document.createElement( 'div' );
+	info.id = 'purchase2';
+	info.style.position = 'absolute';
+	info.style.top = '375px';
+	info.style.right = '163px';
+	info.style.width = '0px';
+	info.style.height = '0px';
+	info.style.fontFamily = 'Roboto Condensed';
+	info.style.fontWeight = 'normal';
+	info.style.fontSize = '18pt';
+	info.style.color = '#dddddd';
+	info.style.opacity = 0.6;
+	info.innerHTML = '<p>Purchase</p>';
+	container.appendChild( info );
+	
+	//Material Caption
+	var info = document.createElement( 'div' );
+	info.id = 'matCaption';
+	info.style.position = 'absolute';
+	info.style.top = '330px';
+	info.style.right = '20px';
+	info.style.width = '410px';
+	info.style.height = '20px';
+	info.style.fontFamily = 'Sintony';
+	info.style.fontWeight = 'normal';
+	info.style.fontSize = '10pt';
+	info.style.color = '#444444';
+	info.innerHTML = '<p>Material Information</p>';
+	container.appendChild( info );
+	
+	//blocking DIV, eliminates highlighting when over dragging 
+	//-------------------------------------------------------
+	
+	var info = document.createElement( 'div' );
+	info.style.position = 'absolute';
+	info.style.right = '30px';
+	info.style.top = '10px';
+	info.style.width = '420px';
+	info.style.height = '360px';
+	info.style.borderRadius = "10px";
+	info.style.backgroundColor = "#444444";
+	info.style.opacity = 0.1;
+	container.appendChild( info );
+	
+	
+	// button elements over Div
+	//Slider Track 1
+	var info = document.createElement( 'div' );
+	info.style.position = 'absolute';
+	info.style.right = '375px';
+	info.style.top = '58px';
+	info.style.width = '8px';
+	info.style.height = '120px';
+	info.style.borderRadius = "3px";
+	info.style.backgroundColor = "#bbbbbb";
+	container.appendChild( info );
+	
+	//Slider Knob 1 
+	var info = document.createElement( 'div' );
+	info.id = 'sliderKnob1';
+	info.style.position = 'absolute';
+	info.style.border = '3px solid #999999';
+	info.style.right = '360px';
+	info.style.top = '74px';
+	info.style.width = '30px';
+	info.style.height = '20px';
+	info.style.borderRadius = "3px";
+	info.style.backgroundColor = "#eeeeee";
+	info.onmouseover = function(){controlOpt=1;if(!MOUSEDOWN){this.style.border='3px solid #555555';}};
+	info.onmouseout = function(){if(!MOUSEDOWN){this.style.border='3px solid #999999';}};
+	container.appendChild( info );
+	
+	//Slider Track 2
+	var info = document.createElement( 'div' );
+	info.style.position = 'absolute';
+	info.style.right = '295px';
+	info.style.top = '58px';
+	info.style.width = '8px';
+	info.style.height = '120px';
+	info.style.borderRadius = "3px";
+	info.style.backgroundColor = "#bbbbbb";
+	container.appendChild( info );
+	
+	//Slider Knob 2 
+	var info = document.createElement( 'div' );
+	info.id = 'sliderKnob2';
+	info.style.position = 'absolute';
+	info.style.border = '3px solid #999999';
+	info.style.right = '280px';
+	info.style.top = '74px';
+	info.style.width = '30px';
+	info.style.height = '20px';
+	info.style.borderRadius = "3px";
+	info.style.backgroundColor = "#eeeeee";
+	info.onmouseover = function(){controlOpt=2;if(!MOUSEDOWN){this.style.border='3px solid #555555';}};
+	info.onmouseout = function(){if(!MOUSEDOWN){this.style.border='3px solid #999999';}};
+	container.appendChild( info );
+	
+	//Div Line
+	var info = document.createElement( 'div' );
+	info.style.position = 'absolute';
+	info.style.right = '40px';
+	info.style.top = '232px';
+	info.style.width = '400px';
+	info.style.height = '2px';
+	info.style.backgroundColor = "#444444";
+	container.appendChild( info );
+	
+	// DIV line
+	var info = document.createElement( 'div' );
+	info.style.position = 'absolute';
+	info.style.right = '40px';
+	info.style.top = '260px';
+	info.style.width = '400px';
+	info.style.height = '2px';
+	info.style.backgroundColor = "#444444";
+	container.appendChild( info );
+	
+	// BIRCH Material
+	var info = document.createElement( 'div' );
+	info.id = 'material1';
+	info.style.position = 'absolute';
+	info.style.border = '4px solid transparent';
+	info.style.right = '378px';
+	info.style.top = '274px';
+	info.style.width = '50px';
+	info.style.height = '50px';
+	info.style.backgroundImage = 'url(resources/birch.jpg)';
+	info.style.backgroundSize = "100px 100px";
+	info.style.borderRadius = "10px";
+	info.style.boxShadow = "5px 5px 5px #666";
+	info.onmouseover = function(){this.style.opacity=0.6;};
+	info.onmouseout = function(){this.style.opacity=1.0;};
+	info.onclick = function(){changePanelTexture(1);};
+	container.appendChild( info );
+	
+	// WALNUT Material
+	var info = document.createElement( 'div' );
+	info.id = 'material2';
+	info.style.position = 'absolute';
+	info.style.border = '4px solid transparent';
+	info.style.right = '295.5px';
+	info.style.top = '274px';
+	info.style.width = '50px';
+	info.style.height = '50px';
+	info.style.backgroundImage = 'url(resources/walnut.jpg)';
+	info.style.backgroundSize = "100px 100px";
+	info.style.borderRadius = "10px";
+	info.style.boxShadow = "5px 5px 5px #666";
+	info.onmouseover = function(){this.style.opacity=0.6;};
+	info.onmouseout = function(){this.style.opacity=1.0;};
+	info.onclick = function(){changePanelTexture(2);};
+	container.appendChild( info );
+	
+		//BLUE material
+	var info = document.createElement( 'div' );
+	info.id = 'material3';
+	info.style.position = 'absolute';
+	info.style.border = '4px solid transparent';
+	info.style.right = '213px';
+	info.style.top = '274px';
+	info.style.width = '50px';
+	info.style.height = '50px';
+	info.style.backgroundColor = "#62b9e8";
+	info.style.backgroundSize = "100px 100px";
+	info.style.borderRadius = "10px";
+	info.style.boxShadow = "5px 5px 5px #666";
+	info.onmouseover = function(){this.style.opacity=0.6;};
+	info.onmouseout = function(){this.style.opacity=1.0;};
+	info.onclick = function(){changePanelTexture(0);};
+	container.appendChild( info );
+	
+	//RED Material
+	var info = document.createElement( 'div' );
+	info.id = 'material4';
+	info.style.position = 'absolute';
+	info.style.border = '4px solid transparent';
+	info.style.right = '130.5px';
+	info.style.top = '274px';
+	info.style.width = '50px';
+	info.style.height = '50px';
+	info.style.backgroundColor = "#f16150";
+	info.style.backgroundSize = "100px 100px";
+	info.style.borderRadius = "10px";
+	info.style.boxShadow = "5px 5px 5px #666";
+	info.onmouseover = function(){this.style.opacity=0.6;};
+	info.onmouseout = function(){this.style.opacity=1.0;};
+	info.onclick = function(){changePanelTexture(3);};
+	container.appendChild( info );
+	
+	//Yellow Material
+	var info = document.createElement( 'div' );
+	info.id = 'material5';
+	info.style.position = 'absolute';
+	info.style.border = '4px solid transparent';
+	info.style.right = '48px';
+	info.style.top = '274px';
+	info.style.width = '50px';
+	info.style.height = '50px';
+	info.style.backgroundColor = "#ffd84c";
+	info.style.backgroundSize = "100px 100px";
+	info.style.borderRadius = "10px";
+	info.style.boxShadow = "5px 5px 5px #666";
+	info.onmouseover = function(){this.style.opacity=0.6;};
+	info.onmouseout = function(){this.style.opacity=1.0;};
+	info.onclick = function(){changePanelTexture(4);};
+	container.appendChild( info );
+	
+	// Rounded Corners - Transparent
+	var info = document.createElement( 'div' );
+	info.style.position = 'absolute';
+	info.style.border = '4px solid transparent';
+	info.style.right = '80px';
+	info.style.top = '65px';
+	info.style.width = '150px';
+	info.style.height = '40px';
+	info.style.borderRadius = "10px";
+	info.style.backgroundColor = "#ffffff";
+	info.style.opacity = 0.0;
+	info.onmouseover = function(){corner1Dim();};
+	info.onmouseout = function(){corner1Bright();};
+	info.onclick = function(){roundedCorners=true;cornerSelection();};
+	container.appendChild( info );
+	
+	// Truncated Corners - Transparent
+	var info = document.createElement( 'div' );
+	info.style.position = 'absolute';
+	info.style.border = '4px solid transparent';
+	info.style.right = '80px';
+	info.style.top = '125px';
+	info.style.width = '150px';
+	info.style.height = '40px';
+	info.style.borderRadius = "10px";
+	info.style.backgroundColor = "#ffffff";
+	info.style.opacity = 0.0;
+	info.onmouseover = function(){corner2Dim();};
+	info.onmouseout = function(){corner2Bright();};
+	info.onclick = function(){roundedCorners=false;cornerSelection();};
+	container.appendChild( info );
+	
+	//Image Capture Transparent
+	var info = document.createElement( 'div' );
+	info.style.position = 'absolute';
+	info.style.right = '340px';
+	info.style.top = '387px';
+	info.style.width = '100px';
+	info.style.height = '60px';
+	info.style.backgroundColor = "#444444";
+	info.style.borderRadius = "10px";
+	info.style.opacity = 0.0;
+	info.onmouseover = function(){imageCapDim();};
+	info.onmouseout = function(){imageCapBright();};
+	info.onclick= function(){captureImage();};
+	container.appendChild( info );
+	
+	//Download Geometry Transparent
+	var info = document.createElement( 'div' );
+	info.style.position = 'absolute';
+	info.style.right = '220px';
+	info.style.top = '387px';
+	info.style.width = '100px';
+	info.style.height = '60px';
+	info.style.backgroundColor = "#444444";
+	info.style.borderRadius = "10px";
+	info.style.opacity = 0.0;
+	info.onmouseover = function(){downloadDim();};
+	info.onmouseout = function(){downloadBright();};
+	info.onclick= function(){downloadSTL();};
+	container.appendChild( info );
+	
+	//Purchase Button - Transparent
+	var info = document.createElement( 'div' );
+	info.style.position = 'absolute';
+	info.style.right = '40px';
+	info.style.top = '387px';
+	info.style.width = '160px';
+	info.style.height = '60px';
+	info.style.backgroundColor = "#444444";
+	info.style.borderRadius = "10px";
+	info.style.opacity = 0.0;
+	//info.onmouseover = function(){purchaseDim();};
+	//info.onmouseout = function(){purchaseBright();};
+	container.appendChild( info );
+}
+
+// Generate joint geometry based on vertex inputs
+function updateJoints(inpGeom){
+
+	for (var i=0;i<jointList.length;i++){
+		scene.remove(jointList[i]);
+	}
+	jointList = [];
+	
+	var inpMaterial = pickPanelMat();
+	
+	for (var i=0;i<jointVertexNumbers.length;i++)
+	{
+		var vertex1 = inpGeom.geometry.vertices[jointVertexNumbers[i][0]].clone();
+		var vertex2 = inpGeom.geometry.vertices[jointVertexNumbers[i][1]].clone();
+		var vertex3 = inpGeom.geometry.vertices[jointVertexNumbers[i][2]].clone();
+		var vertex4 = inpGeom.geometry.vertices[jointVertexNumbers[i][3]].clone();
+		makeJoint(vertex1,vertex2,vertex3,vertex4,inpMaterial);
+	}
+}
+
+function makeJoint(lnPt1,lnPt2,anglePt1,anglePt2, inpMaterial){
+	var offsetUpper = 20.0;
+	var offsetLower = 5.0;
+	
+	var offset = sliders[0]*(offsetUpper-offsetLower)+offsetLower;
+	
+	var jointX = 15;
+	var jointY = 6;
+	var jointWidth = 16;
+	
+	var midPt = lnPt1.clone().lerp(lnPt2.clone(),0.5);
+	
+	var lineVec1 = anglePt2.clone().sub(midPt.clone());
+	var lineVec2 = anglePt1.clone().sub(midPt.clone());
+	
+	var jointNorm = lnPt1.clone().sub(midPt.clone()).normalize();
+	
+	lineVec1.projectOnPlane(jointNorm).normalize();
+	lineVec2.projectOnPlane(jointNorm).normalize();
+	
+	var newGeom = new THREE.Geometry();
+	
+	var pt1 = midPt.clone().add(lineVec1.clone().setLength(offset));
+	pt1.add(jointNorm.clone().setLength(jointWidth/2));
+	var pt2 = pt1.clone().add(jointNorm.clone().negate().setLength(jointWidth));
+	newGeom.vertices.push(pt1.clone());
+	newGeom.vertices.push(pt2.clone());
+	
+	var pt3 = midPt.clone().add(lineVec1.clone().setLength(offset+jointX));
+	pt3.add(jointNorm.clone().setLength(jointWidth/2));
+	var pt4 = pt3.clone().add(jointNorm.clone().negate().setLength(jointWidth));
+	newGeom.vertices.push(pt3.clone());
+	newGeom.vertices.push(pt4.clone());
+	
+	var pt5 = midPt.clone().add(lineVec1.clone().setLength(offset+jointX));
+	pt5.add(jointNorm.clone().cross(lineVec1.clone()).normalize().setLength(jointY));
+	pt5.add(jointNorm.clone().setLength(jointWidth/2));
+	var pt6 = pt5.clone().add(jointNorm.clone().negate().setLength(jointWidth));
+	newGeom.vertices.push(pt5.clone());
+	newGeom.vertices.push(pt6.clone());
+	
+	var pt7 = midPt.clone().add(lineVec2.clone().setLength(offset+jointX));
+	pt7.add(lineVec2.clone().cross(jointNorm.clone()).normalize().setLength(jointY));
+	pt7.add(jointNorm.clone().setLength(jointWidth/2));
+	var pt8 = pt7.clone().add(jointNorm.clone().negate().setLength(jointWidth));
+	newGeom.vertices.push(pt7.clone());
+	newGeom.vertices.push(pt8.clone());
+	
+	var pt9 = midPt.clone().add(lineVec2.clone().setLength(offset+jointX));
+	pt9.add(jointNorm.clone().setLength(jointWidth/2));
+	var pt10 = pt9.clone().add(jointNorm.clone().negate().setLength(jointWidth));
+	newGeom.vertices.push(pt9.clone());
+	newGeom.vertices.push(pt10.clone());
+	
+	var pt11 = midPt.clone().add(lineVec2.clone().setLength(offset));
+	pt11.add(jointNorm.clone().setLength(jointWidth/2));
+	var pt12 = pt11.clone().add(jointNorm.clone().negate().setLength(jointWidth));
+	newGeom.vertices.push(pt11.clone());
+	newGeom.vertices.push(pt12.clone());
+	
+	for (var i=0; i<newGeom.vertices.length-2;i+=2)
+	{
+		newGeom.faces.push(new THREE.Face3(i,i+1,i+2));
+		newGeom.faces.push(new THREE.Face3(i+1,i+3,i+2));
+	}
+	newGeom.faces.push(new THREE.Face3(newGeom.vertices.length-2,newGeom.vertices.length-1,0));
+	newGeom.faces.push(new THREE.Face3(newGeom.vertices.length-1,1,0));
+	
+	for (var i=0;i<newGeom.vertices.length-4;i+=2)
+	{
+		newGeom.faces.push(new THREE.Face3(0,i+2,i+4));
+		newGeom.faces.push(new THREE.Face3(1,i+5,i+3));
+	}
+	
+	
+	for(var i = 0; i < newGeom.faces.length / 2; i++)
+	{
+
+		newGeom.faceVertexUvs[ 0 ].push(
+		[
+			new THREE.Vector2( 0, 0 ),
+			new THREE.Vector2( 0, 1 ),
+			new THREE.Vector2( 1, 0 ),    
+		] );
+
+		newGeom.faces[ 2 * i ].materialIndex = i;
+
+		newGeom.faceVertexUvs[ 0 ].push(
+		[
+			new THREE.Vector2( 0, 1 ),
+			new THREE.Vector2( 1, 1 ),
+			new THREE.Vector2( 1, 0 ),    
+		] );
+
+	}
+	newGeom.computeCentroids();
+	newGeom.computeFaceNormals();
+	newGeom.computeVertexNormals();
+	newGeom.verticesNeedUpdate = true;
+	newGeom.normalsNeedUpdate = true;
+	newGeom.uvsNeedUpdate = true;
+	newGeom.elementsNeedUpdate = true;
+	
+	var object = new THREE.Mesh(newGeom,inpMaterial);
+	object.castShadow = true;
+
+	scene.add(object);
+	jointList.push(object);
+}
+
+// update Material interface buttons
+function checkMaterial(){
+
+	var x=document.getElementById("material1");
+	x.style.border = '4px solid transparent';
+	var x=document.getElementById("material2");
+	x.style.border = '4px solid transparent';
+	var x=document.getElementById("material3");
+	x.style.border = '4px solid transparent';
+	var x=document.getElementById("material4");
+	x.style.border = '4px solid transparent';
+	var x=document.getElementById("material5");
+	x.style.border = '4px solid transparent';
+	
+	var y = document.getElementById("matCaption");
+	
+	if (materialSelection == 1){
+		var x=document.getElementById("material1");
+		y.innerHTML = '<p>Baltic Birch Plywood</p>';
+	}
+	else if (materialSelection == 2){
+		var x=document.getElementById("material2");
+		y.innerHTML = '<p>Walnut Veneer Birch Plywood</p>';
+	}
+	else if (materialSelection == 0){
+		var x=document.getElementById("material3");
+		y.innerHTML = '<p>Phenolic Faced Plywood, Blue</p>';
+	}
+	else if (materialSelection == 3){
+		var x=document.getElementById("material4");
+		y.innerHTML = '<p>Phenolic Faced Plywood, Red</p>';
+	}
+	else {
+		var x=document.getElementById("material5");
+		y.innerHTML = '<p>Phenolic Faced Plywood, Yellow</p>';
+	}
+	x.style.border = '4px solid #FF9900';
+	
+}
+// toggles corner selection button visual properties
+function cornerSelection(){
+	if(roundedCorners)
+	{
+		var x=document.getElementById("corner1-1");
+		x.style.backgroundColor = "#dddddd";
+		x.style.border = '4px solid #FF9900';
+		
+		var x=document.getElementById("corner1-3");
+		x.style.color = "#999999";
+		
+		var x=document.getElementById("corner2-1");
+		x.style.backgroundColor = "#999999";
+		x.style.border = '4px solid transparent';
+		
+		var x=document.getElementById("corner2-3");
+		x.style.color = "#dddddd";
+	}
+	else
+	{
+		var x=document.getElementById("corner2-1");
+		x.style.backgroundColor = "#dddddd";
+		x.style.border = '4px solid #FF9900';
+		
+		var x=document.getElementById("corner2-3");
+		x.style.color = "#999999";
+		
+		var x=document.getElementById("corner1-1");
+		x.style.backgroundColor = "#999999";
+		x.style.border = '4px solid transparent';
+		
+		var x=document.getElementById("corner1-3");
+		x.style.color = "#dddddd";
+	}
+	updatePanels(targetList[0]);
+	updateJoints(targetList[0]);
+}
+
+
+
+// User interface helper functions
+
+function directionsDim(){
+	var x=document.getElementById("directions1");
+	x.style.opacity = 0.6;
+	var x=document.getElementById("directions2");
+	x.style.opacity = 0.6;
+}
+
+function directionsBright(){
+	var x=document.getElementById("directions1");
+	x.style.opacity = 1.0;
+	var x=document.getElementById("directions2");
+	x.style.opacity = 1.0;
+}
+
+function directionsControl(){
+	
+	if(directionsOpen){
+		var x=document.getElementById("directions3");
+		x.style.visibility = "visible";
+		var x=document.getElementById("directions4");
+		x.style.visibility = "visible";
+	}
+	else
+	{
+		var x=document.getElementById("directions3");
+		x.style.visibility = "hidden";
+		var x=document.getElementById("directions4");
+		x.style.visibility = "hidden";
+	}
+}
+
+function toggleWireframe(){
+	if(wireframeOn)
+	{
+		var x=document.getElementById("wireframeToggle");
+		x.style.color = '#999999';
+		wireframeOn = false;
+	}
+	else
+	{
+		var x=document.getElementById("wireframeToggle");
+		x.style.color = '#00cc66';
+		wireframeOn = true;
+	}
+}
+
+function corner1Dim(){
+	var x=document.getElementById("corner1-1");
+	x.style.opacity = 0.6;
+	var x=document.getElementById("corner1-2");
+	x.style.opacity = 0.6;
+	var x=document.getElementById("corner1-3");
+	x.style.opacity = 0.6;
+}
+
+function corner2Dim(){
+	var x=document.getElementById("corner2-1");
+	x.style.opacity = 0.6;
+	var x=document.getElementById("corner2-2");
+	x.style.opacity = 0.6;
+	var x=document.getElementById("corner2-3");
+	x.style.opacity = 0.6;
+}
+function corner1Bright(){
+	var x=document.getElementById("corner1-1");
+	x.style.opacity = 1.0;
+	var x=document.getElementById("corner1-2");
+	x.style.opacity = 1.0;
+	var x=document.getElementById("corner1-3");
+	x.style.opacity = 1.0;
+}
+function corner2Bright(){
+	var x=document.getElementById("corner2-1");
+	x.style.opacity = 1.0;
+	var x=document.getElementById("corner2-2");
+	x.style.opacity = 1.0;
+	var x=document.getElementById("corner2-3");
+	x.style.opacity = 1.0;
+}
+
+function purchaseDim(){
+	var x=document.getElementById("purchase1");
+	x.style.opacity = 0.6;
+	var x=document.getElementById("purchase2");
+	x.style.opacity = 0.6;
+}
+
+function purchaseBright(){
+	var x=document.getElementById("purchase1");
+	x.style.opacity = 1.0;
+	var x=document.getElementById("purchase2");
+	x.style.opacity = 1.0;
+}
+
+function downloadDim(){
+	var x=document.getElementById("download1");
+	x.style.opacity = 0.6;
+	var x=document.getElementById("download2");
+	x.style.opacity = 0.6;
+	var x=document.getElementById("download3");
+	x.style.opacity = 0.6;
+}
+
+function downloadBright(){
+	var x=document.getElementById("download1");
+	x.style.opacity = 1.0;
+	var x=document.getElementById("download2");
+	x.style.opacity = 1.0;
+	var x=document.getElementById("download3");
+	x.style.opacity = 1.0;
+}
+
+function imageCapDim(){
+	var x=document.getElementById("capture1");
+	x.style.opacity = 0.6;
+	var x=document.getElementById("capture2");
+	x.style.opacity = 0.6;
+	var x=document.getElementById("capture3");
+	x.style.opacity = 0.6;
+}
+
+function imageCapBright(){
+	var x=document.getElementById("capture1");
+	x.style.opacity = 1.0;
+	var x=document.getElementById("capture2");
+	x.style.opacity = 1.0;
+	var x=document.getElementById("capture3");
+	x.style.opacity = 1.0;
+}
+
+// creates screenshot from renderer and saves it using Filesaver.js
+function captureImage(){
+	var dataUrl = renderer.domElement.toDataURL("image/jpg");
+
+	var blob = dataURItoBlob(dataUrl);
+  
+	saveAs(blob, 'nHedral.jpg');
+}
+
+// returns a BLOB from dataURL 
+function dataURItoBlob(dataURI) {
+    // convert base64 to raw binary data held in a string
+    var byteString = atob(dataURI.split(',')[1]);
+
+    // separate out the mime component
+    var mimeString = dataURI.split(',')[0].split(':')[1].split(';')[0];
+
+    // write the bytes of the string to an ArrayBuffer
+    var arrayBuffer = new ArrayBuffer(byteString.length);
+    var _ia = new Uint8Array(arrayBuffer);
+    for (var i = 0; i < byteString.length; i++) {
+        _ia[i] = byteString.charCodeAt(i);
+    }
+
+    var dataView = new DataView(arrayBuffer);
+    var blob = new Blob([dataView], { type: mimeString });
+    return blob;
+}
+
+function downloadSTL()
+{
+	var combine = new THREE.Geometry();
+	for (var i=0;i<panelList.length;i++)
+	{
+		THREE.GeometryUtils.merge( combine, panelList[i] );
+	}
+	
+	for (var i=0;i<jointList.length;i++)
+	{
+		THREE.GeometryUtils.merge( combine, jointList[i] );
+	}
+	saveSTL(combine.clone(),"nHedral");
+}
+
+function resetDim(){
+	var x=document.getElementById("reset1");
+	x.style.opacity = 0.6;
+	var x=document.getElementById("reset2");
+	x.style.opacity = 0.6;
+	var x=document.getElementById("reset3");
+	x.style.opacity = 0.6;
+}
+function resetBright(){
+	var x=document.getElementById("reset1");
+	x.style.opacity = 1.0;
+	var x=document.getElementById("reset2");
+	x.style.opacity = 1.0;
+	var x=document.getElementById("reset3");
+	x.style.opacity = 1.0;
+}
+
+// Reset function - returns variables to initialized state and creates starting geometry
+function resetCustomizer()
+{
+	targetList = [];
+	vertexTargets = [];
+	otherTargets = [];
+	controlTargets = [];
+	//floorPanels = [];
+	panelList = [];
+	interstitialPlanes= [];
+	mouseSphereCoords = null;
+	mouseSphere=[];
+	jointList=[];
+	jointVertexNumbers=[];
+	tetSide = 100;
+	position = [0,0,100];
+	editMode=0;
+	materialSelection = 1;
+	
+	for(var i=scene.children.length-1;i >= 15; i--)
+	{
+		obj = scene.children[ i ];
+		scene.remove(obj);
+
+	}
+	
+	initTet();
+	initAxis();
+	initPlanes();
+	setAxisPosition(new THREE.Vector3(0,100,0));
+	setAxisVisibility(false);
+	
+	var newSphereGeom= new THREE.SphereGeometry(5,5,5);
+	var sphere= new THREE.Mesh(newSphereGeom, new THREE.MeshBasicMaterial({ color: 0x2266dd }));
+	scene.add(sphere);
+	mouseSphere.push(sphere);
+	adjustFloorHeight();
+	checkMaterial();
+}
+// updates the panel materials
+function changePanelTexture(inputVar)
+{
+	materialSelection=inputVar;
+	updatePanels(targetList[0]);
+	updateJoints(targetList[0]);
+	checkMaterial();
+}
+
+function initTet()
+{	//creates initial starting geometry
+	var tetGeom= new THREE.TetrahedronGeometry(tetSide,0);
+	tetSide = tetGeom.vertices[0].distanceTo(tetGeom.vertices[1]);
+	var m = new THREE.Matrix4();
+
+	var m1 = new THREE.Matrix4();
+	var m2 = new THREE.Matrix4();
+	var m3 = new THREE.Matrix4();
+
+	var alpha = 0;
+	var beta = Math.PI/4;
+	var gamma = (Math.PI-Math.acos(1/3))/2;
+
+	m1.makeRotationX( alpha );
+	m2.makeRotationY( beta );
+	m3.makeRotationZ( gamma );
+
+	m.multiplyMatrices( m1, m2 );
+	m.multiply( m3 );	
+	tetGeom.applyMatrix(m2);
+	tetGeom.applyMatrix(m3);
+	
+	var tet= new THREE.Mesh( tetGeom,wireframeMat);
+	tet.geometry.vertices.forEach(function(arrayItem)
+	{
+		addVertexTarget(arrayItem);
+	});
+	
+	jointVertexNumbers.push([0,1,2,3]);
+	jointVertexNumbers.push([0,2,3,1]);
+	jointVertexNumbers.push([0,3,1,2]);
+	jointVertexNumbers.push([1,2,0,3]);
+	jointVertexNumbers.push([1,3,2,0]);
+	jointVertexNumbers.push([2,3,0,1]);
+	
+	// add mesh to scene and targetList for selection
+	scene.add(tet);
+	targetList.push(tet);
+	updatePanels(targetList[0]);
+	updateJoints(targetList[0]);
+	adjustFloorHeight();
+}
+
+// create the planes used in the vertex movement picking operation
+function initPlanes()
+{ //XYplane, YZplane, XZplane;
+	
+	XYplane = new THREE.Mesh( new THREE.PlaneGeometry( 10000, 10000, 8, 8 ), new THREE.MeshBasicMaterial( { color: 0xFF0000, opacity: 0.25, transparent: true, wireframe: true } ) );
+	XYplane.visible = false;
+	XYplane.material.side = THREE.DoubleSide;
+	YZplane = new THREE.Mesh( new THREE.PlaneGeometry( 10000, 10000, 8, 8 ), new THREE.MeshBasicMaterial( { color: 0x0000FF, opacity: 0.25, transparent: true, wireframe: true } ) );
+	YZplane.visible = false;
+	YZplane.material.side = THREE.DoubleSide;
+	YZplane.rotation.y = -Math.PI/2;
+	scene.add( XYplane );
+	scene.add( YZplane );
+}
+
+// makes vertex handle compass visible
+function setAxisVisibility(value)
+{
+	controlTargets[0].children.forEach(function(arrayItem)
+	{
+		arrayItem.visible=value;
+	});
+}
+
+// sets initial axis position
+function setAxisPosition(position)
+{
+	controlTargets[0].position = position;
+	XYplane.position = position;
+	YZplane.position = position;
+}
+
+// updates the floor height based on the geometry present in the window
+function adjustFloorHeight()
+{
+	var newHeight = 1000;
+	
+	panelList.forEach(function(arrayItem)
+	{
+		arrayItem.geometry.vertices.forEach(function(testVert)
+		{
+			if(testVert.y<newHeight)
+			{
+				newHeight = testVert.y;
+			}
+			
+		});
+		
+	});
+	newHeight -= 2;
+	
+	floorPanels.forEach(function(arrayItem)
+	{
+		arrayItem.position.y = newHeight;
+	});
+
+}
+
+// Creates sphere geometries used to be used as picking targets
+function addVertexTarget(position)
+{
+	var newSphereGeom= new THREE.SphereGeometry(12,5,5);
+	var sphere= new THREE.Mesh(newSphereGeom, new THREE.MeshBasicMaterial({ color: 0x444444 }));
+	sphere.position = position;
+	scene.add(sphere);
+	sphere.visible = false;
+	vertexTargets.push(sphere);
+}
+// resets vertexTargets array when geometry is changed
+function updateVertexTargets(geometry)
+{
+	vertexTargets = [];
+	geometry.vertices.forEach(function(arrayItem)
+	{
+		addVertexTarget(arrayItem.clone());
+	});
+}
+
+//generates geometry for the vertex handler
+function initAxis(){
+	var xArrowPlus = arrowMesh(5,30,10,10,new THREE.Color(0xFF0000));
+	xArrowPlus.rotation.z = -Math.PI/2;
+	xArrowPlus.position.x +=40;
+	xArrowPlus.name = "xpos";
+	var xArrowMinus = arrowMesh(5,30,10,10,new THREE.Color(0xFF0000));
+	xArrowMinus.rotation.z = Math.PI/2;
+	xArrowMinus.position.x -=40;
+	xArrowMinus.name = "xneg";
+	var yArrowPlus = arrowMesh(5,30,10,10,new THREE.Color(0x00FF00));
+	yArrowPlus.position.y += 40;
+	yArrowPlus.name = "ypos";
+	var yArrowMinus = arrowMesh(5,30,10,10,new THREE.Color(0x00FF00));
+	yArrowMinus.rotation.x = -Math.PI
+	yArrowMinus.position.y -= 40;
+	yArrowMinus.name = "yneg";
+	var zArrowPlus = arrowMesh(5,30,10,10,new THREE.Color(0x0000FF));
+	zArrowPlus.rotation.x = Math.PI/2;
+	zArrowPlus.position.z += 40;
+	zArrowPlus.name = "zpos";
+	var zArrowMinus = arrowMesh(5,30,10,10,new THREE.Color(0x0000FF));
+	zArrowMinus.rotation.x = -Math.PI/2;
+	zArrowMinus.position.z -= 40;
+	zArrowMinus.name = "zneg";
+	var group = new THREE.Object3D();
+	group.add(xArrowPlus);
+	group.add(xArrowMinus);
+	group.add(yArrowPlus);
+	group.add(yArrowMinus);
+	group.add(zArrowPlus);
+	group.add(zArrowMinus);
+	scene.add(group);
+	controlTargets.push(group);
+}
+// creates a 3D arrow mesh from a cylinder geometry
+function arrowMesh(lineWidth, lineLength, headWidth, headLength, colorInp)
+{
+	var lineGeom = new THREE.CylinderGeometry( lineWidth, lineWidth, lineLength, 10 );
+	lineGeom.vertices.forEach( function(arrayItem)
+	{
+		arrayItem.y -= lineLength/2;
+	});
+	var headGeom = new THREE.CylinderGeometry( 0,headWidth,headLength,10);
+	headGeom.vertices.forEach(function(arrayItem)
+	{
+		arrayItem.y += headLength/2;
+	});	
+	THREE.GeometryUtils.merge(lineGeom,headGeom);
+	
+	var newMesh = new THREE.Mesh(lineGeom, new THREE.MeshLambertMaterial( { color: colorInp, wireframe: false, shading: THREE.FlatShading } ));
+	return newMesh;
+}
+
+// MouseMove event handler
+function onDocumentMouseMove( event ) 
+{
+	// the following line would stop any other event handler from firing
+	// (such as the mouse's TrackballControls)
+	//event.preventDefault();
+	
+	// update the mouse variable
+	mouse.x = ( event.clientX / window.innerWidth ) * 2 - 1;
+	mouse.y = - ( event.clientY / window.innerHeight ) * 2 + 1;
+	
+	// handles Slider Movement
+	if (MOUSEDOWN&&controlOpt >0){
+	
+		var diffY = event.clientY-mouseDragY;
+		if (controlOpt==1){
+			var drag =document.getElementById("sliderKnob1");
+		}
+		else
+		{
+			var drag =document.getElementById("sliderKnob2");
+		}
+		
+		var yNum = sliderStart + diffY;
+		
+		if (yNum >= loSliderBound && yNum <= hiSliderBound){
+			yNum = yNum.toString();
+			var newYPos = yNum.concat("px");
+			
+			drag.style.top = newYPos;
+			sliders[controlOpt-1] = (yNum - loSliderBound)/(hiSliderBound-loSliderBound);
+			updatePanels(targetList[0]);
+			updateJoints(targetList[0]);
+		}
+	}
+	else
+	{
+	
+		
+	}
+	
+	// Handles vertex movement
+	if(MOUSEDOWN&&editMode==2)
+	{
+	 	controls.noRotate = true;
+	 	
+		var vector = new THREE.Vector3( mouse.x, mouse.y, 0.5 );
+		projector.unprojectVector( vector, camera );
+		
+		var raycaster = new THREE.Raycaster( camera.position, vector.sub( camera.position ).normalize() );
+		var instance = vertexTargets.indexOf(lastPoint);
+		if(vertexEdit==1){
+			var intersects = raycaster.intersectObject(XYplane);
+			
+			vertexTargets[instance].position.x=intersects[0].point.x;
+			targetList[0].geometry.vertices[instance].x=intersects[0].point.x;
+			
+		}
+		else if(vertexEdit==2){
+			var intersects = raycaster.intersectObject(XYplane);
+			vertexTargets[instance].position.y=intersects[0].point.y;
+			targetList[0].geometry.vertices[instance].y=intersects[0].point.y;
+			
+		}
+		else if(vertexEdit==3){
+			var intersects = raycaster.intersectObject(YZplane);
+			vertexTargets[instance].position.z=intersects[0].point.z;
+			targetList[0].geometry.vertices[instance].z=intersects[0].point.z;
+			
+		}
+		setAxisPosition(vertexTargets[instance].position.clone());
+		var geom = targetList[0].geometry;
+		geom.computeCentroids();
+		geom.computeFaceNormals();
+		geom.computeVertexNormals();
+		geom.verticesNeedUpdate = true;
+		geom.normalsNeedUpdate = true;
+		updatePanels(targetList[0]);
+		updateJoints(targetList[0]);
+		
+	}
+}
+
+//MouseDown Event Handler
+function onDocumentMouseDown( event ) 
+{
+	// the following line would stop any other event handler from firing
+	// (such as the mouse's TrackballControls)
+	// event.preventDefault();
+	
+	//console.log("Click.");
+
+	
+	if (directionsOpen){
+		directionsOpen = false;
+		directionsControl();
+	}
+	
+	MOUSEDOWN = true;
+	// update the mouse variable
+	mouse.x = ( event.clientX / window.innerWidth ) * 2 - 1;
+	mouse.y = - ( event.clientY / window.innerHeight ) * 2 + 1;
+	// handles slider movement
+	if (controlOpt >0){
+	
+		mouseDragY=event.clientY;
+		if (controlOpt==1){
+			var drag =document.getElementById("sliderKnob1");
+		}
+		else
+		{
+			var drag =document.getElementById("sliderKnob2");
+		}
+		drag.style.cursor = 'n-resize';
+		drag.style.border = '3px solid #ff3300';
+		var str = drag.style.top;
+		var strLen = drag.style.top.length;
+		sliderStart = Number(str.slice(0,strLen-2));
+	}
+	
+	checkSelection();	
+ 
+	if(editMode==2){
+		//controls.enabled = false;
+		//controls.rotate = false;
+		controls.noRotate = true;
+	}
+	else{
+		//controls.enabled = true;
+		//controls.rotate = true;
+		controls.noRotate = false;
+	}
+}
+//MouseUP event handler
+function onDocumentMouseUp( event ) 
+{
+	//event.preventDefault();
+
+	
+	MOUSEDOWN = false;
+	if(editMode==2){
+		
+		//editMode=1;
+		//updateVertexTargets(targetList[0].geometry);
+	}
+	adjustFloorHeight();
+	
+	if (controlOpt >1){
+		if (controlOpt==1){
+			var drag =document.getElementById("sliderKnob1");
+		}
+		else
+		{
+			var drag =document.getElementById("sliderKnob2");
+		}
+		drag.style.cursor = 'auto';
+		drag.style.border = '3px solid #555555';
+		
+	}
+
+	
+	var drag =document.getElementById("sliderKnob1");
+	drag.style.border = '3px solid #999999';
+	drag =document.getElementById("sliderKnob2");
+	drag.style.border = '3px solid #999999';
+	controlOpt = 0;
+	
+	controls.noRotate = false;
+
+}
+
+// returns material based on materialSelection variable
+function pickPanelMat(){
+	var outputMaterial;
+	if (materialSelection == 2)
+	{
+		outputMaterial=panelMatWalnut;
+	}
+	else if (materialSelection ==1)
+	{
+		outputMaterial=panelMatBirch;
+	}
+	else if (materialSelection ==4)
+	{
+		outputMaterial=panelMatYellow;
+	}
+	else if (materialSelection ==3)
+	{
+		outputMaterial=panelMatRed;
+	}
+	else
+	{
+		outputMaterial=panelMatBlue;
+	}
+	return outputMaterial;
+
+}
+
+// Generate geometry for panels based on vertices
+function updatePanels(inpGeom)
+{
+	for (var i=0;i<panelList.length;i++){
+		scene.remove(panelList[i]);
+	}
+	panelList = [];
+	
+	var inpMaterial = pickPanelMat();
+	
+	for (var i=0;i<inpGeom.geometry.faces.length;i++)
+	{
+		var vertNums = [inpGeom.geometry.faces[i].a,inpGeom.geometry.faces[i].b,inpGeom.geometry.faces[i].c];
+		var vertex1 = inpGeom.geometry.vertices[vertNums[0]].clone();
+		var vertex2 = inpGeom.geometry.vertices[vertNums[1]].clone();
+		var vertex3 = inpGeom.geometry.vertices[vertNums[2]].clone();
+		
+		makePanel(vertex1,vertex2,vertex3,inpMaterial);
+	}
+	
+	for (var i=0;i<interstitialPlanes.length;i++)
+	{
+		var vertex1 = targetList[0].geometry.vertices[interstitialPlanes[i][0]];
+		var vertex2 = targetList[0].geometry.vertices[interstitialPlanes[i][1]];
+		var vertex3 = targetList[0].geometry.vertices[interstitialPlanes[i][2]];
+		makePanel(vertex1,vertex2,vertex3,inpMaterial);
+	}
+
+	
+	
+}
+
+
+function makePanel(inpVert1,inpVert2,inpVert3,inpMaterial)
+{
+	var offsetUpper = 20.0;
+	var offsetLower = 5.0;
+	
+	var setbackUpper = 0.1;
+	var radiusSegments = 7;
+	
+	var offset = sliders[0]*(offsetUpper-offsetLower)+offsetLower;
+	var theoreticalPts = [];
+	theoreticalPts[0] = inpVert1;
+	theoreticalPts[1] = inpVert2;
+	theoreticalPts[2] = inpVert3;
+	
+	var panelThickness = 3.0;
+	var thicknessVec;
+	
+	var cases = [];
+	cases[0] = [0,1,2];
+	cases[1] = [1,2,0];
+	cases[2] = [2,0,1];
+	
+	var offsetPts = [];
+	for(var i=0;i<3;i++){
+		var a = theoreticalPts[cases[i][0]].clone();
+		var b = theoreticalPts[cases[i][1]].clone();
+		var c = theoreticalPts[cases[i][2]].clone();
+		
+		var lineVec1 = b.sub(a).clone();
+		var lineVec2 = c.sub(a).clone();
+		
+		var divAngle = lineVec1.angleTo(lineVec2)/2;
+		
+		var crossVec = lineVec1.clone();
+		crossVec.cross(lineVec2).normalize();
+		thicknessVec = crossVec.clone();		
+		
+		var bisector = lineVec1.clone();
+		bisector.applyAxisAngle(crossVec,divAngle).setLength(offset/Math.sin(divAngle));
+		
+		var newPoint = a.clone();
+		newPoint.add(bisector.clone());
+		offsetPts[i]= newPoint.clone();
+		
+	}
+	
+	var newGeom = new THREE.Geometry();
+	
+	if(sliders[1]<0.05){
+		for (var i=0;i<3;i++)
+		{
+			var pt1 = offsetPts[cases[i][0]].clone();
+			pt1.add(thicknessVec.clone().setLength(panelThickness/2));
+			var pt2 = pt1.clone().add(thicknessVec.clone().negate().setLength(panelThickness));
+			newGeom.vertices.push(pt1.clone());
+			newGeom.vertices.push(pt2.clone());
+		}
+	
+	}
+	else
+	{
+		var distA = offsetPts[0].distanceTo(offsetPts[1]);
+		var distB = offsetPts[0].distanceTo(offsetPts[2]);
+		var distC = offsetPts[1].distanceTo(offsetPts[2]);
+		
+		var setbackDist = setbackUpper*Math.min(distA,distB,distC)*sliders[1];
+		
+		var roundedPts = [];
+		for(var i=0;i<3;i++)
+		{
+			var a = offsetPts[cases[i][0]].clone();
+			var b = offsetPts[cases[i][1]].clone();
+			var c = offsetPts[cases[i][2]].clone();
+			
+			var lineVec1 = b.sub(a).clone();
+			var lineVec2 = c.sub(a).clone();
+			
+			var divAngle = lineVec1.angleTo(lineVec2)/2;
+			var cornerDist = setbackDist/Math.sin(divAngle);
+			
+			var addVec1 = lineVec1.clone().normalize().setLength(cornerDist);
+			var addVec2 = lineVec2.clone().normalize().setLength(cornerDist);
+			
+			var pt1 = offsetPts[cases[i][0]].clone().add(addVec2.clone());
+			pt1.add(thicknessVec.clone().setLength(panelThickness/2));
+			var pt2 = pt1.clone().add(thicknessVec.clone().negate().setLength(panelThickness));
+			
+			var pt3 = offsetPts[cases[i][0]].clone().add(addVec1.clone());
+			pt3.add(thicknessVec.clone().setLength(panelThickness/2));
+			var pt4 = pt3.clone().add(thicknessVec.clone().negate().setLength(panelThickness));
+			
+			if(roundedCorners)
+			{
+				newGeom.vertices.push(pt1.clone());
+				newGeom.vertices.push(pt2.clone());
+				
+				rotateAngle = (Math.PI-divAngle*2)/radiusSegments;
+				
+				var centerPtDist = setbackDist/Math.sin(divAngle)/Math.cos(divAngle);
+				var centerPtVec = lineVec1.clone();
+				centerPtVec.applyAxisAngle(thicknessVec,divAngle).setLength(centerPtDist);
+				
+				var centerPt = offsetPts[cases[i][0]].clone().add(centerPtVec.clone());
+				var radiusVec = pt1.clone().sub(thicknessVec.clone().setLength(panelThickness/2));
+				radiusVec.sub(centerPt.clone());
+				
+				for(j=0;j<radiusSegments+1;j++)
+				{
+					var newVec = radiusVec.clone().applyAxisAngle(thicknessVec,j*rotateAngle);
+					var newPt = centerPt.clone().add(newVec.clone());
+					
+					var pt3 = newPt.add(thicknessVec.clone().setLength(panelThickness/2));
+					var pt4 = pt3.clone().add(thicknessVec.clone().negate().setLength(panelThickness));
+					
+					newGeom.vertices.push(pt3.clone());
+					newGeom.vertices.push(pt4.clone());
+				}
+				
+			}
+			else
+			{
+				newGeom.vertices.push(pt1.clone());
+				newGeom.vertices.push(pt2.clone());
+				newGeom.vertices.push(pt3.clone());
+				newGeom.vertices.push(pt4.clone());
+			}
+			
+		}
+		if(roundedCorners)
+		{
+			
+			
+			
+		
+		}
+	}
+	
+
+
+	for (var i=0; i<newGeom.vertices.length-2;i+=2)
+	{
+		newGeom.faces.push(new THREE.Face3(i,i+1,i+2));
+		newGeom.faces.push(new THREE.Face3(i+1,i+3,i+2));
+	}
+	newGeom.faces.push(new THREE.Face3(newGeom.vertices.length-2,newGeom.vertices.length-1,0));
+	newGeom.faces.push(new THREE.Face3(newGeom.vertices.length-1,1,0));
+	
+	for (var i=0;i<newGeom.vertices.length-4;i+=2)
+	{
+		newGeom.faces.push(new THREE.Face3(0,i+2,i+4));
+		newGeom.faces.push(new THREE.Face3(1,i+5,i+3));
+	}
+	
+	
+	for(var i = 0; i < newGeom.faces.length / 2; i++)
+	{
+
+		newGeom.faceVertexUvs[ 0 ].push(
+		[
+			new THREE.Vector2( 0, 0 ),
+			new THREE.Vector2( 0, 1 ),
+			new THREE.Vector2( 1, 0 ),    
+		] );
+
+		newGeom.faces[ 2 * i ].materialIndex = i;
+
+		newGeom.faceVertexUvs[ 0 ].push(
+		[
+			new THREE.Vector2( 0, 1 ),
+			new THREE.Vector2( 1, 1 ),
+			new THREE.Vector2( 1, 0 ),    
+		] );
+
+	}
+	newGeom.computeCentroids();
+	newGeom.computeFaceNormals();
+	newGeom.computeVertexNormals();
+	newGeom.verticesNeedUpdate = true;
+	newGeom.normalsNeedUpdate = true;
+	newGeom.uvsNeedUpdate = true;
+	newGeom.elementsNeedUpdate = true;
+	
+	var object = new THREE.Mesh(newGeom,inpMaterial);
+	object.castShadow = true;
+
+	scene.add(object);
+	panelList.push(object);
+}
+
+//adds new vertex from clicking on geometry
+function addGrowth(faceNum, meshGeom)
+{
+	// copies vertices & faces of meshGeom
+	var newGeom = new THREE.Geometry();
+	meshGeom.object.geometry.vertices.forEach( function(arrayItem)
+	{
+		newGeom.vertices.push(arrayItem.clone());
+	});
+	meshGeom.object.geometry.faces.forEach( function(arrayItem)
+	{
+		newGeom.faces.push(new THREE.Face3(arrayItem.a,arrayItem.b,arrayItem.c));
+	});
+	
+	// records vertex numbers of the selected face
+	var vertNums = [];
+	vertNums[0] = meshGeom.object.geometry.faces[faceNum].a;
+	vertNums[1] = meshGeom.object.geometry.faces[faceNum].b;
+	vertNums[2] = meshGeom.object.geometry.faces[faceNum].c;
+	
+	//creates new vertex from centroid
+	var newPt = meshGeom.object.geometry.faces[faceNum].centroid.clone();
+	var addVec = meshGeom.object.geometry.faces[faceNum].normal.clone();
+	//moves new vertex to calculated location (height of tetrahedron) by scalar multiplication
+	addVec.multiplyScalar(tetSide*Math.sqrt(6)/3)
+	newPt.add(addVec);
+	//add new point
+	newGeom.vertices.push(newPt);
+	
+	jointVertexNumbers.push([vertNums[0],vertNums[1],vertNums[2],newGeom.vertices.length-1]);
+	jointVertexNumbers.push([vertNums[1],vertNums[2],vertNums[0],newGeom.vertices.length-1]);
+	jointVertexNumbers.push([vertNums[2],vertNums[0],vertNums[1],newGeom.vertices.length-1]);
+	jointVertexNumbers.push([newGeom.vertices.length-1,vertNums[0],vertNums[2],vertNums[1]]);
+	jointVertexNumbers.push([newGeom.vertices.length-1,vertNums[1],vertNums[0],vertNums[2]]);
+	jointVertexNumbers.push([newGeom.vertices.length-1,vertNums[2],vertNums[1],vertNums[0]]);
+	
+	
+	var newPtNum = newGeom.vertices.length-1
+	//modify existing face to include new point
+	newGeom.faces[faceNum].c = newPtNum;
+	// add two new faces to complete geometry
+	newGeom.faces.push(new THREE.Face3(vertNums[1],vertNums[2],newPtNum));
+	newGeom.faces.push(new THREE.Face3(vertNums[2],vertNums[0],newPtNum));
+	// compute geometry parameters
+	newGeom.computeCentroids();
+	newGeom.computeFaceNormals();
+	newGeom.computeVertexNormals();
+	newGeom.verticesNeedUpdate = true;
+	newGeom.normalsNeedUpdate = true;
+	
+	// add & position new geometry
+	var object = new THREE.Mesh(newGeom,wireframeMat);
+
+	scene.remove(targetList[0]);
+	
+	targetList.shift();
+	// add new geometry
+	scene.add(object);
+	targetList.push(object);
+
+	updateVertexTargets(targetList[0].geometry);
+	updatePanels(targetList[0]);
+	updateJoints(targetList[0]);
+}
+
+// Uses raycasting to check objects when clicking
+function checkSelection(){
+	// find intersections
+
+	// create a Ray with origin at the mouse position
+	//   and direction into the scene (camera direction)
+	var vector = new THREE.Vector3( mouse.x, mouse.y, 1 );
+	projector.unprojectVector( vector, camera );
+	var ray = new THREE.Raycaster( camera.position, vector.sub( camera.position ).normalize() );
+
+	// create an array containing all objects in the scene with which the ray intersects
+	var intersects = ray.intersectObjects( targetList );
+	var vertexIntersects = ray.intersectObjects(vertexTargets);
+	if (editMode==1){
+		lastPoint = vertexIntersects[0].object;
+		var instance = vertexTargets.indexOf(lastPoint);
+		setAxisPosition(vertexTargets[instance].position.clone());
+		//controlTargets[0].position = vertexTargets[instance].position.clone();
+		//controlTargets[0].visible = true;
+		setAxisVisibility(true);
+		editMode=2;
+	
+	}
+	else if (editMode==2){
+		var controlIntersects = ray.intersectObjects(controlTargets[0].children);
+		if ( controlIntersects.length > 0 )
+		{
+			var direction = controlIntersects[0].object.name;
+			console.log(direction.toString());
+			if(direction=='xpos'||direction=='xneg')
+			{
+				vertexEdit=1;
+			}
+			else if(direction=='ypos'||direction=='yneg')
+			{
+				vertexEdit=2;
+			}
+			else
+			{
+				vertexEdit=3;
+			}
+		}
+		else{
+			setAxisVisibility(false);
+			editMode=0;
+		}
+	}
+	else{
+		setAxisVisibility(false);
+		//controls.enabled = true;
+		//controls.rotate = true;
+	//if an intersection is detected
+		if ( intersects.length > 0 )
+		{
+			console.log("Hit @ " + toString( intersects[0].point ) );
+			// actions for face
+			
+			var pt1 = intersects[0].face.a;
+			var pt2 = intersects[0].face.b;
+			var pt3 = intersects[0].face.c;
+			
+			interstitialPlanes.push([pt1,pt2,pt3]);
+			addGrowth(intersects[0].faceIndex, intersects[0]);
+			
+		}
+	}
+}
+
+// uses raycasting to check objects when mouseover
+function checkHighlight(){
+	// find intersections
+
+	// create a Ray with origin at the mouse position
+	//   and direction into the scene (camera direction)
+	var vector = new THREE.Vector3( mouse.x, mouse.y, 1 );
+	projector.unprojectVector( vector, camera );
+	var ray = new THREE.Raycaster( camera.position, vector.sub( camera.position ).normalize() );
+
+	// create an array containing all objects in the scene with which the ray intersects
+	var intersects = ray.intersectObjects( targetList );
+	var vertexIntersects = ray.intersectObjects(vertexTargets);
+	var panelIntersects = ray.intersectObjects(panelList);
+	// INTERSECTED = the object in the scene currently closest to the camera 
+	//		and intersected by the Ray projected from the mouse position 	
+    if (editMode<2){
+		// if there is one (or more) intersections
+		if ( intersects.length > 0 )
+		{	// case if mouse is not currently over an object
+			if(INTERSECTED==null){
+				INTERSECTED = intersects[ 0 ];
+			}
+			else{	// if the mouse is over an object
+
+				INTERSECTED = intersects[ 0 ];			
+			}
+			// update mouseSphere coordinates
+			
+			
+			mouseSphereCoords = [INTERSECTED.point.x,INTERSECTED.point.y,INTERSECTED.point.z];
+			
+		} 
+		else // there are no intersections
+		{
+			// restore previous intersection object (if it exists) to its original color
+			if ( INTERSECTED ){
+
+			
+			}
+			// remove previous intersection object reference
+			//     by setting current intersection object to "nothing"
+			
+			INTERSECTED = null;
+			mouseSphereCoords = null;
+		}
+		
+		vertexTargets.forEach(function(arrayItem)
+			{
+				arrayItem.visible = false;
+			});
+		
+		if(vertexIntersects.length >0){
+			var instance = vertexTargets.indexOf(vertexIntersects[0].object);
+			vertexTargets[instance].visible = true;
+			/*panelList.forEach(function(arrayItem)
+			{
+				arrayItem.visible= false;
+			});*/
+			//targetList[0].material.opacity = 1.0;
+			targetList[0].material.visible = true;
+			INTERSECTED = null;
+			mouseSphereCoords = null;
+			editMode=1;
+		}
+		else
+		{
+			/*panelList.forEach(function(arrayItem)
+			{
+				arrayItem.visible= true;
+			});*/
+			targetList[0].material.visible = wireframeOn;
+			//targetList[0].material.opacity = wireOpacity;
+			editMode=0;
+		}
+		
+		panelList.forEach(function(arrayItem)
+			{
+				arrayItem.material= pickPanelMat();
+			});
+		
+		if(panelIntersects.length>0)
+		{
+			var instance = panelList.indexOf(panelIntersects[0].object);
+			panelList[instance].material = panelHighlightMat;
+			console.log("panel " +instance);
+		}
+		else
+		{
+			
+		}
+	}
+}
+
+// when mouse is over a sphere, coordinates are added to the variable, makes that sphere visible
+function CheckMouseSphere(){
+	// if the coordinates exist, make the sphere visible
+	if(mouseSphereCoords != null){
+		//console.log(mouseSphereCoords[0].toString()+","+mouseSphereCoords[1].toString()+","+mouseSphereCoords[2].toString());
+		mouseSphere[0].position.set(mouseSphereCoords[0],mouseSphereCoords[1],mouseSphereCoords[2]);
+		mouseSphere[0].visible = true;
+	}
+	else{ // otherwise hide the sphere
+		mouseSphere[0].visible = false;
+	}
+}
+function toString(v) { return "[ " + v.x + ", " + v.y + ", " + v.z + " ]"; }
+
+
+function animate() 
+{
+    requestAnimationFrame( animate );
+	render();		
+	update();
+}
+
+function update()
+{
+	checkHighlight();
+	CheckMouseSphere();
+	keyboard.update();
+	
+	controls.update();
+}
+
+function render() 
+{
+	renderer.render( scene, camera );
+}
+
+</script>
+</body>
+</html>

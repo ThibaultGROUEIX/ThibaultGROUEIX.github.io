@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <title>Three.js Experiment Template</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
+    <link rel=stylesheet href="css/base.css"/>
+</head>
+<body>
+
+<script src="libs/Three.js"></script>
+<script src="libs/Detector.js"></script>
+<script src="libs/OrbitControls.js"></script>
+<script src="libs/KeyboardState.js"></script>
+<script src="libs/THREEx.FullScreen.js"></script>
+<script src="libs/THREEx.WindowResize.js"></script>
+
+<div id="ThreeJS" style="position: absolute; left:0px; top:0px"></div>
+
+<script>
+/*
+	Experiment_01_V01
+	Seth Moczydlowski
+	January 7th, 2014
+	http://www.moczys.com
+	
+	Code architecture adapted from:
+	http://stemkoski.github.io/Three.js/Template.html
+	
+	Three.js "tutorials by example"
+	Author: Lee Stemkoski
+ */
+
+// MAIN
+
+// standard global variables
+var container, scene, camera, renderer, controls;
+var keyboard = new KeyboardState();
+
+// custom global variables
+var mesh;
+var floorSide = 1000;
+var boxes = new Array();
+
+var darkMaterial = new THREE.MeshPhongMaterial({color: 0x44dd66});
+var wireframeMaterial = new THREE.MeshBasicMaterial({color:0x116611,wireframe:true,transparent:true});
+var multiMaterial = [darkMaterial,wireframeMaterial];
+
+init();
+animate();
+
+// FUNCTIONS 		
+function init() 
+{
+	// SCENE
+	scene = new THREE.Scene();
+	// CAMERA
+	var SCREEN_WIDTH = window.innerWidth, SCREEN_HEIGHT = window.innerHeight;
+	var VIEW_ANGLE = 45, ASPECT = SCREEN_WIDTH / SCREEN_HEIGHT, NEAR = 0.1, FAR = 20000;
+	camera = new THREE.PerspectiveCamera( VIEW_ANGLE, ASPECT, NEAR, FAR);
+	scene.add(camera);
+	camera.position.set(0,250,950);
+	camera.lookAt(scene.position);	
+	// RENDERER
+	if ( Detector.webgl )
+		renderer = new THREE.WebGLRenderer( {antialias:true} );
+	else
+		renderer = new THREE.CanvasRenderer(); 
+	renderer.setSize(SCREEN_WIDTH, SCREEN_HEIGHT);
+	container = document.getElementById( 'ThreeJS' );
+	container.appendChild( renderer.domElement );
+	// EVENTS
+	THREEx.WindowResize(renderer, camera);
+	THREEx.FullScreen.bindKey({ charCode : 'm'.charCodeAt(0) });
+	// CONTROLS
+	controls = new THREE.OrbitControls( camera, renderer.domElement );
+	// LIGHT
+	var light = new THREE.AmbientLight( 0x222222 ); // soft white light
+	scene.add( light );
+	var light = new THREE.PointLight(0xffffff,1,4500);
+	light.position.set(-700,550,-700);
+	scene.add(light);
+	// FLOOR
+	var faceMat = new THREE.MeshBasicMaterial({color: 0x888888,side: THREE.DoubleSide});
+	var wireMat = new THREE.MeshBasicMaterial({color:0xaaaaaa,wireframe:true,transparent:true});
+	var multiMat = [faceMat ,wireMat];
+
+	var floor= THREE.SceneUtils.createMultiMaterialObject(new THREE.PlaneGeometry(floorSide, floorSide, 10, 10),multiMat);
+	
+	floor.rotation.x = Math.PI / 2;
+	scene.add(floor);
+	
+	// SKYBOX
+	var skyBoxGeometry = new THREE.CubeGeometry( 10000, 10000, 10000 );
+	var skyBoxMaterial = new THREE.MeshBasicMaterial( { color: 0xdddddd, side: THREE.BackSide } );
+	var skyBox = new THREE.Mesh( skyBoxGeometry, skyBoxMaterial );
+	scene.add(skyBox);
+
+	
+}
+
+function animate() 
+{
+    requestAnimationFrame( animate );
+	render();		
+	update();
+}
+
+function addBox()
+{
+	var position = new Array();
+	var notAboveGround = true;
+	while(notAboveGround){
+		position[0]=Math.random()*floorSide-floorSide/2;
+		position[1]=Math.random()*floorSide-floorSide/2;
+		position[2]=Math.random()*200;
+		var cubeSide = Math.random()*80+20;
+		//alert("cubeSide="+cubeSide);
+		if(position[2]-cubeSide/2>0){
+			notAboveGround = false;
+		}
+	}
+	var newIndex = boxes.length;
+	var shape = THREE.SceneUtils.createMultiMaterialObject(new THREE.CubeGeometry(cubeSide ,cubeSide ,cubeSide ),multiMaterial);
+	shape.position.set(position[0],position[2],position[1]);	
+	boxes[newIndex] = shape;
+	scene.add(boxes[newIndex]);
+}
+
+function update()
+{
+	keyboard.update();
+	
+	if ( keyboard.down("up") ) 
+	{ 
+		addBox();
+	}
+	
+	controls.update();
+}
+
+function render() 
+{
+	renderer.render( scene, camera );
+}
+
+</script>
+<div style="position: absolute; z-index: 1; left: 50px; top: 20px; width:400px; height:30px;">
+	<p>Click/drag to rotate. Mouse wheel to zoom.</p>
+	<p>Press the "up" arrow to add a random box!</p>
+</div>
+</body>
+</html>

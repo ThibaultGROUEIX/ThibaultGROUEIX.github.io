@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    <title>3D-CODED : 3D Correspondences by Deep Deformation</title>
+    <link rel="icon" type="image/jpg" href="logo_enpc_small.png">
+
+    <!-- Bootstrap Core CSS -->
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" media="screen" href="css/style.css">
+    <link rel='stylesheet' type='text/css' media='screen' href='css/font-awesome.min.css' />
+    <script async defer src="https://buttons.github.io/buttons.js"></script>
+
+    <!-- Custom CSS -->
+    <link href="css/main.css" media="screen" rel="stylesheet">
+
+    <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+    <!--[if lt IE 9]>
+        <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+        <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
+    <![endif]-->
+
+</head>
+<body>
+
+
+    <!-- particles.js container -->
+
+<style type="text/css">
+.inner {
+  position: absolute;
+  /*height: 50%;*/
+  width: 100%;
+  opacity: 0.5;
+
+}
+.outer {
+  position: relative;
+  /*height: 50%;*/
+  width: 100%;
+}
+</style>
+
+    <div class="outer">
+    <div id="particles-js" class="inner">    </div>
+    <div class="container">
+        <h1>3D-CODED : 3D Correspondences by Deep Deformation <br>
+          <small>a.k.a.: Shape correspondences from learnt template-based parametrization</small><br>
+            <small> <i> <a href="https://eccv2018.org/"> ECCV 2018 </a></i></small>  </h1>
+<ul id='menu2' class='menu2'>
+            <li><a href="http://imagine.enpc.fr/~groueixt/">Thibault Groueix</a></li>
+            <li><a href="https://techmatt.github.io/">Matthew Fisher</a></li>
+            <li><a href="http://vovakim.com/">Vladimir G. Kim</a></li>
+            <li> <a href="http://bryanrussell.org/">Bryan C. Russell</a></li>
+            <li> <a href="http://imagine.enpc.fr/~aubrym/">Mathieu Aubry</a></li>
+        </ul>
+<!--         <h4>Given one single still view of an object, the network generates a surface representation of the object in 3D and a mesh.</h4>
+ -->
+ <br>
+ <img class="img-thumbnail img-responsive" src="./gif/faust/112.ply.gif	" alt="Overview">
+ <img class="img-thumbnail img-responsive" src="./gif/faust/155.ply.gif" alt="Overview">
+ <img class="img-thumbnail img-responsive" src="./gif/faust/155RecBestRotReg.ply.gif" alt="Overview">
+ <img class="img-thumbnail img-responsive" src="./gif/faust/112RecBestRotReg.ply.gif" alt="Overview">
+ <br>
+<em>Given two input shapes without correspondences <b> (left) </b>, the goal is to establish correspondences between them. To do so, we learn a smooth deformation transforming a template shape into the input shape. The two reconstructions <b> (right) </b> are naturally in correspondences, as they span from two different deformations of the same template.</em></p>
+          <br>
+      <ul id='menu' class='menu'>
+            <li><a href="https://arxiv.org/abs/1806.05228">PDF</a></li>
+            <li><a onclick="console.log('Download_PDF'); var that=this; ga('send', 'event', 'Download','Poster_eccv',this.href);setTimeout(function(){location.href=that.href;},400); return false;" href="./eccvposter.pdf"> Poster </a></li>
+            <li><a onclick="console.log('Download_PDF'); var that=this; ga('send', 'event', 'Download','slides_eccv',this.href);setTimeout(function(){location.href=that.href;},400); return false;" href="https://drive.google.com/file/d/1YCFzUDLK0RX5c1a0L-lfTr0oh8D0inf5/view"> Slides </a></li>
+            <li> <a href="https://github.com/ThibaultGROUEIX/3D-CODED">Code</a></li>
+            <li><a href="http://faust.is.tue.mpg.de/challenge/Inter-subject%20challenge">Results</a></li>
+        </ul>
+   <a href="https://twitter.com/share" class="twitter-share-button"
+   data-text="Nice paper on 3D mesh correspondences using #AtlasNet. @PyTorch code and pre-trained models available!"
+   data-url="http://imagine.enpc.fr/~groueixt/atlasnet/"
+   data-via="thibaultgroueix" data-related="thibaultgroueix"
+   data-show-count="true">Tweet</a>
+
+      <script async src="//platform.twitter.com/widgets.js" charset="utf-8"></script>
+
+      <a class="github-button" href="https://github.com/ThibaultGROUEIX/3D-CODED"
+   data-show-count="true"
+   aria-label="Star ThibaultGROUEIX/3D-CODED on GitHub">Star</a>
+  </div></div>
+    <div class="container">
+
+
+      <style type="text/css">
+
+      .border{
+        border-top: 3px solid red;
+        padding-top: 40px;
+      }
+      </style>
+
+
+
+      <h2 class="border">Abstract</h2>
+      <p>We present a new deep learning approach for matching deformable shapes by introducing <i> Shape Deformation Networks</i> which jointly encode 3D shapes and correspondences. This is achieved by factoring the surface representation into (i) a template, that parameterizes the surface, and (ii) a learnt global feature vector that parameterizes the transformation of the template into the input surface. By predicting this feature for a new shape, we implicitly predict correspondences between this shape and the template. We show that these correspondences can be improved by an additional step which improves the shape feature by minimizing the Chamfer distance between the input and transformed template. We demonstrate that our simple approach improves on state-of-the-art results on the difficult FAUST-inter challenge, with an average correspondence error of <b>2.88cm</b>. We show, on the TOSCA dataset, that our method is robust to many types of perturbations, and generalizes to non-human shapes. This robustness allows it to perform well on real unclean, meshes from the the SCAPE dataset.</p>
+        <h2 class="border">Citing this work</h2>
+        <p>If you find this work useful in your research, please consider citing :</p>
+        <pre><code>@inproceedings{groueix2018b,
+          title = {3D-CODED : 3D Correspondences by Deep Deformation},
+          author={Groueix, Thibault and Fisher, Matthew and Kim, Vladimir G. and Russell, Bryan and Aubry, Mathieu},
+          booktitle = {ECCV},
+          year = {2018}
+        }</code></pre>
+
+
+        <h2 class="border">Full Pipeline on one shape</h2>
+        <!-- <img class="img-thumbnail img-responsive" src="./gif/faust/reg_color_ref.ply.gif" alt="Overview">
+        <em> Template</em>
+        <br> -->
+<figure>
+        <img class="img-thumbnail img-responsive" src="./gif/faust/112.ply.gif  " alt="Overview">
+  <figcaption><b>(a) Input</b></figcaption>
+</figure>
+<figure>
+        <img class="img-thumbnail img-responsive" src="./gif/faust/112RecBestRoti-87.ply.gif  " alt="Overview">
+  <figcaption><b>(b) initial renconstruction</b></figcaption>
+</figure>
+<figure>
+        <img class="img-thumbnail img-responsive" src="./gif/faust/112_regression.gif  " alt="Overview">
+  <figcaption><b>(c) regression</b></figcaption>
+</figure>
+<figure>
+        <img class="img-thumbnail img-responsive" src="./gif/faust/112RecBestRotReg.ply.gif	" alt="Overview">
+  <figcaption><b>(d) final reconstruction</b></figcaption>
+</figure>
+        <!-- <br>
+
+      <img class="img-thumbnail img-responsive" src="./gif/faust/155.ply.gif" alt="Overview">
+      <img class="img-thumbnail img-responsive" src="./gif/faust/155RecBestRoti0.ply.gif" alt="Overview">
+      <img class="img-thumbnail img-responsive" src="./gif/faust/155_regression.gif" alt="Overview">
+      <img class="img-thumbnail img-responsive" src="./gif/faust/155RecBestRotReg.ply.gif" alt="Overview"> -->
+    </br>
+    <br>
+<p>Our approach has three main steps. First, from the input shape (<b>a </b>), a feed-forward pass through out encoder network generates an initial global shape descriptor (<b> b </b>). Second, we use gradient descent through our decoder network to refine this shape descriptor to improve the reconstruction quality (<b> c </b>). We can then use the template to correspond points between any two input shapes using their final reconstruction (<b> d </b>).</p>
+
+        <h2 class="border">Robustness to perturbations</h2>
+
+
+        <figure>
+              <img class="img-thumbnail img-responsive" src="./gif/robust/mesh25.ply.gif" alt="Overview">
+        <figcaption><b>(a) Real scan with holes</b></figcaption>
+      </figure>
+      <figure>
+              <img class="img-thumbnail img-responsive" src="./gif/robust/25RecBestRotReg.ply.gif" alt="Overview">
+        <figcaption><b>(b) Robust reconstruction</b></figcaption>
+      </figure>
+      <figure>
+              <img class="img-thumbnail img-responsive" src="./gif/robust/mesh8.ply.gif" alt="Overview">
+        <figcaption><b>(c) Real scan with holes</b></figcaption>
+      </figure>
+      <figure>
+              <img class="img-thumbnail img-responsive" src="./gif/robust/8RecBestRotReg.ply.gif" alt="Overview">
+        <figcaption><b>(d) Robust reconstruction</b></figcaption>
+      </figure>
+        <br>
+
+
+        <figure>
+              <img class="img-thumbnail img-responsive" src="./gif/horse/0003.holes.5rotscalerot.ply.gif" alt="Overview">
+        <figcaption><b>(e) Synthetic scan with synthetic holes</b></figcaption>
+      </figure>
+      <figure>
+              <img class="img-thumbnail img-responsive" src="./gif/horse/0003.holes.5rotscale.plyRecBestRotRegrot.ply.gif" alt="Overview">
+        <figcaption><b>(f) Robust reconstruction</b></figcaption>
+      </figure>
+      <figure>
+              <img class="img-thumbnail img-responsive" src="./gif/horse/0003.noise.5rotscalerot.ply.gif" alt="Overview">
+        <figcaption><b>(g) Synthetic scan with synthetic noise</b></figcaption>
+      </figure>
+      <figure>
+              <img class="img-thumbnail img-responsive" src="./gif/horse/0003.noise.5rotscale.plyRecBestRotRegrot.ply.gif" alt="Overview">
+        <figcaption><b>(h) Robust reconstruction</b></figcaption>
+      </figure>
+        <p> Our method works on real scans with noise and potentially large holes. It is demonstrated on SCAPE dataset. Our method is robust to many types of perturbations namely, sampling rate, holes, topology, isometry, scaling, and added noise.</p>
+
+
+        <h2 class="border">Animals in correspondences</h2>
+        <figure>
+              <img class="img-thumbnail img-responsive" src="./gif/horse/0003.topology.1rot.ply.gif" alt="Overview">
+        <figcaption><b>(e) Input horse</b></figcaption>
+      </figure>
+      <figure>
+              <img class="img-thumbnail img-responsive" src="./gif/horse/0003.holes.5rotscale.plyRecBestRotRegrot.ply.gif" alt="Overview">
+        <figcaption><b>(f) Reconstructed horse</b></figcaption>
+      </figure>
+      <figure>
+              <img class="img-thumbnail img-responsive" src="./gif/hyppo/hyppo9bis.ply.gif" alt="Overview">
+        <figcaption><b>(g) Input hyppo</b></figcaption>
+      </figure>
+      <figure>
+              <img class="img-thumbnail img-responsive" src="./gif/hyppo/hypposite3.ply.gif" alt="Overview">
+        <figcaption><b>(h) Reconstructed hyppo</b></figcaption>
+      </figure>
+        <br>
+        <p> Our methods works on any kind of deformable shapes, as long as enough data is gathered to train it.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+        <h2 class="border">Code</h2>
+
+        <p>We provide source code for the project on <a href="http://github.com/ThibaultGROUEIX/3D-CODED">http://github.com/ThibaultGROUEIX/3D-CODED</a>.</p>
+
+        <h2 class="border">Datasets</h2>
+
+        <p>We used <a href="http://smpl.is.tue.mpg.de/">SMPL</a> synthetic humans and <a href="http://smal.is.tue.mpg.de/">SMAL</a> synthetic animals to train. More details are in the paper and in the sources. </p>
+        <p>We used <a href="https://ai.stanford.edu/~drago/Projects/scape/scape.html">SCAPE</a>, <a href="https://www.itl.nist.gov/iad/vug/sharp/contest/2010/NonRigidShapes/data.html">TOSCA</a>,  and <a href="http://faust.is.tue.mpg.de/algorithms">FAUST</a> for testing.
+
+        <h2 class="border">Additional references</h2>
+        <br>
+      <ul id='menu' class='menu2'>
+        <li><a href="https://hal.inria.fr/hal-01830474v1"> HAL pdf link</a></li>
+
+        </ul>
+        <br>
+
+
+
+    </div>
+
+
+
+
+      <script type="text/javascript" src="../script/analytics.js"></script>
+<style type="text/css">
+
+.footer-distributed{
+  background-color: #404040;
+  box-shadow: 0 1px 1px 0 rgba(0, 0, 0, 0.12);
+  box-sizing: border-box;
+  width: 100%;
+  text-align: left;
+  font: bold 16px sans-serif;
+
+  padding: 55px 50px;
+  margin-top: 80px;
+}
+
+.footer-distributed .footer-left,
+.footer-distributed .footer-center,
+.footer-distributed .footer-right{
+  display: inline-block;
+  vertical-align: top;
+}
+
+/* Footer left */
+
+.footer-distributed .footer-left{
+  width: 40%;
+}
+
+/* The company logo */
+
+.footer-distributed h3{
+  color:  #ffffff;
+  font: normal 36px 'Cookie', cursive;
+  margin: 0;
+}
+
+.footer-distributed h3 span{
+  color:  #5383d3;
+}
+
+/* Footer links */
+
+.footer-distributed .footer-links{
+  color:  #ffffff;
+  margin: 20px 0 12px;
+  padding: 0;
+}
+
+.footer-distributed .footer-links a{
+  display:inline-block;
+  line-height: 1.8;
+  text-decoration: none;
+  color:  inherit;
+}
+
+.footer-distributed .footer-company-name{
+  color:  #8f9296;
+  font-size: 14px;
+  font-weight: normal;
+  margin: 0;
+}
+
+/* Footer Center */
+
+.footer-distributed .footer-center{
+  width: 35%;
+}
+
+.footer-distributed .footer-center i{
+  background-color:  #33383b;
+  color: #ffffff;
+  font-size: 25px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  text-align: center;
+  line-height: 42px;
+  margin: 10px 15px;
+  vertical-align: middle;
+}
+
+.footer-distributed .footer-center i.fa-envelope{
+  font-size: 17px;
+  line-height: 38px;
+}
+
+.footer-distributed .footer-center p{
+  display: inline-block;
+  color: #ffffff;
+  vertical-align: middle;
+  margin:0;
+}
+
+.footer-distributed .footer-center p span{
+  display:block;
+  font-weight: normal;
+  font-size:14px;
+  line-height:2;
+}
+
+.footer-distributed .footer-center p a{
+  color:  #5383d3;
+  text-decoration: none;;
+}
+
+
+/* Footer Right */
+
+.footer-distributed .footer-right{
+  width: 20%;
+}
+
+.footer-distributed .footer-company-about{
+  line-height: 20px;
+  color:  #92999f;
+  font-size: 13px;
+  font-weight: normal;
+  margin: 0;
+}
+
+.footer-distributed .footer-company-about span{
+  display: block;
+  color:  #ffffff;
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.footer-distributed .footer-icons{
+  margin-top: 25px;
+}
+
+.footer-distributed .footer-icons a{
+  display: inline-block;
+  width: 35px;
+  height: 35px;
+  cursor: pointer;
+  background-color:  #33383b;
+  border-radius: 2px;
+
+  font-size: 20px;
+  color: #ffffff;
+  text-align: center;
+  line-height: 35px;
+
+  margin-right: 3px;
+  margin-bottom: 5px;
+}
+
+/* If you don't want the footer to be responsive, remove these media queries */
+/*
+@media (max-width: 880px) {
+
+  .footer-distributed{
+    font: bold 14px sans-serif;
+  }
+
+  .footer-distributed .footer-left,
+  .footer-distributed .footer-center,
+  .footer-distributed .footer-right{
+    display: block;
+    width: 100%;
+    margin-bottom: 40px;
+    text-align: center;
+  }
+
+  .footer-distributed .footer-center i{
+    margin-left: 0;
+  }
+*/
+/*}*/
+
+
+</style>
+<footer class="footer-distributed">
+
+      <div class="footer-left">
+
+        <h3><a href="http://imagine.enpc.fr/">LIGM - ENPC - UPE</a></h3>
+
+      </div>
+
+      <div class="footer-center">
+
+
+        <div>
+          <h3> 16th June 2018</h3>
+            <p class="footer-company-name">Made by Thibault Groueix</p>
+          <i class="fa fa-envelope"></i>
+          <p><a href="mailto:thibaultgroueix@orange.fr">thibault <font color=#A32626> dot </font> groueix <font color=#A32626> dot </font> 2012 <font color=#A32626> at </font> polytechnique <font color=#A32626> dot </font> org</a></p>
+
+        </div>
+
+      </div>
+
+      <div class="footer-right">
+
+        <h3><a href="https://research.adobe.com/"> Adobe Research</a></h3>
+
+      </div>
+
+    </footer>
+
+</body>
+</html>

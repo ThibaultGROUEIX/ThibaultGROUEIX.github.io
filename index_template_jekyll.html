@@ -1,0 +1,599 @@
+---
+layout: none
+---
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- <meta charset="UTF-8"> -->
+    <meta http-equiv="Content-type" content="text/html; charset=UTF-8">
+    <!-- <meta http-equiv="Content-Type" content="text/html; charset=utf8" /> -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="description" content="" />
+    <meta name="author" content="" />
+    <title>Thibault Groueix</title>
+    <link rel="icon" type="image/x-icon" href="img/logo_enpc.svg" />
+    <link rel="stylesheet" href="./assets/academicons-1.7.0/css/academicons.css" />
+    <!-- Font Awesome icons (free version)-->
+    <link rel="stylesheet" href="./assets/font-awesome-4.7.0/css/font-awesome.min.css" />
+    <!--<script src="https://use.fontawesome.com/releases/v5.15.4/js/all.js" crossorigin="anonymous"></script>-->
+    <!-- Google fonts-->
+    <link href="https://fonts.googleapis.com/css?family=Saira+Extra+Condensed:500,700" rel="stylesheet" type="text/css" />
+    <link href="https://fonts.googleapis.com/css?family=Muli:400,400i,800,800i" rel="stylesheet" type="text/css" />
+    <!-- Core theme CSS (includes Bootstrap)-->
+    <link href="css/styles.css" rel="stylesheet" />
+    <link href="css/other_style.css" rel="stylesheet" />
+    <script LANGUAGE="JavaScript">
+
+        // Set up the image files to be used.
+        var theImages = new Array() // do not change this
+        // To add more image files, continue with the
+        // pattern below, adding to the array.
+
+        theImages[0] = 'photo/tibo-0.jpg'
+        theImages[1] = 'photo/tibo-1.jpg'
+        theImages[2] = 'photo/tibo-2.png'
+        theImages[3] = 'photo/tibo-3.jpg'
+        theImages[4] = 'photo/tibo-4.jpg'
+        theImages[5] = 'photo/tibo-5.jpg'
+        theImages[6] = 'photo/tibo-6.jpg'
+        theImages[7] = 'photo/tibo-7.jpg'
+        theImages[8] = 'photo/tibo-8.jpg'
+        theImages[9] = 'photo/tibo-9.jpg'
+        theImages[10] = 'photo/tibo-10.jpg'
+        theImages[11] = 'photo/tibo-11.jpg'
+        theImages[12] = 'photo/tibo-12.jpg'
+        theImages[13] = 'photo/tibo-13.jpg'
+        theImages[14] = 'photo/tibo-14.jpg'
+        theImages[15] = 'photo/tibo-15.jpg'
+        theImages[16] = 'photo/tibo-16.jpg'
+        theImages[17] = 'photo/tibo-17.jpg'
+        theImages[18] = 'photo/tibo-18.jpg'
+        theImages[19] = 'photo/tibo-19.jpg'
+        theImages[20] = 'photo/tibo-20.jpg'
+        theImages[21] = 'photo/tibo-21.jpg'
+        theImages[22] = 'photo/tibo-22.jpg'
+        theImages[23] = 'photo/tibo-23.jpg'
+        theImages[24] = 'photo/tibo-24.jpg'
+        theImages[25] = 'photo/tibo-25.jpg'
+        theImages[26] = 'photo/tibo-26.jpg'
+        theImages[27] = 'photo/tibo-27.jpg'
+        theImages[28] = 'photo/tibo-28.jpg'
+        // theImages[29] = 'photo/tibo-29.jpg'
+
+
+        // do not edit anything below this line
+
+        var j = 0
+        var p = theImages.length;
+        var preBuffer = new Array()
+        for (i = 0; i < p; i++) {
+            preBuffer[i] = new Image()
+            preBuffer[i].src = theImages[i]
+        }
+        var whichImage = Math.floor(Math.random() * (p));
+        function showImage() {
+            document.write('<img class="img-fluid img-profile rounded-circle mx-auto mb-2" src="' + theImages[whichImage] + '">');
+        }
+
+        //  End -->
+    </script>
+    <!-- Place this tag in your head or just before your close body tag. -->
+    <script async defer src="https://buttons.github.io/buttons.js"></script>
+</head>
+
+<body id="page-top">
+    <!-- Navigation-->
+
+    <!--Colors = default, primary, secondary, success, info, warning, danger, light, dark-->
+    <!--https://www.schemecolor.com/pastel-trends.php sidebar-->
+    <!--https://www.schemecolor.com/dullish-pastels-2.php labels-->
+    <!--https://www.schemecolor.com/pastel-dress-color-scheme.php link-->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top" id="sideNav">
+        <a class="navbar-brand js-scroll-trigger" href="#page-top">
+            <span class="d-none d-lg-block">
+                <!-- <script>showImage()</script> -->
+                <img class="img-fluid img-profile rounded-circle mx-auto mb-2" src="photo/tibo-28.jpg" alt="..." />
+                <h3 class="mb-0">Thibault Groueix</h3>
+            </span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+        <div class="collapse navbar-collapse" id="navbarResponsive">
+            <ul class="navbar-nav">
+                <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#about"><i class="fa fa-home" aria-hidden="true"></i> About</a></li>
+                <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#news"><i class="fa fa-bullhorn" aria-hidden="true"></i> News</a></li>
+                <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#research"><i class="fa fa-flask" aria-hidden="true"></i> Research</a></li>
+                <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#thesis"><i class="fa fa-graduation-cap" aria-hidden="true"></i> Thesis</a></li>
+                <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#teaching"><i class="fa fa-graduation-cap" aria-hidden="true"></i> Teaching</a></li>
+                <!-- <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#people"><i class="fa fa-users" aria-hidden="true"></i> People</a></li> -->
+                <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#talks"><i class="fa fa-microphone" aria-hidden="true"></i> Talks</a></li>
+                <!-- <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#students"><i class="fa fa-graduation-cap" aria-hidden="true"></i> Past Students</a></li> -->
+                <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#code"><i class="fa fa-github" aria-hidden="true"></i> Code and demos</a></li>
+                <!-- <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#misc"><i class="fa fa-ellipsis-h" aria-hidden="true"></i> Misc</a></li> -->
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Content-->
+    <div class="container-fluid p-0">
+        <!-- About-->
+        <section class="resume-section" id="about">
+            <div class="resume-section-content">
+                <!--Only show the image on mobile-->
+                <span class="d-lg-none">
+                    <img class="img-fluid img-profile rounded-circle mx-auto mb-2" width=150px src="photo/tibo-28.jpg" alt="..." />
+                </span>
+                <h2>Thibault Groueix</h2>
+                <div class="subheading mb-3">
+                    <!-- <a style="text-decoration:none; color:inherit;" href="https://research.adobe.com/">Adobe Research</a> <br> -->
+                    thibault<font color=#A32626>.</font>groueix<font color=#A32626>.</font>2012<font color=#A32626> at </font> polytechnique<font color=#A32626>.</font>org </p>
+                </div>
+
+                <div class="social-icons">
+                    <!-- <a class="social-icon" href="mailto:gul.varol@enpc.fr"><i class="fa fa-envelope"></i></a> -->
+                    <a class="social-icon" href="https://scholar.google.fr/citations?user=45orDOEAAAAJ&hl=en" class="text-info" title="Google Scholar"><i class="ai ai-google-scholar"></i></a>
+                    <a class="social-icon" href="https://github.com/ThibaultGROUEIX"><i class="fa fa-github"></i></a>
+                    <a class="social-icon" href="https://www.linkedin.com/in/thibault-groueix-481761110/"><i class="fa fa-linkedin"></i></a>
+                    <a class="social-icon" href="https://twitter.com/ThibaultGROUEIX"><i class="fa fa-twitter"></i></a>
+                    <a class="social-icon" href='data/cv_groueix.pdf'><i class='fa fa-file-text-o'></i></a>
+
+                </div>
+                <p><br><b>Short bio:</b> Thibault Groueix is a Staff Research Scientist at <a href="https://deepmind.google/">Google DeepMind</a>, working on <a href="https://deepmind.google/models/gemini/">Gemini</a> midtraining. Previously, he conducted research at <a href="https://ai.meta.com/research/">Meta</a> (3D generative AI and world models), <a href="https://research.adobe.com/">Adobe Research</a> (2D generative models), and <a href="https://europe.naverlabs.com/">Naver Labs Europe</a>, and earned his PhD from the <a href="http://imagine.enpc.fr/">Imagine</a> team of <a href="http://www.enpc.fr/">Ecole Nationale des Ponts et Chaussees</a>,
+                    advised by <a href="https://imagine.enpc.fr/~aubrym/">Mathieu Aubry</a>. His thesis received the second place PhD awards from <a href="https://www.societe-informatique-de-france.fr/2022/01/recherche-prix-de-these-gilles-kahn-laureats-2021/">SIF</a> and <a href="https://afia.asso.fr/les-prix-de-these-en-intelligence-artificielle/">AFIA</a>.
+                    <!-- His research is focused on 3D deep learning, specifically 3D deformation of surfaces and 3D reconstruction of humans. -->
+                </p>
+
+                <!--<hr>
+                     <p align="justify">
+                        *<b>M2 internship*</b> (for finishing MS students): Please write a brief email to apply for a Spring/Summer 2021 internship on videos at Willow/Imagine, <a href="jobs/2021_M2.txt"> here</a> is a checklist. Interviews end of January.
+                        *<b>Masters internship*</b>: Apply for a 2022 <a href="jobs/2022_M2.pdf"> internship</a> on sign languages, co-supervised with Andrew Zisserman. Deaf candidates are highly encouraged. The position is suitable for finishing Master's students, willing to continue for a PhD.
+                     </p>-->
+                <!-- <hr> -->
+                <!-- <p align="justify">
+                    <b>Internships for PhD students:</b> I will be looking for interns to join us at META for a summer internship. If you are interested in interning with me, don't be shy and send me an e-mail with your CV, research interests and a short description of potential topics you would like to work on. I am currently looking for interns for the summer 2026.
+                </p> -->
+
+                <!--
+                <hr>
+                <p align="justify">
+                    <b>Pro-bono mentoring:</b> I am happy to discuss anything related to your research career, especially if you belong to an underrepresented group in STEM. You can schedule a meeting <a href='https://calendar.app.google/PzEShYiHYDXzYR6p6'>here</a>. From PhD applications, PhD life, to research internships, full-time jobs and so on. I studied in France, so I may have a hard time with questions specific to the US universities.
+                    You could also try reaching out to Matheus <a href="http://mgadelha.me/">here</a> about US-specific queries, or <a href="https://julienphilip.com/">Julien</a>.
+                </p>
+                -->
+            </div>
+        </section>
+        <hr class="m-0" />
+        <!-- News-->
+        <section class="resume-section" id="news">
+            <div class="resume-section-content">
+                <h2 class="mb-3"><img width=15% src="svg/news.svg" alt="News"></h2>
+
+                <ul class="mb-0" style="list-style-type:none;padding-left:0;">
+                    <li><span class="label label-success">07/2025</span>  <a href="https://arxiv.org/abs/2512.09201">SuperFrusta</a> is accepted at CVPR as an oral presentation! Congrats <a href="https://bardofcodes.github.io/">Aditya</a> and team !</li>
+                    <li><span class="label label-success">07/2025</span>  I am thrilled to join <a href="https://ai.meta.com/research/">META</a> as a research scientist! </li>
+                    <li><span class="label label-success">03/2025</span> MeshUp got the Best paper, honorable mention at 3DV. Congrats <a href="https://hywkim-brian.github.io/site/"></a>Brian</a> and team ! </li>
+                    <li><span class="label label-success">12/2024</span> I give a talk at U Tokyo about generative 3D editing [<a href="https://drive.google.com/file/d/1lNLSISRi7UjhB04fLQOYJds96QgGlJ2n/view">slides</a>]</li>
+                    <li><span class="label label-success">11/2024</span> I will be attending SIGGRAPH Asia : drop me a line if you want to meet in Tokyo!</li>
+                </ul>
+                
+                <!-- old news -->
+                <button type="button" class="btn btn-default btn-sm" data-bs-toggle="collapse" data-bs-target="#old_news">see older...</button>
+                <div id="old_news" class="collapse">
+                    <ul class="mb-0" style="list-style-type:none;padding-left:0;">
+                        <li><span class="label label-success">04/2024</span> I will be attending CVPR : drop me a line if you want to meet there.</li>
+                        <li><span class="label label-success">08/2023</span> I will be attending ICCV : drop me a line if you want to meet there.</li>
+                        <li><span class="label label-success">08/2023</span> We presented <a href="https://arxiv.org/abs/2304.13348"> TextDeformer</a> and <a href="https://arxiv.org/abs/2305.08296">Neural Face Rigging</a> at Siggraph</li>
+                        <li><span class="label label-success">06/2022</span> I am super excited to go to CVPR!</li>
+                        <li><span class="label label-success">05/2022</span> I am invited to the <a href="https://twitter.com/SocInfoFr/status/1527700161643917316?s=20&t=-Jqcjr-uTmI_gxEU3N1i-w">SIF</a> annual meeting on June 14th [<a href="https://youtu.be/a6IIb2Fjm1M">video</a>][<a href="https://drive.google.com/file/d/1Lw2S9PNtUWfSLpGAnAx2ev-05IV5QkNv/view">slides</a>][<a href="https://www.lemonde.fr/blog/binaire/2022/06/17/generer-des-modeles-3d-a-partir-dune-photographie-le-papier-mache-par-ordinateur/">press article</a>].</li>
+                        <li><span class="label label-success">04/2022</span> Neural Jacobian Field is accepted at SIGGRAPH [<a href="https://twitter.com/AigermanNoam/status/1524433177929940992">tweet</a>].</li>
+                        <li><span class="label label-info">04/2022</span> I am relocating to San Francisco.</li>
+                        <li><span class="label label-success">01/2022</span> I am honored to be a finalist of the <a href="https://www.societe-informatique-de-france.fr/2022/01/recherche-prix-de-these-gilles-kahn-laureats-2021/">Gille-Khan PhD award</a>.</li>
+                        <li><span class="label label-success">09/2021</span> One paper accepted at 3DV : <a href="https://arxiv.org/abs/2110.09243">"Leveraging MoCap Data for Human Mesh Recovery</a>" </li>
+                        <li><span class="label label-success">09/2021</span> I am honored to be a finalist of the <a href="https://afia.asso.fr/les-prix-de-these-en-intelligence-artificielle/">AFIA PhD award</a>.</li>
+                        <li><span class="label label-primary">02/2021</span> Invited talk at <a href="https://team.inria.fr/morpheo/">Morpheo</a>, INRIA Grenoble Rhone-Alpes, "Learning 3D Generation and Matching" </li>
+                        <li><span class="label label-success">09/2021</span> Our <a href="https://arxiv.org/abs/2006.11132">paper</a> on <a href="https://imagine.enpc.fr/~monniert/DTIClustering/"> DTI-clustering </a> is accepted at <a href="https://nips.cc/Conferences/2020/Dates">Neurips</a> as an oral presentation!</li>
+                        <li><span class="label label-primary">10/2021</span> I am defending my PhD <a onclick="console.log('Download_PDF')
+                                        ; var that=this; ga('ThibaultGROUEIX.send', 'event', 'Download','PhDslides',this.href);setTimeout(function(){location.href=that.href;},400); console.log('hello'); console.log(ga.q);" href="https://drive.google.com/file/d/1FyklT015SNFl4y-8DPvHR4weeWYSn3EX/view">[Slides]</a><a onclick="console.log('Download_PDF')
+                                          ; var that=this; ga('ThibaultGROUEIX.send', 'event', 'Download','PhDmanuscript',this.href);setTimeout(function(){location.href=that.href;},400); console.log('hello'); console.log(ga.q);" href="./thesis/thesis_groueix.pdf">[Manuscript]</a><a href="https://www.youtube.com/watch?v=T99rPv0heOU">[Video]</a> </li>
+                        <li><span class="label label-success">09/2020</span> Our <a href="https://arxiv.org/abs/2006.11132">paper</a> on <a href="https://imagine.enpc.fr/~monniert/DTIClustering/"> DTI-clustering </a> is accepted at <a href="https://nips.cc/Conferences/2020/Dates">Neurips</a> as an oral presentation!</li>
+                        <li><span class="label label-success">08/2020</span> Invited poster presentation at <a href="https://geometry.stanford.edu/3DReps/index.html"> the ECCV Workshop on 3D representations.</a> <a onclick="console.log('Download_PDF')
+                                      ; var that=this; ga('ThibaultGROUEIX.send', 'event', 'Download','slides_eccv2020',this.href);setTimeout(function(){location.href=that.href;},400); console.log('hello'); console.log(ga.q);" href="./talks/eccv_workshop_3DReps_groueix_20august2020.pptx">[Slides]</a> <a href="https://www.youtube.com/watch?v=sTtOig3OeO8">[Video]</a> </li>
+                        <li><span class="label label-primary">05/2020</span> Invited talk at <a href="https://europe.naverlabs.com/"> Naver Labs Europe </a>, "Learning 3D Generation and Matching" <a target="_blank" onclick="; console.log('Download_PDF')
+                                    ; var that=this; ga('ThibaultGROUEIX.send', 'event', 'Download','slides_Learning3dGenerationAndMatching',this.href); setTimeout(function(){location.href=that.href;},400); console.log('hello'); console.log(ga.q);" href="./talks/slides_Learning3dGenerationAndMatching.pptx">[Slides]</a> </li>
+                        <li><span class="label label-primary">04/2020</span> Invited talk at <a href="https://www.huawei.com/en/?ic_medium=direct&ic_source=surlent"> Huawei </a>, "Learning 3D Generation and Matching" <a target="_blank" onclick="; console.log('Download_PDF')
+                      ; var that=this; ga('ThibaultGROUEIX.send', 'event', 'Download','slides_Learning3dGenerationAndMatching',this.href); setTimeout(function(){location.href=that.href;},400); console.log('hello'); console.log(ga.q);" href="./talks/slides_Learning3dGenerationAndMatching.pptx">[Slides]</a> </li>
+                        <li><span class="label label-primary">12/2019</span> Going to NeurIPS to present <a href="https://imagine.enpc.fr/~deprellt/atlasnet2/">AtlasNetV2</a> with <a href="https://imagine.enpc.fr/~deprellt/">Theo Deprelle</a> ! </li>
+                        <li><span class="label label-primary">11/2019</span> Invited talk at <a href="https://www.di.ens.fr/willow/events/workshop26nov2019/"> Willow/Bair/Imagine workshop <a target="_blank" onclick="; console.log('Download_PDF')
+                      ; var that=this; ga('ThibaultGROUEIX.send', 'event', 'Download','workshopGroueix',this.href); setTimeout(function(){location.href=that.href;},400); console.log('hello'); console.log(ga.q);" href="./talks/workshopGroueix.pptx">[Slides]</a></a></li>
+                        <li><span class="label label-success">09/2019</span> Our <a href="https://arxiv.org/abs/1908.04725">paper</a> is accepted at <a href="https://nips.cc/Conferences/2019/Dates">Neurips</a></li>
+                        <li><span class="label label-info">01/2019</span> I join <a href="http://www.adobe.com/#"> Adobe </a>for a Summer Internship</li>
+                        <li><span class="label label-success">07/2019</span> Our <a href="https://arxiv.org/abs/1907.03165">paper</a> is accepted at <a href="https://sgp2019.di.unimi.it/cfp.html">SGP</a> <a target="_blank" onclick="; console.log('Download_PDF')
+                      ; var that=this; ga('ThibaultGROUEIX.send', 'event', 'Download','sgp19_slides',this.href); setTimeout(function(){location.href=that.href;},400); console.log('hello'); console.log(ga.q);" href="https://drive.google.com/file/d/1ZkNUmi9S7d0MIBTv2FrYrvITJBLisPcC/view">[Slides]</a> </li>
+                        <li><span class="label label-primary">06/2019</span> Invited talk at <a href="https://bair.berkeley.edu/"> BAIR, Berkeley </a>, "Deep 3D Deformation" <a target="_blank" onclick="; console.log('Download_PDF')
+                      ; var that=this; ga('ThibaultGROUEIX.send', 'event', 'Download','slides_Deep3DDeformation',this.href); setTimeout(function(){location.href=that.href;},400); console.log('hello'); console.log(ga.q);" href="./talks/slides_Deep3DDeformation.pptx">[Slides]</a> </li>
+                        <li><span class="label label-primary">05/2019</span> Invited talk at <a href="https://www.lri.fr/"> LRI, team TAU </a>, with <a href="https://imagine.enpc.fr/~langloip/">Pierre Alain Langlois</a>, "Deep Learning for 3D Surface Reconstruction" <a target="_blank" onclick="; console.log('Download_PDF')
+                      ; var that=this; ga('ThibaultGROUEIX.send', 'event', 'Download','slides_3DDeepLearning',this.href); setTimeout(function(){location.href=that.href;},400); console.log('hello'); console.log(ga.q);" href="./talks/3DDeepLearning.pdf">[Slides]</a> </li>
+                        <li><span class="label label-primary">01/2019</span> Invited talk at <a href="https://www.universite-paris-saclay.fr/fr/recherche/laboratoire/traitement-de-linformation-et-modelisation-dtim"> Onera, team DTIM </a>, with <a href=https://imagine.enpc.fr/~langloip />Pierre Alain Langlois</a>, "Deep Learning for 3D Surface Reconstruction" <a target="_blank" onclick="; console.log('Download_PDF')
+                      ; var that=this; ga('ThibaultGROUEIX.send', 'event', 'Download','slides_3DDeepLearning',this.href); setTimeout(function(){location.href=that.href;},400); console.log('hello'); console.log(ga.q);" href="./talks/3DDeepLearning.pdf">[Slides]</a> </li>
+                        <li><span class="label label-primary">01/2019</span> Invited talk at <a href="http://recherche.ign.fr/labos/matis/accueilMATIS.php"> IGN, team MATIS </a>, with <a href=https://imagine.enpc.fr/~langloip />Pierre Alain Langlois</a>, "Deep Learning for 3D Surface Reconstruction" <a target="_blank" onclick="; console.log('Download_PDF')
+                      ; var that=this; ga('ThibaultGROUEIX.send', 'event', 'Download','slides_3DDeepLearning',this.href); setTimeout(function(){location.href=that.href;},400); console.log('hello'); console.log(ga.q);" href="./talks/3DDeepLearning.pdf">[Slides]</a> </li>
+                        <li><span class="label label-primary">01/2019</span> Talk on "Applications of optimal transport in machine learning" with <a href=https://imagine.enpc.fr/~langloip />Pierre Alain Langlois</a> <a target="_blank" onclick="; console.log('Download_PDF')
+                      ; var that=this; ga('ThibaultGROUEIX.send', 'event', 'Download','slides_OptimalTransport',this.href); setTimeout(function(){location.href=that.href;},400); console.log('hello'); console.log(ga.q);" href="./talks/OptimalTransport.pdf">[Slides]</a> </li>
+                        <li><span class="label label-primary">12/2018</span> Invited talk at Telecom, for <a href="http://www.tsi.telecom-paristech.fr/cg/seminar/"> Paris Computer Graphics Seminar </a>, with <a href=https://imagine.enpc.fr/~langloip />Pierre Alain Langlois</a>, "Deep Learning for 3D Surface Reconstruction" <a target="_blank" onclick="; console.log('Download_PDF')
+                      ; var that=this; ga('ThibaultGROUEIX.send', 'event', 'Download','slides_3DDeepLearning',this.href); setTimeout(function(){location.href=that.href;},400); console.log('hello'); console.log(ga.q);" href="./talks/3DDeepLearning.pdf">[Slides]</a> </li>
+                        <li><span class="label label-primary">11/2018</span> Invited talk at <a href="https://www.lip6.fr/recherche/team.php?id=530"> LIP6, team MLIA</a> on AtlasNet <a target="_blank" onclick="; console.log('Download_PDF')
+                      ; var that=this; ga('ThibaultGROUEIX.send', 'event', 'Download','slides_cvpr',this.href); setTimeout(function(){location.href=that.href;},400); console.log('hello'); console.log(ga.q);" href="https://drive.google.com/file/d/1wMY3tCp-nHFOaD1H24JnbADvcz8F3lBw/view">[Slides]</a></li>
+                        <li><span class="label label-primary">08/2018</span> Invited speaker at <a href="http://cmp.felk.cvut.cz/sixd/workshop_2018/"> the 4th International Workshop on Recovering 6D Object Pose.</a> <a onclick="console.log('Download_PDF')
+                      ; var that=this; ga('ThibaultGROUEIX.send', 'event', 'Download','slides_eccv',this.href);setTimeout(function(){location.href=that.href;},400); console.log('hello'); console.log(ga.q);" href="https://drive.google.com/file/d/1YCFzUDLK0RX5c1a0L-lfTr0oh8D0inf5/view">[Slides]</a> </li>
+                        <li><span class="label label-success">07/2018</span> <a href="3D-CODED/index.html">3D-CODED</a> is accepted at <a href="https://eccv2018.org/">ECCV</a> </li>
+                        <li><span class="label label-info">07/2018</span> Going to summer school <a href="https://project.inria.fr/paiss/">PAISS</a>, received the BEST POSTER AWARD ! </li>
+                        <!-- <li><span class="label label-primary">11/2021</span> February-June 2018 : Teaching some TPs of MALAP and TIVA, M1 courses at ENPC.</li> -->
+                        <!-- <li><span class="label label-primary">11/2021</span> March 2018: <a href="https://eccv2018.org/">ECCV</a> submission :) </li> -->
+                        <li><span class="label label-success">03/2018</span> One paper is accepted as a <i>spotlight</i> at <a href="http://cvpr2018.thecvf.com/">CVPR</a> </li>
+                        <!-- <li><span class="label label-primary">11/2021</span> November 2017: <a href="http://cvpr2018.thecvf.com/">CVPR</a> submission :) </li> -->
+                        <li><span class="label label-info">07/2017</span> Summer Internship at <a href="http://www.adobe.com/#"> Adobe </a>.</li>
+                        <!-- <li><span class="label label-primary">11/2021</span> February-June 2017: Teaching some TPs of MALAP and TIVA, M1 courses at ENPC.</li> -->
+                        <li><span class="label label-info">12/2016</span> I am starting my PhD.</li>
+                    </ul>
+                </div>
+                <!-- end of collapsed news -->
+            </div>
+        </section>
+        <!-- end of news -->
+
+        <hr class="m-0" />
+        <!--Research-->
+        <section class="resume-section" id="research">
+            <div class="resume-section-content">
+                <h2 class="mb-3"><img width=15% src="svg/research.svg" alt="Research"></h2>
+                <p>
+                    See <a href="https://scholar.google.fr/citations?user=45orDOEAAAAJ&hl=en">Google Scholar profile</a> for a full list of publications.
+                </p>
+
+                {% for item in site.data.papers %}
+                <!-- {{item.title}} -->
+                <div class="row">
+                    {% if item.thumbnail2 %}
+                        <div class="col-xs-10 col-sm-4 col-md-3" onmouseout="function_{{item.id}}_stop()" onmouseover="function_{{item.id}}_start()">
+                        <a href="{{item.links.webpage}}">
+                            <div class="one">
+                                <div class="two" id='id_{{item.id}}'>
+                                    <img class="img-thumbnail mb-3" src='{{item.thumbnail | default: "./photo/1000017711.png"}}' width="160" height="160" alt="{{item.title}}">
+                                </div>
+                                <img class="img-thumbnail mb-3" src='{{item.thumbnail2 | default: "./photo/1000017711.png"}}' width="160" height="160" alt="{{item.title}}">
+                            </div>
+                            <script type="text/javascript">
+                                function function_{{item.id}}_start() {
+                                    document.getElementById('id_{{item.id}}').style.opacity = "1";
+                                }
+                                function function_{{item.id}}_stop() {
+                                    document.getElementById('id_{{item.id}}').style.opacity = "0";
+                                }
+                                function_{{item.id}}_stop()
+                            </script>
+                        </a>
+                        </div>
+                    {% else %}
+                        <div class="col-xs-10 col-sm-4 col-md-3">
+                        <a href="{{item.links.webpage}}">
+                        <img class="img-thumbnail mb-3" src='{{item.thumbnail | default: "./photo/1000017711.png"}}' width="160" height="160" alt="{{item.title}}">
+                        </a>
+                        </div>
+                    {% endif %}
+                    <div class="col-xs-12 col-sm-8 col-md-8">
+                        <strong>{{item.title}}</strong><br>
+                        {% assign n_authors = item.authors_list.size %}
+                        <!-- {{n_authors}} -->
+                        {% for author in item.authors_list %}
+                            {% if author.webpage %}
+                                <!-- {{forloop.index}} -->
+                                {% if author.name == "T. Groueix" %}
+                                    <strong> <a class="nocolor" href="{{author.webpage}}"> {{author.name}}</a></strong>{% if author.equal == 1 %}*{% endif %}{% if forloop.index < n_authors %},{% endif %}
+                                {% else %}
+                                    <a class="nocolor" href="{{author.webpage}}"> {{author.name}}</a>{% if author.equal == 1 %}*{% endif %}{% if forloop.index < n_authors %},{% endif %}
+                                {% endif %}
+                            {% else %}
+                                {{author.name}}{% if forloop.index < n_authors %},{% endif %}
+                            {% endif %}
+                           
+                        {% endfor %}
+                        <br>
+                        <em>{{item.venue}} </em> {{item.year}}.
+                        {% if item.award %}
+                        <span class="text-success">{{item.award}}.</span>
+                        {% endif %}
+                        <br>
+                        {% for link in item.links %}
+                        <a href="{{link[1]}}"> <button type="button" class="btn btn-primary btn-sm"> {{link[0]}} </button></a>
+                        {% endfor %}
+                        <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="collapse" data-bs-target="#bibtex{{item.id}}">bibtex</button>
+                        <div id="bibtex{{item.id}}" class="collapse">
+                            <pre><tt>{{item.bibtex}}</tt></pre>
+                        </div>
+                        <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="collapse" data-bs-target="#abstract{{item.id}}">abstract</button>
+                        <div id="abstract{{item.id}}" class="collapse">
+                            <p class="bg-light">
+                                {{item.abstract}}
+                            </p>
+                        </div>
+                        <!--<a href=""> <button type="button" class="btn btn-primary btn-sm"> code </button></a>-->
+                        <div style="height:30px;"></div>
+                    </div>
+                </div>
+                <!-- end of {{item.title}} -->
+                {% endfor %}
+
+
+
+
+
+
+            </div>
+        </section>
+        <hr class="m-0" />
+
+        <!-- PhD Thesis -->
+        <section class="resume-section" id="thesis">
+            <div class="resume-section-content">
+                <h2 class="mb-3"><img width=15% src="svg/thesis_2.svg" alt="PhD Thesis"></h2>
+
+                <div class="row">
+                    <div class="col-xs-10 col-sm-4 col-md-3">
+                        <a class="thumbnail" href="theses.fr">
+                            <img class="img-thumbnail mb-3" width="160" height="160" src="./thesis/thesis_image.png" alt="Learning 3D Generation and Matching">
+                        </a>
+                    </div>
+                    <div class="col-xs-12 col-sm-8 col-md-8">
+                        <strong>Learning 3D Generation and Matching</strong><br>
+                        <u>Thibault Groueix</u><br>
+                        <em>Ecole Nationale des Ponts et Chaussees (ENPC),</em> 2020.<br>
+                        <span class="text-success"><a href="https://afia.asso.fr/les-prix-de-these-en-intelligence-artificielle/">AFIA</a> award finalist, <a href="https://www.societe-informatique-de-france.fr/2022/01/recherche-prix-de-these-gilles-kahn-laureats-2021/">Gilles-Khan award</a> finalist</span><br>
+                        <a href="./thesis/thesis_groueix.pdf"> <button type="button" class="btn btn-primary btn-sm"> pdf </button></a>
+                        <a href="https://drive.google.com/file/d/1FyklT015SNFl4y-8DPvHR4weeWYSn3EX/view"> <button type="button" class="btn btn-primary btn-sm"> slides </button></a>
+                        <a href="https://www.lemonde.fr/blog/binaire/2022/06/17/generer-des-modeles-3d-a-partir-dune-photographie-le-papier-mache-par-ordinateur/"> <button type="button" class="btn btn-primary btn-sm"> press article </button></a>
+                        <a href="https://www.youtube.com/watch?v=T99rPv0heOU"> <button type="button" class="btn btn-primary btn-sm"> video </button></a>
+                        <a href="home/thesis_subject.html"> <button type="button" class="btn btn-primary btn-sm"> subject </button></a>
+                        <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="collapse" data-bs-target="#bibtexthesis">bibtex</button>
+                        <div id="bibtexthesis" class="collapse">
+                            <pre><tt>@PHDTHESIS{groueix2018thesis,
+                  title={{"Learning 3D Generation and Matching"}},
+                  author={Groueix, Thibault},
+                  school={Ecole Nationale des Ponts et Chaussees},
+                  year={2020}
+                  }</tt></pre>
+                        </div>
+                        <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="collapse" data-bs-target="#abstractthesis">abstract</button>
+                        <div id="abstractthesis" class="collapse">
+                            <p class="bg-light">
+                                The goal of this thesis is to develop deep learning approaches to model and analyse 3D shapes.
+                                Progress in this field could democratize artistic creation of 3D assets which currently requires
+                                time and expert skills with technical software. We focus on the design of deep learning solutions
+                                for two particular tasks, key to many 3D modeling applications: single-view reconstruction and
+                                shape matching. <br><br>
+                                A single-view reconstruction (SVR) method takes as input a single image and predicts a 3D
+                                model of the physical world which produced that image. SVR dates back to the early days of
+                                computer vision. In particular, in the 1960s, Lawrence G. Roberts proposed to align simple 3D
+                                primitives to an input image making the assumption that the physical world is made of simple
+                                geometric shapes like cuboids. Another approach proposed by Berthold Horn in the 1970s is to
+                                decompose the input image in intrinsic images and use those to predict the depth of every input
+                                pixel. Since several configurations of shapes, texture and illumination can explain the same
+                                image, both approaches need to make assumptions on the distribution of textures and 3D shapes
+                                to resolve the ambiguity. In this thesis, we learn these assumptions from large-scale datasets
+                                instead of manually designing them. Learning SVR also allows to reconstruct complete 3D
+                                models, including parts which are not visible in the input image.<br>
+
+                                Shape matching aims at finding correspondences between 3D objects. Solving this task
+                                requires both a local and global understanding of 3D shapes which is hard to achieve. We
+                                propose to train neural networks on large-scale datasets to solve this task and capture knowledge
+                                implicitly through their internal parameters. Shape matching supports many 3D modeling
+                                applications such as attribute transfer, automatic rigging for animation, or mesh editing.<br><br>
+
+                                The first technical contribution of this thesis is a new parametric representation of 3D
+                                surfaces which we model using neural networks. The choice of data representation is a critical
+                                aspect of any 3D reconstruction algorithm. Until recently, most of the approaches in deep 3D
+                                model generation were predicting volumetric voxel grids or point clouds, which are discrete
+                                representations. Instead, we present an alternative approach that predicts a parametric surface
+                                deformation i.e. a mapping from a template to a target geometry. To demonstrate the benefits of
+                                such a representation, we train a deep encoder-decoder for single-view reconstruction using our
+                                new representation. Our approach, dubbed AtlasNet, is the first deep single-view reconstruction
+                                approach able to reconstruct meshes from images without relying on an independent postprocessing. And it can perform such a reconstruction at arbitrary resolution without memory
+                                issues. A more detailed analysis of AtlasNet reveals it also generalizes better to categories it
+                                has not been trained on than other deep 3D generation approaches.<br>
+
+                                Our second main contribution is a novel shape matching approach based purely on reconstruction via deformations. We show that the quality of the shape reconstructions is critical to
+                                obtain good correspondences, and therefore introduce a test-time optimization scheme to refine
+                                the learned deformations. For humans and other deformable shape categories deviating by a
+                                near-isometry, our approach can leverage a shape template and isometric regularization of the
+                                surface deformations. As category exhibiting non-isometric variations, such as chairs, do not
+                                have a clear template, we also learn how to deform any shape into any other and leverage cycleconsistency constraints to learn meaningful correspondences. Our matching-by-reconstruction
+                                strategy operates directly on point clouds, is robust to many types of perturbations, and outperformed the state of the art by 15% on dense matching of real human scans.
+                            </p>
+                        </div>
+                    </div>
+                </div> <!-- end of phdthesis -->
+
+
+            </div>
+        </section><!-- end of projects -->
+
+
+
+        <!-- Education-->
+        <!--<section class="resume-section" id="education">
+                <div class="resume-section-content">
+                    <h2 class="mb-3">Education</h2>
+                    <div class="d-flex flex-column flex-md-row justify-content-between mb-5">
+                        <div class="flex-grow-1">
+                            <h3 class="mb-0">Ecole Normale Superieure</h3>
+                            <div class="subheading mb-3">PhD</div>
+                            <div>Computer Vision</div>
+                        </div>
+                        <div class="flex-shrink-0"><span class="text-primary">Nov 2015 - May 2019</span></div>
+                    </div>
+                    <div class="d-flex flex-column flex-md-row justify-content-between">
+                        <div class="flex-grow-1">
+                            <h3 class="mb-0">Bogazici University</h3>
+                            <div class="subheading mb-3">MS</div>
+                        </div>
+                        <div class="flex-shrink-0"><span class="text-primary">Sep 2013 - Apr 2015</span></div>
+                    </div>
+                </div>
+            </section>-->
+
+
+        <hr class="m-0" />
+        <!-- Teaching-->
+        <section class="resume-section" id="teaching">
+            <div class="resume-section-content">
+                <h2 class="mb-3">
+                    <h2 class="mb-3"><img width=15% src="svg/teaching.svg" alt="Teaching"></h2>
+                </h2>
+                <!--<b>Current:</b>-->
+                <ul class="mb-0" style="list-style-type:none;padding-left:0;">
+                    <li><span class="label label-primary">Fall&nbsp&nbsp 2018</span> Traitement de l'information et vision artificielle (TIVA), TA - ENPC Master 1, &Eacute;cole Nationale des Ponts et Chaussees</li>
+                    <li><span class="label label-primary">Fall&nbsp&nbsp 2018</span> Apprentissage statistique (MALAP), TA - ENPC Master 1, &Eacute;cole Nationale des Ponts et Chaussees</li>
+                    <li><span class="label label-success">Fall&nbsp&nbsp 2017</span> Traitement de l'information et vision artificielle (TIVA), TA - ENPC Master 1, &Eacute;cole Nationale des Ponts et Chaussees</li>
+                    <li><span class="label label-success">Fall&nbsp&nbsp 2017</span> Apprentissage statistique (MALAP), TA - ENPC Master 1, &Eacute;cole Nationale des Ponts et Chaussees</li>
+                </ul>
+            </div>
+
+        </section>
+        <hr class="m-0" />
+
+        <hr class="m-0" />
+
+        <!-- Talks-->
+        <section class="resume-section" id="talks">
+            <div class="resume-section-content">
+                <h2 class="mb-3">
+                    <h2 class="mb-3"><img width=15% src="svg/talks.svg" alt="Talks"></h2>
+                </h2>
+                <!-- <b>Upcoming:</b>
+        <ul class="mb-0">
+          <li><span class="label label-primary">Fall&nbsp&nbsp 2018</span> Traitement de l'information et vision artificielle (TIVA), TA - ENPC Master 1, &Eacute;cole Nationale des Ponts et Chaussees</li> 
+        </ul>  -->
+
+                <!-- deep3Ddeformation -->
+                <div class="row">
+                    <div class="col-xs-10 col-sm-4 col-md-3">
+                        <img class="img-thumbnail mb-3" src='./img/deep3ddef.gif' width="160" height="160" alt="Tutorial: Deep Learning for 3D surface reconstruction">
+                    </div>
+                    <div class="col-xs-12 col-sm-8 col-md-8">
+                        <strong><a href="./talks/slides_Deep3DDeformation.pptx"> Deep 3D deformations (slides) </a></strong><br>
+                        <strong><a class="nocolor" href="https://imagine.enpc.fr/~groueixt/">T. Groueix </a> </strong><br>
+                        This talk covers my PhD work.<br>
+                        Invited at:
+                        <ul>
+                            <li><a href="https://bair.berkeley.edu/"> <button type="button" class="btn btn-info btn-sm"> BAIR </button></a> <button type="button" class="btn btn-success btn-sm">Berkeley, US</button> <button type="button" class="btn btn-primary btn-sm"> 12/06/2019</button></li>
+                            <li><a href="https://mlia.lip6.fr/"> <button type="button" class="btn btn-info btn-sm"> MILA </button></a> <button type="button" class="btn btn-success btn-sm">LIP6, France</button> <button type="button" class="btn btn-primary btn-sm"> 10/12/2018</button></li>
+                        </ul>
+                        <div style="height:30px;"></div>
+                    </div>
+                </div>
+                <!-- end of deep3Ddeformation -->
+
+
+                <!-- deep3Drecons -->
+                <div class="row">
+                    <div class="col-xs-10 col-sm-4 col-md-3">
+                        <img class="img-thumbnail mb-3" src='./img/why-learn.png' width="160" height="160" alt="<strong>  Tutorial: </strong> Deep Learning for 3D surface reconstruction">
+                    </div>
+                    <div class="col-xs-12 col-sm-8 col-md-8">
+                        <strong><a href="./talks/3DDeepLearning.pdf"> <strong> Tutorial: </strong> Deep Learning for 3D surface reconstruction (slides) </a></strong><br>
+                        <strong><a class="nocolor" href="https://imagine.enpc.fr/~groueixt/">T. Groueix*</a></strong>, <a href="https://imagine.enpc.fr/~langloip/">P-A Langlois*</a><br>
+                        Invited at:
+                        <li><a href="http://www.tsi.telecom-paristech.fr/cg/seminar/"><button type="button" class="btn btn-info btn-sm">3D graphics</button></a> <button type="button" class="btn btn-success btn-sm">Telecom ParisTech, France</button> <button type="button" class="btn btn-primary btn-sm">18/12/2018</button></li>
+                        <li><a href="http://recherche.ign.fr/labos/matis/accueilMATIS.php"> <button type="button" class="btn btn-info btn-sm">MATIS</button></a> <button type="button" class="btn btn-success btn-sm">IGN, France</button> <button type="button" class="btn btn-primary btn-sm">25/01/2019</button></li>
+                        <li><a href="https://www.universite-paris-saclay.fr/fr/recherche/laboratoire/traitement-de-linformation-et-modelisation-dtim"><button type="button" class="btn btn-info btn-sm">DTIM</button></a>,<button type="button" class="btn btn-success btn-sm">ONERA, France </button> <button type="button" class="btn btn-primary btn-sm">29/01/2019</button></li>
+                        <li><a href="https://www.lri.fr/"><button type="button" class="btn btn-info btn-sm">THAU</button></a> <button type="button" class="btn btn-success btn-sm">LRI, France</button> <button type="button" class="btn btn-primary btn-sm">07/05/2019</button></li>
+                        </ul>
+                        <div style="height:30px;"></div>
+                    </div>
+                </div>
+                <!-- end of deep3Drecons -->
+
+            </div>
+        </section>
+        <hr class="m-0" />
+
+
+
+
+        <!-- code-->
+        <section class="resume-section" id="code">
+            <div class="resume-section-content">
+                <h2 class="mb-3"><img width=15% src="svg/codedemo.svg" alt="Code and demo"></h2>
+                <ul class="fa-ul mb-0">
+                    <!--<li><span class="fa-li"><i class="fas fa-trophy text-warning"></i></span>Text</li>-->
+                    <li><iframe src="https://ghbtns.com/github-btn.html?user=ThibaultGROUEIX&repo=NeuralJacobianFields&type=star&count=true&size=large" frameborder="0" scrolling="0" width="180" height=30" title="GitHub"></iframe> <iframe src="https://ghbtns.com/github-btn.html?user=ThibaultGROUEIX&repo=NeuralJacobianFields&type=fork&count=true&size=large" frameborder="0" scrolling="0" width="180" height=30" title="GitHub"></iframe> NeuralJacobianFields </li>
+                    <li><iframe src="https://ghbtns.com/github-btn.html?user=ThibaultGROUEIX&repo=AtlasNet&type=star&count=true&size=large" frameborder="0" scrolling="0" width="180" height=30" title="GitHub"></iframe> <iframe src="https://ghbtns.com/github-btn.html?user=ThibaultGROUEIX&repo=AtlasNet&type=fork&count=true&size=large" frameborder="0" scrolling="0" width="180" height=30" title="GitHub"></iframe> AtlasNet </li>
+                    <li><iframe src="https://ghbtns.com/github-btn.html?user=TheoDEPRELLE&repo=AtlasNetV2&type=star&count=true&size=large" frameborder="0" scrolling="0" width="180" height=30" title="GitHub"></iframe><iframe src="https://ghbtns.com/github-btn.html?user=TheoDEPRELLE&repo=AtlasNetV2&type=fork&count=true&size=large" frameborder="0" scrolling="0" width="180" height=30" title="GitHub"></iframe> Atlasnet v2</li>
+                    <li><iframe src="https://ghbtns.com/github-btn.html?user=ThibaultGROUEIX&repo=3D-CODED&type=star&count=true&size=large" frameborder="0" scrolling="0" width="180" height=30" title="GitHub"></iframe> <iframe src="https://ghbtns.com/github-btn.html?user=ThibaultGROUEIX&repo=3D-CODED&type=fork&count=true&size=large" frameborder="0" scrolling="0" width="180" height=30" title="GitHub"></iframe> 3D-CODED</li>
+                    <li><iframe src="https://ghbtns.com/github-btn.html?user=monniert&repo=dti-clustering&type=star&count=true&size=large" frameborder="0" scrolling="0" width="180" height=30" title="GitHub"></iframe> <iframe src="https://ghbtns.com/github-btn.html?user=monniert&repo=dti-clustering&type=fork&count=true&size=large" frameborder="0" scrolling="0" width="180" height=30" title="GitHub"></iframe> DTI clustering</li>
+                    <li><iframe src="https://ghbtns.com/github-btn.html?user=ThibaultGROUEIX&repo=CycleConsistentDeformation&type=star&count=true&size=large" frameborder="0" scrolling="0" width="180" height=30" title="GitHub"></iframe> <iframe src="https://ghbtns.com/github-btn.html?user=ThibaultGROUEIX&repo=CycleConsistentDeformation&type=fork&count=true&size=large" frameborder="0" scrolling="0" width="180" height=30" title="GitHub"></iframe> CycleConsistentDeformation</li>
+                    <li><iframe src="https://ghbtns.com/github-btn.html?user=ThibaultGROUEIX&repo=netvision&type=star&count=true&size=large" frameborder="0" scrolling="0" width="180" height=30" title="GitHub"></iframe> <iframe src="https://ghbtns.com/github-btn.html?user=ThibaultGROUEIX&repo=netvision&type=fork&count=true&size=large" frameborder="0" scrolling="0" width="180" height=30" title="GitHub"></iframe> Netvision</li>
+                    <!-- <li><iframe src="https://ghbtns.com/github-btn.html?user=ThibaultGROUEIX&repo=useful-computer-vision-phd-resources&type=star&count=true&size=large" frameborder="0" scrolling="0" width="180" height=30" title="GitHub"></iframe> <iframe src="https://ghbtns.com/github-btn.html?user=ThibaultGROUEIX&repo=useful-computer-vision-phd-resources&type=fork&count=true&size=large" frameborder="0" scrolling="0" width="180" height=30" title="GitHub"></iframe> Phd resources</li> -->
+                    <li><iframe src="https://ghbtns.com/github-btn.html?user=ThibaultGROUEIX&repo=ChamferDistancePytorch&type=star&count=true&size=large" frameborder="0" scrolling="0" width="180" height=30" title="GitHub"></iframe> <iframe src="https://ghbtns.com/github-btn.html?user=ThibaultGROUEIX&repo=ChamferDistancePytorch&type=fork&count=true&size=large" frameborder="0" scrolling="0" width="180" height=30" title="GitHub"></iframe> ChamferDistancePytorch</li>
+                </ul>
+                <!-- Place this tag where you want the button to render. -->
+            </div>
+        </section>
+
+        <!-- <section class="resume-section" id="students">
+            <div class="resume-section-content">
+            <h2 class="mb-3"><img width=15% src="svg/codedemo.svg" alt="Code and demo"></h2>
+            <ul class="mb-0" style="list-style-type:none;padding-left:0;">
+                <li><span class="label label-success">2023</span>  <a href="https://www.linkedin.com/in/hyun-woo-brian-kim-02b7561a9/">Hyun Woo (Brian) Kim</a> - University of Chicago</li>
+                <li><span class="label label-success">2023</span>  <a href="https://cseweb.ucsd.edu//~chc004/">Chen Chen</a> - UC San Diego</li>
+                <li><span class="label label-success">2023</span>  <a href="https://nv-nguyen.github.io/">Van Nguyen Nguyen</a> - Ecole des Ponts ParisTech</li>
+                <li><span class="label label-success">2023</span>  <a href="http://cranehechen.com/">Crane He Chen</a> - Johns Hopkins University</li>
+                <li><span class="label label-success">2023</span>  Amir Barda - Tel-Aviv University</li>
+                <li><span class="label label-success">2023</span>  <a href="https://sites.google.com/view/bosun/home">Bo Sun</a> - UT Austin</li>
+                <li><span class="label label-success">2022-2023</span>  <a href="https://ttchengab.github.io/">Ta-Ying Cheng</a> - University of Oxford</li>
+                <li><span class="label label-success">2022</span>  William Gao - University of Chicago</li>
+                <li><span class="label label-success">2022</span>  Dafei  Qin - University of Tokyo</li>
+                <li><span class="label label-success">2022</span>  <a href="https://www.linkedin.com/in/walter-williams-43423a191/">Walter Williams</a> - University of Memphis</li>
+                <li><span class="label label-success">2022</span>  <a href="http://imagine.enpc.fr/~darmonf/">Francois Darmon</a> - Ecole des Ponts ParisTech</li>
+                <li><span class="label label-success">2021</span>  <a href="https://www.mgaillard.fr/">Mathieu Gaillard</a> - Purdue University</li>
+                <li><span class="label label-success">2021</span>  <a href="https://www.cse.iitb.ac.in/~pratikm/">Pratik Kalshetti</a> - Indian Institute of Technology Bombay</li>
+                <li><span class="label label-success">2021</span>  <a href="https://www.linkedin.com/in/marissa-ramirez-de-chanlatte-398702196/">Marissa Ramirez de Chanlatte</a> - Berkeley</li>
+            </ul>
+        </div>
+        </section> -->
+
+
+    </div>
+
+    <!-- Misc-->
+    <!-- <section class="resume-section" id="misc">
+                <div class="resume-section-content">
+                    <h2 class="mb-3">Misc</h2>
+                    <ul class="fa-ul mb-0">
+                        <li><span class="fa-li"><i class="fa fa-globe text-warning"></i></span><a href="https://ellis.eu/members">ELLIS</a> Member since 2020.</li>
+                        <li><span class="fa-li"><i class="fa fa-battery-1 text-warning"></i></span>Area chair at ECCV 2022, CVPR 2022, ICCV 2021, CVPR 2021, ACCV 2020.</li>
+                        <li><span class="fa-li"><i class="fa fa-universal-access text-warning"></i></span>Diversity chair at ICCV 2023.</li>
+                        <li><span class="fa-li"><i class="fa fa-book text-warning"></i></span>Publication chair at ECCV 2020.</li>
+                        <li><span class="fa-li"><i class="fa fa-gift text-warning"></i></span>Workshop chair of <a href="https://sites.google.com/view/t4v-cvpr22">Transformers for Vision</a> at CVPR22, <a href="https://preregister.science/">Pre-registration</a> at NeurIPS'20 and NeurIPS'21, <a href="https://www.slrtp.com/">SLRTP</a> at ECCV'20, <a href="https://sites.google.com/view/wicvworkshop-eccv2020/">WiCV</a> at ECCV'18, <a href="https://mvr3d.github.io/">MVR3D</a> at ICCV'17, <a href="https://wicvworkshop.github.io/2017/index.html">WiCV</a> at CVPR'17.</li>
+                        <li><span class="fa-li"><i class="fa fa-search text-warning"></i></span>Reviewer at IJCV 2016-2021; PAMI 2017-2021; CVPR 2018-2020; ICCV 2019; ECCV 2018, 2020; NeurIPS 2019; ACCV 2016, 2018.</li>
+                        <li><span class="fa-li"><i class="fa fa-exchange text-warning"></i></span>Some of the outreach activities: <a href="https://wicvworkshop.github.io">Women in Computer Vision Workshop</a>, <a href="https://girlswhocode.com/">Girls Who Code</a>, <a href="https://gcc.prologin.org/">Girls Can Code</a>, <a href="https://filles-et-maths.fr/2018/06/28/rjm-2018-inria-paris/">Rendez-vous des Jeunes Math&eacutematiciennes</a>, <a href="https://blackinai2020.vercel.app/">Black in AI</a>.</li>
+                    </ul>
+                </div>
+            </section>
+        </div> -->
+
+    <div class="container">
+        <footer>
+            <!-- <p align="center">></p> -->
+            <p align="right">Design and source code from <a href="https://imagine.enpc.fr/~varolg/">Gul Varol website</a>. L<a href="https://sites.google.com/view/antoine-guillemot/accueil">a</a><a href="https://paulinj.bitbucket.io/">s</a><a href="http://www.iap.fr/useriap/guepin/#">t</a> <a href="https://donnate.github.io/">u</a><a href="https://www.copaint.art/">p</a>pdate 2026</p>
+        </footer>
+        <div style="height:10px;"></div>
+    </div>
+
+    <!-- Bootstrap core JS-->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Core theme JS-->
+    <script src="js/scripts.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,22 @@
+.one
+{
+width: 160px;
+height: 160px;
+position: relative;
+margin-bottom: 1rem !important;
+}
+.two
+{
+width: 160px;
+height: 160px;
+position: absolute;
+transition: opacity .2s ease-in-out;
+-moz-transition: opacity .2s ease-in-out;
+-webkit-transition: opacity .2s ease-in-out;
+margin-bottom: 1rem !important;
+}
+.fade {
+ transition: opacity .2s ease-in-out;
+ -moz-transition: opacity .2s ease-in-out;
+ -webkit-transition: opacity .2s ease-in-out;
+}

@@ -1,0 +1,11 @@
+----
+-Weird stuff is going on : scene["children"][15]["children"][0].geometry.index (should store faces) and shows null
+while position shows 800000 much more than the number of vertices in the scene !
+
+- get index of face intersected, select of vertex random from the face, find corresponding vertex in mesh2 (could do a pretreatment to have it in the same order)
+(and highlight the bouzin)
+
+- try to speed up the process
+
+- demo with partial data maybe to be more impressive ?
+

@@ -1,0 +1,19 @@
+
+- thumbnail: "./img/correctr.jpg"
+  title: "CorRecTR: A Tunable and Extendable Framework for Continuous Reconstruction of Triangle Soups"
+  authors:
+  - "Amir Barda"
+  - "Matheus Gadelha"
+  - "Thibault Groueix"
+  - "David Freud"
+  - "Yotam Erel"
+  - "Noam Aigerman"
+  - "Vova Kim"
+  - "Amit Bermano"
+  links:
+    pdf: "https://todo"
+  venue: "SIGGRAPH"
+  tag: "correctr"
+  year: 2026
+  abstract: "Triangle meshes are the dominant representation for 3D shapes, yet their strict validity, quality, and efficiency requirements make reconstruction and editing tasks challenging in practice. Existing mesh reconstruction techniques typically follow either volume-based approaches, which offer robustness and topological guarantees at the cost of sampling artifacts and high memory consumption, or surface-based optimization methods, which enable fine-grained detail but are prone to degeneracies, local minima, and extensive parameter tuning. We present Correctr, a GPU-based, differentiable framework for continuous mesh reconstruction from triangle soups, implicit functions, or other representations admitting local projections. Our approach combines the robustness of volumetric initialization with the expressiveness of direct surface evolution, producing high-quality meshes with valid topology, minimal self-intersections, and efficient triangle counts, without per-shape parameter tuning. Central to our method is Patchwise What-If Analysis (PWIA), a target-aware, parallelizable strategy that evaluates geometric and topological updates by locally supersampling the evolving surface, projecting it onto the target, and assessing loss and validity directly on these patches. This enables principled resolution allocation, reliable self-intersection detection, and stable geometry updates, explicitly validated and measured through operations, and not heuristically estimated through scores. We integrate PWIA into an iterative mesh evolution pipeline controlled by a flexible set of tuners that specify reconstruction objectives, quality constraints, and operation thresholds. We demonstrate reconstruction from triangle soups, signed distance fields, and manifold meshes, and evaluate our method on challenging datasets containing thin structures, high curvature regions, and large-scale scenes. Compared to state-of-the-art volume and surface-based methods, our approach achieves superior geometric fidelity, improved robustness, absolute topological validity and negligible selt-intersection counts. We believe this framework provides a practical and extensible foundation for large-scale mesh reconstruction and downstream geometry processing and learning tasks.."
+
